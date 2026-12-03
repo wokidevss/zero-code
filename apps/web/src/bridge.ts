@@ -29,7 +29,7 @@ export type GitRemote = { repo: boolean; url?: string | null; web?: string | nul
 
 type Native = {
   platform: string;
-  setTheme: (t: string) => void;
+  setTheme: (t: string, color?: string) => void;
   setPrefs: (p: Record<string, unknown>) => void;
   notify: (title: string, body: string) => void;
   openExternal: (u: string) => void;

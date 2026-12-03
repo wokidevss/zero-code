@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   PaintBoardIcon, UserCircleIcon, SparklesIcon, Notification01Icon, GitBranchIcon, KeyboardIcon, TextIcon, Copy01Icon,
   RefreshIcon, Add01Icon, Delete02Icon, Tick02Icon, BrainIcon, Folder01Icon, Search01Icon, PencilEdit02Icon, Loading03Icon,
-  Logout01Icon, ArrowUpRight01Icon, PlugSocketIcon, ChartLineData02Icon, Shield01Icon, BubbleChatIcon, PuzzleIcon, CommandLineIcon, Globe02Icon, MagicWand01Icon,
+  Logout01Icon, ArrowUpRight01Icon, PlugSocketIcon, ChartLineData02Icon, Shield01Icon, BubbleChatIcon, PuzzleIcon, CommandLineIcon, Globe02Icon, MagicWand01Icon, ComputerIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon, type IconData } from "../icons";
 import { Brand, type BrandId } from "../brand";
@@ -22,6 +22,7 @@ import { UsageSettings } from "../components/Usage";
 import { ChatSettings } from "../components/ChatMode";
 import { RestoreSessions } from "../components/Restore";
 import { ModsSettings, ExperimentalSettings } from "../components/Mods";
+import { SystemSettings } from "../components/SystemSettings";
 import { PermissionSettings } from "../components/Permissions";
 import { BrowserSettings } from "../components/Preview";
 import { SkillsSettings } from "../components/Skills";
@@ -29,7 +30,7 @@ import { editProject } from "../components/ProjectEditor";
 import { AgentConnect, ImageKey } from "../components/AgentConnect";
 
 const SECTIONS: [string, string, IconData][] = [
-  ["account", "Account & agents", UserCircleIcon], ["integrations", "Integrations", PlugSocketIcon], ["chat", "Chat", BubbleChatIcon], ["usage", "Usage", ChartLineData02Icon], ["permissions", "Permissions", Shield01Icon], ["browser", "Browser", Globe02Icon], ["skills", "Skills", MagicWand01Icon], ["mods", "Mods", PuzzleIcon], ["experimental", "Experimental", CommandLineIcon], ["appearance", "Appearance", PaintBoardIcon], ["models", "Models & generation", SparklesIcon],
+  ["account", "Account & agents", UserCircleIcon], ["integrations", "Integrations", PlugSocketIcon], ["chat", "Chat", BubbleChatIcon], ["usage", "Usage", ChartLineData02Icon], ["permissions", "Permissions", Shield01Icon], ["browser", "Browser", Globe02Icon], ["skills", "Skills", MagicWand01Icon], ["mods", "Mods", PuzzleIcon], ["experimental", "Experimental", CommandLineIcon], ["appearance", "Appearance", PaintBoardIcon], ["system", "System", ComputerIcon], ["models", "Models & generation", SparklesIcon],
   ["prompting", "Prompting", TextIcon], ["memory", "Memory", BrainIcon], ["projects", "Projects", Folder01Icon],
   ["notifications", "Notifications", Notification01Icon], ["git", "Git & workspace", GitBranchIcon], ["keys", "Keyboard", KeyboardIcon],
 ];
@@ -162,6 +163,7 @@ export function SettingsView() {
               {sec === "usage" && <UsageSettings />}
               {sec === "chat" && <ChatSettings />}
               {sec === "mods" && <ModsSettings />}
+              {sec === "system" && <SystemSettings />}
               {sec === "experimental" && <ExperimentalSettings />}
               {sec === "permissions" && <PermissionSettings />}
               {sec === "browser" && <BrowserSettings />}

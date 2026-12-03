@@ -2,6 +2,9 @@
 // Frameless window, a file-system bridge limited to opened folders, agent runs with Zero's
 // MCP tools (web search, questions, memory, session coordination), git and notifications.
 const { app, BrowserWindow, ipcMain, nativeTheme, shell, dialog, Notification, protocol, net } = require("electron");
+// Zero's data lived in %APPDATA%/@zero/desktop before the app had a product name. Keep using that folder
+// when it exists, so chats, accounts and settings carry over (must run before anything reads userData).
+{ const legacy = require("node:path").join(app.getPath("appData"), "@zero", "desktop"); if (!app.commandLine.hasSwitch("user-data-dir") && require("node:fs").existsSync(legacy)) { app.setPath("userData", legacy); app.setPath("sessionData", legacy); } }
 const { pathToFileURL } = require("node:url");
 // zero-file:// serves project files and attachments to the renderer (images, video with seeking, PDF, docx bytes).
 protocol.registerSchemesAsPrivileged([{ scheme: "zero-file", privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, bypassCSP: true, corsEnabled: true } }, { scheme: "zero-ui", privileges: { standard: true, secure: true, supportFetchAPI: true, bypassCSP: true, corsEnabled: true } }]);
@@ -467,9 +470,10 @@ ipcMain.handle("git:worktree", G(async (cwd, branch) => { const dir = await git.
 // ---------- window ----------
 ipcMain.on("zero:prefs", (_e, p) => { prefs = { ...prefs, ...p }; });
 ipcMain.on("zero:notify", (_e, title, body) => notify(title, body));
-ipcMain.on("zero:theme", (_e, theme) => {
+ipcMain.on("zero:theme", (_e, theme, color) => {
   if (!win) return;
-  const t = THEMES[theme] || THEMES.light;
+  // A mod can pass its own sidebar colour so the window buttons blend in with it.
+  const t = typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color) ? { color, symbolColor: DARK.has(theme) ? "#a1a1a8" : "#55555c" } : THEMES[theme] || THEMES.light;
   nativeTheme.themeSource = DARK.has(theme) ? "dark" : "light";
   win.setBackgroundColor(t.color);
   if (process.platform !== "darwin") win.setTitleBarOverlay({ ...t, height: 40 });
@@ -491,7 +495,11 @@ function createWindow() {
   });
   // With our own app id, Windows takes the taskbar icon from the app's details, falling back to electron.exe's.
   if (process.platform === "win32" && existsSync(icon)) { try { win.setAppDetails({ appId: APP_ID, appIconPath: icon, appIconIndex: 0, relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${app.getAppPath()}"`, relaunchDisplayName: "Zero Code" }); } catch { /* older Windows */ } }
-  win.once("ready-to-show", () => win.show());
+  // Started at sign-in with "open minimised": sit in the taskbar instead of popping up.
+  win.once("ready-to-show", () => { if (system.startedMinimized(process.argv)) win.minimize(); else win.show(); });
+  // A folder passed on the command line ("Open with Zero Code" in Explorer) opens as a project once the page is up.
+  const folder = system.folderArg(process.argv);
+  if (folder) win.webContents.once("did-finish-load", () => setTimeout(() => win.webContents.send("system:open-folder", folder), 1200));
   // Safeguard: if the page ever loads without the preload bridge (seen on some cold starts in dev),
   // reload once so the app never runs disconnected in demo mode.
   let bridgeRetries = 0;
@@ -514,21 +522,20 @@ function createWindow() {
 }
 
 app.setAppUserModelId(APP_ID);
-// Windows draws the taskbar button and notifications from the Start menu shortcut that carries the app's id;
-// without one it falls back to electron.exe's atom. Keep a "Zero Code" shortcut with our logo in place.
-function ensureShortcut() {
-  // Dev runs only: the installer makes the real shortcut. Windows takes the taskbar icon from a Start Menu
-  // shortcut with the same app ID, and electron.exe has none of its own.
-  if (process.platform !== "win32" || app.isPackaged || !existsSync(APP_ICON)) return;
-  try {
-    const lnk = path.join(app.getPath("appData"), "Microsoft", "Windows", "Start Menu", "Programs", "Zero Code (dev).lnk");
-    const want = { target: process.execPath, args: app.isPackaged ? "" : `"${app.getAppPath()}"`, appUserModelId: APP_ID, icon: APP_ICON, iconIndex: 0, description: "Zero Code" };
-    let have = null; try { have = shell.readShortcutLink(lnk); } catch { /* none yet */ }
-    if (!have || have.target !== want.target || have.icon !== want.icon || have.appUserModelId !== want.appUserModelId || (have.args || "") !== want.args) shell.writeShortcutLink(lnk, have ? "replace" : "create", want);
-  } catch (e) { console.warn("shortcut:", e.message); }
-}
+const system = require("./system.cjs");
+ipcMain.handle("system:state", () => system.state());
+ipcMain.handle("system:set", (_e, key, on) => system.set(String(key), Boolean(on)));
+// One Zero at a time: opening it again (shortcut, "Open with Zero Code") focuses the running window.
+if (!app.requestSingleInstanceLock()) app.quit();
+app.on("second-instance", (_e, argv) => {
+  if (!win || win.isDestroyed()) return;
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus();
+  const folder = system.folderArg(argv);
+  if (folder) win.webContents.send("system:open-folder", folder);
+});
 app.whenReady().then(async () => {
-  ensureShortcut();
+  system.ensureDevShortcut();
   require("./telegram.cjs").init({ onMessage: (m) => { if (win && !win.isDestroyed()) win.webContents.send("telegram:message", m); }, onStatus: (st) => { if (win && !win.isDestroyed()) win.webContents.send("telegram:status", st); } });
   // Streams files with proper Range support (206), so video and audio can seek.
   const MIME = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime", mkv: "video/x-matroska", mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", ogg: "audio/ogg", flac: "audio/flac", pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", bmp: "image/bmp", ico: "image/x-icon", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };

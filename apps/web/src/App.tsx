@@ -27,6 +27,7 @@ import { useRipple } from "./components/Woki";
 import { ArtifactsLibrary } from "./components/Artifacts";
 import { UsageAlerts } from "./components/Usage";
 import { ModHost } from "./components/Mods";
+import { systemApi } from "./components/SystemSettings";
 import { AgentView } from "./views/Agents";
 import { SelectionAsk } from "./components/SelectionAsk";
 import { SpeakingPill } from "./components/Voice";
@@ -123,6 +124,9 @@ export default function App() {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [set]);
+
+  // "Open with Zero Code" on a folder in Explorer (or a folder on the command line) opens it as a project.
+  useEffect(() => systemApi()?.onOpenFolder((p) => useStore.getState().openFolder(p)), []);
 
   // Ctrl+1 / Ctrl+2 switch between Code and Chat.
   useEffect(() => {

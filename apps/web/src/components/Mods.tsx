@@ -27,7 +27,7 @@ export function layerPage(l: ModLayer) {
 <script type="module">
 import * as THREE from "three";
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(innerWidth, innerHeight); renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight); renderer.setClearColor(0x000000, 0); // ambient art: 1x pixels are plenty
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 1000); camera.position.set(0, 0, 6);
@@ -38,17 +38,36 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 try {
 ${l.code}
 } catch (e) { console.error(e); }
-renderer.setAnimationLoop(() => { const t = clock.getElapsedTime(); if (!reduce) for (const f of frames) f(t); renderer.render(scene, camera); });
+// About 30 fps, and nothing at all while Zero is hidden or in the background, so the art never slows the app.
+let paused = false, last = -1;
+addEventListener("message", (e) => { if (e.data && typeof e.data.zeroPaused === "boolean") paused = e.data.zeroPaused; });
+renderer.setAnimationLoop(() => {
+  if (paused || document.hidden) return;
+  const t = clock.getElapsedTime(); if (last >= 0 && t - last < 1 / 30) return; last = t;
+  if (!reduce) for (const f of frames) f(t);
+  renderer.render(scene, camera);
+});
 </script></body></html>`;
   return /<html[\s>]/i.test(l.code) ? l.code.replace(/<head([^>]*)>/i, `<head$1>${theme}`) : `<!doctype html><html><head><meta charset="utf-8">${base}${theme}</head><body>${l.code}</body></html>`;
 }
+/** Tell art frames to pause while Zero isn't the focused window (three layers honour it; html layers may). */
+function usePauseWhenBlurred(ref: React.RefObject<HTMLIFrameElement | null>) {
+  useEffect(() => {
+    const send = (p: boolean) => ref.current?.contentWindow?.postMessage({ zeroPaused: p }, "*");
+    const blur = () => send(true), focus = () => send(false);
+    addEventListener("blur", blur); addEventListener("focus", focus);
+    return () => { removeEventListener("blur", blur); removeEventListener("focus", focus); };
+  }, [ref]);
+}
 function Layer({ l, z }: { l: ModLayer; z: number }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  usePauseWhenBlurred(frame);
   const src = useMemo(() => (l.kind === "svg" ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(l.code)}` : ""), [l]);
   const page = useMemo(() => (l.kind === "svg" ? "" : layerPage(l)), [l]);
   const style = { opacity: l.opacity ?? 1, mixBlendMode: (l.blend as React.CSSProperties["mixBlendMode"]) ?? undefined, zIndex: z };
   return l.kind === "svg"
     ? <img className={`mod-layer ${l.placement ?? "background"}`} src={src} alt="" style={{ ...style, objectFit: "cover" }} draggable={false} />
-    : <iframe className={`mod-layer ${l.placement ?? "background"}`} sandbox="allow-scripts" srcDoc={page} title="" tabIndex={-1} aria-hidden style={style} />;
+    : <iframe ref={frame} className={`mod-layer ${l.placement ?? "background"}`} sandbox="allow-scripts" srcDoc={page} title="" tabIndex={-1} aria-hidden style={style} />;
 }
 
 /** Every token a mod sets: the full set derived from its palette, then any explicit overrides. */
@@ -83,7 +102,7 @@ function Background({ bg }: { bg: ModBackground }) {
     const size = () => { c.width = Math.round(innerWidth * 0.75); c.height = Math.round(innerHeight * 0.75); };
     size(); addEventListener("resize", size);
     const draw = (now: number, once = false) => {
-      if (!once) { raf = requestAnimationFrame(draw); if (document.hidden || now - last < 33) return; } // ~30fps is plenty for ambience
+      if (!once) { raf = requestAnimationFrame(draw); if (document.hidden || !document.hasFocus() || now - last < 33) return; } // ~30fps is plenty for ambience
       last = now; if (!reduce) t += 0.016 * speed;
       const W = c.width, H = c.height;
       ctx.clearRect(0, 0, W, H);
@@ -133,9 +152,16 @@ export function ModHost() {
   const font = [...active].reverse().find((m) => m.font)?.font;
   const css = active.map((m) => { const t = tokensOf(m); return `/* ${m.name} */\n${Object.keys(t).length ? `:root, :root[data-theme] { ${Object.entries(t).filter(([k]) => /^--[\w-]+$/.test(k) || k === "color-scheme").map(([k, v]) => `${k}: ${String(v).replace(/[;{}<>]/g, "")};`).join(" ")} }` : ""}\n${safeCss(m.css)}`; }).join("\n") + (font ? `\nbody, .window { font-family: ${font.replace(/[;{}<>]/g, "")}, var(--font); }` : "");
   // Native window controls follow the mod's light or dark base, and return to the app theme after.
-  const base = [...active].reverse().find((m) => m.palette)?.palette?.base;
+  // The window buttons follow the mod (its base and sidebar colour). Runs after App's own theme effect on the
+  // next tick, so the app theme never paints them back to light under a dark mod.
+  const themed = [...active].reverse().find((m) => m.palette);
+  const base = themed?.palette?.base, side = themed ? tokensOf(themed)["--side"] : undefined;
   const appTheme = useStore((s) => s.appearance.theme);
-  useEffect(() => { if (base) native?.setTheme(base); return () => { native?.setTheme(appTheme); }; }, [base, appTheme]);
+  useEffect(() => {
+    if (!base) return;
+    const t = setTimeout(() => native?.setTheme(base, side), 0);
+    return () => { clearTimeout(t); native?.setTheme(appTheme); };
+  }, [base, side, appTheme]);
   const layers = active.flatMap((m) => m.layers ?? []);
   const behind = layers.filter((l) => (l.placement ?? "background") === "background");
   const above = layers.filter((l) => l.placement === "overlay");

@@ -5,12 +5,13 @@ const call = (ch) => (...a) => ipcRenderer.invoke(ch, ...a);
 
 contextBridge.exposeInMainWorld("zero", {
   platform: process.platform,
-  setTheme: (theme) => ipcRenderer.send("zero:theme", theme),
+  setTheme: (theme, color) => ipcRenderer.send("zero:theme", theme, color),
   setPrefs: (p) => ipcRenderer.send("zero:prefs", p),
   notify: (title, body) => ipcRenderer.send("zero:notify", title, body),
   openExternal: (url) => ipcRenderer.send("zero:open", url),
   term: { run: call("term:run"), kill: call("term:kill"), onEvent: on("term:event") },
   usage: { summary: call("usage:summary") },
+  system: { state: call("system:state"), set: call("system:set"), onOpenFolder: on("system:open-folder") },
   accounts: { create: call("accounts:create"), remove: call("accounts:remove") },
   chat: { workspace: call("chat:workspace"), root: call("chat:root") },
   sessions: { list: call("sessions:list") },

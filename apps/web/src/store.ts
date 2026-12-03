@@ -125,6 +125,7 @@ type S = {
   close: (id: string) => void;
   reorder: (tabs: Tab[]) => void;
   addProject: () => Promise<void>;
+  openFolder: (path: string) => void;
   newThread: (prompt: string, files?: Attachment[]) => void;
   send: (threadId: string, prompt: string, files?: Attachment[]) => void;
   stop: (threadId: string) => void;
@@ -406,6 +407,17 @@ export const useStore = create<S>()(
           const colors = ["#1f6bff", "#8b5cf6", "#e5488f", "#f2711c", "#138a4a", "#0b6e99"];
           const p = existing ?? { id: uid("p"), name: picked.name, path: picked.path, color: colors[get().projects.length % colors.length] };
           set((s) => ({ projects: existing ? s.projects : [...s.projects, p], projectId: p.id, side: { ...s.side, view: "files" } }));
+        },
+
+        openFolder: (path) => {
+          fsApi.allow(path);
+          const existing = get().projects.find((p) => p.path === path);
+          const colors = ["#1f6bff", "#8b5cf6", "#e5488f", "#f2711c", "#138a4a", "#0b6e99"];
+          const name = path.split(/[\\/]/).filter(Boolean).pop() ?? path;
+          const p = existing ?? { id: uid("p"), name, path, color: colors[get().projects.length % colors.length] };
+          set((s) => ({ projects: existing ? s.projects : [...s.projects, p], projectId: p.id, side: { ...s.side, view: "files" } }));
+          if (get().mode !== "code") get().setMode("code");
+          get().open({ kind: "home", ref: "" });
         },
 
         newThread: (prompt, files) => {

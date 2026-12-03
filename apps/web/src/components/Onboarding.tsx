@@ -11,13 +11,14 @@ import { THEMES, ACCENTS } from "../data";
 import { Switch, spring } from "../ui";
 import { AgentConnect } from "./AgentConnect";
 import { useAboutMe, BotAvatar } from "./Bots";
+import { SystemOptions } from "./SystemSettings";
 
 type Scan = { sources: { id: string; name: string; found: boolean; instructions: { path: string; label: string; chars: number }[]; mcp: { name: string; command?: string; url?: string }[] }[]; skills: { name: string; description?: string; agents: string[] }[] };
 type SetupApi = { scan: () => Promise<Scan>; apply: (s: { instructions: string[]; mcp: { name: string; command?: string; url?: string }[] }) => Promise<{ rules: { source: string; text: string }[]; added: string[] }> };
 const setupApi = () => (window.zero as unknown as { setup?: SetupApi } | undefined)?.setup;
 const saveBlob = () => (window.zero as unknown as { attachments?: { save: (n: string, b64: string) => Promise<string> } } | undefined)?.attachments?.save;
 
-const STEPS = ["Welcome", "Tour", "Agents", "Your setup", "You", "Look", "Labs", "Start"] as const;
+const STEPS = ["Welcome", "Tour", "Agents", "Your setup", "You", "Look", "Labs", "Your computer", "Start"] as const;
 const TOUR: { id: string; i: IconData; t: string; d: string }[] = [
   { id: "code", i: SourceCodeIcon, t: "Code with any agent", d: "Claude Code, Codex, Gemini and more work in your folders, with live previews, diffs, git and a terminal. Run several at once." },
   { id: "chat", i: Message01Icon, t: "Chat that gets things done", d: "Research, documents, sheets, images and full apps right in the reply, with sources you can check." },
@@ -182,6 +183,14 @@ export function Onboarding() {
           </div>
         </>
       );
+      case 7: return (
+        <>
+          <span className="ob2-kick">Your computer</span>
+          <h2>Keep Zero close</h2>
+          <p className="ob2-lead">Choose where you can open Zero from and whether it starts with your computer. Change any of it later in Settings › System.</p>
+          <SystemOptions compact />
+        </>
+      );
       default: return (
         <>
           <span className="ob2-kick">All set</span>
@@ -261,6 +270,14 @@ function Stage({ step, tour, name, avatar, initials, work, labs }: { step: numbe
     </div>
   );
   if (step === 5) return <div className="pv-one"><PvThread code /></div>;
+  if (step === 7) return (
+    <div className="pv-desk">
+      <div className="pv-desk-icons">
+        {["Zero Code", "Projects", "Notes"].map((n, i) => <motion.div key={n} className={`pv-desk-ic ${i === 0 ? "zero" : ""}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.08 * i }}><span>{i === 0 ? <LogoHero size={34} /> : <i />}</span><small>{n}</small></motion.div>)}
+      </div>
+      <motion.div className="pv-desk-bar" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: 0.25 }}><i /><i /><span className="z"><LogoHero size={20} /></span><i /><i /></motion.div>
+    </div>
+  );
   if (step === 6) return (
     <div className="pv-labs">
       {LABS.map((l, i) => <motion.div key={l.k} className={`pv-lab ${labs[l.k] ? "on" : ""}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: labs[l.k] ? 1 : 0.45, y: 0 }} transition={{ ...spring, delay: i * 0.05 }}><Icon i={[GhostIcon, ComputerIcon, AiMagicIcon, PaintBoardIcon, Message01Icon][i]} size={16} /><b>{l.t}</b></motion.div>)}
