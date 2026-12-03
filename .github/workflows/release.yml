@@ -42,7 +42,7 @@ jobs:
       - name: Build the terminal module for Linux
         if: matrix.name == 'linux'
         working-directory: apps/desktop
-        run: npx --yes @electron/rebuild --force --only node-pty
+        run: pnpm --package=@electron/rebuild dlx electron-rebuild --force --only node-pty --module-dir . --version "$(node -p "require('electron/package.json').version")"
 
       - name: Build
         run: pnpm ${{ matrix.script }}
