@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-direction="globi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globi — describe a trip, get the whole plan</title>
+<meta name="description" content="Tell Globi your dates, place and budget. It books the stay, the flights and what's worth doing.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Direction — Globi: sunny, effortless, curious / never: spreadsheet.
+     Photo-first rounded cards, black pill actions, one warm accent used only for the "plan" moment.
+     Signature: every city card shows its real local time, ticking. */
+  :root[data-direction="globi"] {
+    --weight-display: 600; --track-display: -0.05em;
+    --accent: #ff9a1f; --accent-hover: #ffab45; --accent-fg: #1b1206;
+    --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 26px;
+    --bg-1: #f6f6f5; --line: rgba(20, 20, 20, .08); --line-2: rgba(20, 20, 20, .13);
+  }
+  :root[data-direction="globi"][data-theme="dark"] { --accent: #ffad4a; --bg-1: #0f0f10; }
+  .site-nav__in { height: 76px; }
+  .brand { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; gap: 10px; }
+  .g-mark { width: 30px; height: 30px; flex: none; }
+  .site-links { margin-inline: auto; gap: 18px; } .site-links a { font-size: 15px; color: var(--fg-2); }
+
+  /* hero: a fine dot screen that fades out toward the cards */
+  .g-hero { position: relative; padding: 48px 0 0; text-align: center; overflow: hidden; }
+  .g-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 620px; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--fg) 14%, transparent) .7px, transparent 1.3px) 0 0 / 4px 4px;
+    -webkit-mask: radial-gradient(70% 60% at 50% 70%, #000 10%, transparent 75%), linear-gradient(#0000, #000 30%, #000 70%, #0000); -webkit-mask-composite: source-in;
+    mask: radial-gradient(70% 60% at 50% 70%, #000 10%, transparent 75%) intersect, linear-gradient(#0000, #000 30%, #000 70%, #0000); opacity: .8; }
+  .g-pill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 9px; background: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--line-2)), 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent); font-size: 13px; color: var(--fg-2); }
+  .g-pill duet-icon { width: 15px; height: 15px; }
+  .g-h1 { margin-top: 26px; font: var(--weight-display) clamp(44px, 6.2vw, 92px)/.98 var(--font-display); letter-spacing: var(--track-display); text-wrap: balance; }
+  .g-lead { max-width: 32ch; margin: 22px auto 0; color: var(--fg-3); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; }
+  .g-ask { position: relative; display: flex; align-items: center; gap: 8px; width: min(100%, 540px); margin: 36px auto 0; padding: 6px 6px 6px 18px; border-radius: var(--r-pill); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -12px rgba(0, 0, 0, .18); text-align: left; }
+  .g-ask > duet-icon { color: var(--fg-2); flex: none; }
+  .g-ask input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; font-size: 15px; color: var(--fg); }
+  .g-ask input::placeholder { color: var(--fg-3); }
+  .g-guests { flex: none; height: 34px; padding: 0 10px 0 12px; border: 0; border-radius: var(--r-pill); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .g-go { position: relative; flex: none; height: 48px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: #121212; color: #fff; font: 500 16px/1 var(--font); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  :root[data-theme="dark"] .g-go { background: #f3f3f3; color: #111; }
+  .g-go::after { content: ""; position: absolute; inset: -3px -6px -5px -3px; border-radius: inherit; box-shadow: 4px 4px 0 -1px var(--accent); pointer-events: none; transition: transform 240ms var(--spring); }
+  .g-go:hover::after { transform: translate(2px, 2px); }
+  .g-types { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+  .g-type { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--fg-3); font-size: 14px; cursor: pointer; }
+  .g-type duet-icon { width: 15px; height: 15px; }
+  .g-type .x { color: var(--fg-3); width: 13px; height: 13px; }
+  .g-type[aria-pressed="true"] { background: var(--bg-1); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* photo cards */
+  .g-reel { display: flex; gap: 24px; margin-top: 76px; padding: 0 24px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .g-reel::-webkit-scrollbar { display: none; }
+  .g-reel--hero { justify-content: center; overflow: visible; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .g-card { position: relative; flex: none; text-align: left; width: 265px; aspect-ratio: 265 / 400; border-radius: var(--r-xl); overflow: hidden; scroll-snap-align: center; color: #fff; isolation: isolate; box-shadow: 0 30px 40px -30px rgba(0, 0, 0, .5); }
+  .g-reel--hero .g-card:first-child, .g-reel--hero .g-card:last-child { filter: blur(3px); opacity: .85; }
+  .g-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 700ms var(--ease); }
+  .g-card:hover > img { transform: scale(1.05); }
+  .g-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 38%, rgba(10, 10, 12, .55) 62%, rgba(10, 10, 12, .92)); }
+  .g-card__top { position: absolute; inset: 14px 14px auto; display: flex; justify-content: space-between; }
+  .g-tag { height: 26px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: var(--r-pill); background: rgba(255, 255, 255, .2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13px; }
+  .g-save { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .2); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; }
+  .g-save duet-icon { width: 14px; height: 14px; }
+  .g-save[aria-pressed="true"] { background: #fff; color: #111; }
+  .g-card__body { position: absolute; inset: auto 18px 18px; display: grid; gap: 10px; }
+  .g-card__body h3 { font: 500 18px/1.2 var(--font); letter-spacing: -0.01em; }
+  .g-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .g-chips span { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); font-size: 12.5px; color: rgba(255, 255, 255, .9); font-variant-numeric: tabular-nums; }
+  .g-chips duet-icon { width: 13px; height: 13px; }
+  .g-price { font-size: 18px; font-weight: 400; }
+  .g-price small { font-size: 12px; color: rgba(255, 255, 255, .7); }
+  .g-cta { height: 40px; border: 0; border-radius: var(--r-pill); background: #fff; color: #111; font: 500 15px/1 var(--font); cursor: pointer; transition: transform 120ms var(--ease); }
+  .g-cta:active { transform: scale(.98); }
+
+  /* sections */
+  .g-sec { padding-top: clamp(72px, 10vw, 120px); }
+  .g-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .g-label { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 9px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line-2)); font-size: 13px; color: var(--fg-2); }
+  .g-label duet-icon { width: 14px; height: 14px; }
+  .g-head h2 { margin-top: 12px; font: var(--weight-display) clamp(30px, 3vw, 40px)/1.05 var(--font-display); letter-spacing: -0.04em; }
+  .g-head p { margin-top: 14px; max-width: 46ch; color: var(--fg-3); font-size: 15px; line-height: 1.5; }
+  .g-nav { display: flex; align-items: center; gap: 8px; flex: none; }
+  .g-nav .btn--icon { border-radius: 50%; }
+  .g-sec .g-reel { margin: 28px calc(-1 * clamp(20px, 4vw, 32px)) 0; padding: 0 clamp(20px, 4vw, 32px) 24px; scroll-padding-inline: clamp(20px, 4vw, 32px); }
+  .g-sec .g-card { width: 242px; aspect-ratio: 242 / 345; }
+  .g-wide .g-card { width: 394px; aspect-ratio: 394 / 300; }
+  .g-final { margin-top: clamp(72px, 10vw, 120px); padding: clamp(40px, 6vw, 72px); border-radius: var(--r-xl); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--line); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  .g-final h2 { font: var(--weight-display) clamp(28px, 3vw, 40px)/1.05 var(--font-display); letter-spacing: -0.04em; }
+  .g-final p { margin-top: 10px; color: var(--fg-3); max-width: 50ch; }
+  .g-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 40px 0 48px; color: var(--fg-3); font-size: 13px; }
+  @media (max-width: 899px) {
+    .g-hero { padding-top: 32px; }
+    .g-ask { flex-wrap: wrap; border-radius: var(--r-xl); padding: 8px; }
+    .g-ask > duet-icon { margin-left: 8px; }
+    .g-ask input { flex-basis: calc(100% - 40px); }
+    .g-guests { margin-left: 4px; } .g-go { margin-left: auto; height: 44px; }
+    .g-reel--hero { justify-content: flex-start; overflow-x: auto; -webkit-mask: none; mask: none; margin-top: 48px; }
+    .g-reel--hero .g-card:first-child, .g-reel--hero .g-card:last-child { filter: none; opacity: 1; }
+    .g-reel--hero .g-card { width: 240px; }
+    .g-head { flex-direction: column; align-items: flex-start; }
+    .g-wide .g-card { width: 300px; }
+    .g-final { grid-template-columns: 1fr; }
+    .g-guests, .g-type, .g-cta { min-height: 44px; }
+    .g-save { width: 44px; height: 44px; margin: -8px; padding: 8px; background-clip: content-box; }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap site-nav__in">
+    <a class="brand" href="#"><svg class="g-mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3a12 12 0 1 1-8.5 20.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="15" cy="15" r="4.5" fill="currentColor"/><circle cx="5" cy="25" r="3" fill="#2f6fd6"/></svg>Globi AI</a>
+    <nav class="site-links" aria-label="Main"><a href="#stays">Hotels</a><a href="#">Flights</a><a href="#">Rentals</a><a href="#">Events</a></nav>
+    <div class="site-nav__end">
+      <button class="btn btn--outline btn--icon" type="button" data-theme-toggle aria-label="Switch theme" data-tip="Theme" style="border-radius:50%"><duet-icon name="settings"></duet-icon></button>
+      <a class="btn btn--primary btn--pill" href="#">Log in</a>
+      <button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden><a href="#stays">Hotels</a><a href="#">Flights</a><a href="#">Rentals</a><a href="#">Events</a><a class="btn btn--primary btn--lg btn--block btn--pill" href="#" style="margin-top:6px">Log in</a></div>
+
+<main id="main">
+  <section class="g-hero">
+    <div class="wrap">
+      <span class="g-pill"><duet-icon name="ai-bot"></duet-icon>Intelligent trip planner</span>
+      <h1 class="g-h1" data-split>Seamless trip planning.<br>Just describe it.</h1>
+      <p class="g-lead">Describe your trip dates, location, budget and have Globi plan the entire thing.</p>
+      <form class="g-ask" onsubmit="event.preventDefault();toast('Planning your trip','Stays, flights and events for 2 guests')">
+        <duet-icon name="search"></duet-icon>
+        <input aria-label="Describe your trip" data-typing="A week in Santorini in June, under $3k|4 nights in Kyoto for cherry blossoms|Lisbon long weekend, good food, no flights before 9am" placeholder="A week in Santorini in June, under $3k">
+        <button class="g-guests" type="button" data-menu="m-guests"><span id="gN">2</span> Guests<duet-icon name="chevron-down" style="width:14px;height:14px"></duet-icon></button>
+        <button class="g-go" type="submit" data-magnetic>Plan trip<duet-icon name="send"></duet-icon></button>
+      </form>
+      <div class="menu" id="m-guests" hidden><button class="menu__item" type="button" onclick="gN.textContent=1">1 guest</button><button class="menu__item" type="button" onclick="gN.textContent=2">2 guests</button><button class="menu__item" type="button" onclick="gN.textContent=4">4 guests</button><button class="menu__item" type="button" onclick="gN.textContent=6">6 guests</button></div>
+      <div class="g-types" role="group" aria-label="Include in the plan">
+        <button class="g-type" type="button" aria-pressed="true"><duet-icon name="bed"></duet-icon>Hotels<duet-icon class="x" name="close"></duet-icon></button>
+        <button class="g-type" type="button" aria-pressed="false"><duet-icon name="plane"></duet-icon>Flights<duet-icon class="x" name="plus"></duet-icon></button>
+        <button class="g-type" type="button" aria-pressed="false"><duet-icon name="ticket"></duet-icon>Events<duet-icon class="x" name="plus"></duet-icon></button>
+      </div>
+    </div>
+    <div class="g-reel g-reel--hero" id="stays" data-reveal data-visual>
+      <article class="g-card" aria-hidden="true"><img data-asset="globi-stay-1" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&auto=format" alt=""><div class="g-card__body"><h3>Sunset Bay</h3><div class="g-chips"><span>Greece</span></div><p class="g-price">From $390<small>/night</small></p><button class="g-cta" type="button" tabindex="-1">View rooms</button></div></article>
+      <article class="g-card"><img data-asset="globi-stay-2" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=80&auto=format" alt="Luma Residences pavilion among forest"><div class="g-card__top"><span class="g-tag">Property</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Luma Residences"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Luma Residences</h3><div class="g-chips"><span><duet-icon name="star"></duet-icon>4.2 (421)</span><span>Thailand</span></div><p class="g-price">From $240<small>/night</small></p><button class="g-cta" type="button">View rooms</button></div></article>
+      <article class="g-card"><img data-asset="globi-stay-3" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700&q=80&auto=format" alt="Palm Resorts on a lake"><div class="g-card__top"><span class="g-tag">Resort</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Palm Resorts"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Palm Resorts</h3><div class="g-chips"><span><duet-icon name="star"></duet-icon>4.8 (674)</span><span>Mexico</span></div><p class="g-price">From $845<small>/night</small></p><button class="g-cta" type="button">View rooms</button></div></article>
+      <article class="g-card"><img data-asset="globi-stay-4" src="https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=700&q=80&auto=format" alt="Beachfront Grand at dusk"><div class="g-card__top"><span class="g-tag">Hotel</span><button class="g-save" type="button" aria-pressed="true" aria-label="Save Beachfront Grand"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Beachfront Grand</h3><div class="g-chips"><span><duet-icon name="star"></duet-icon>4.2 (421)</span><span>Greece</span></div><p class="g-price">From $760<small>/night</small></p><button class="g-cta" type="button">View rooms</button></div></article>
+      <article class="g-card"><img data-asset="globi-stay-5" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=700&q=80&auto=format" alt="Azur Horizon pools by a waterfall"><div class="g-card__top"><span class="g-tag">Resort</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Azur Horizon"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Azur Horizon</h3><div class="g-chips"><span><duet-icon name="star"></duet-icon>4.9 (1270)</span><span>Spain</span></div><p class="g-price">From $580<small>/night</small></p><button class="g-cta" type="button">View rooms</button></div></article>
+      <article class="g-card" aria-hidden="true"><img data-asset="globi-stay-6" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=700&q=80&auto=format" alt=""><div class="g-card__body"><h3>Hillside Rooms</h3><div class="g-chips"><span>Portugal</span></div><p class="g-price">From $210<small>/night</small></p><button class="g-cta" type="button" tabindex="-1">View rooms</button></div></article>
+    </div>
+  </section>
+
+  <section class="g-sec wrap" data-reveal>
+    <div class="g-head">
+      <div><span class="g-label"><duet-icon name="building"></duet-icon>Cities</span><h2>Major cities</h2><p>Skylines, food scenes and late nights. Pick a city and Globi plans the stay, the flights and what's worth doing.</p></div>
+      <div class="g-nav"><a class="btn btn--ghost" href="#">See all</a><button class="btn btn--outline btn--icon" type="button" aria-label="Previous cities" data-scroll="-1" data-target="cities"><duet-icon name="chevron-left"></duet-icon></button><button class="btn btn--outline btn--icon" type="button" aria-label="Next cities" data-scroll="1" data-target="cities"><duet-icon name="chevron-right"></duet-icon></button></div>
+    </div>
+    <div class="g-reel" id="cities">
+      <article class="g-card"><img data-asset="globi-city-tokyo" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80&auto=format" alt="Tokyo"><div class="g-card__top"><span class="g-tag">City</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Tokyo"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Tokyo</h3><div class="g-chips"><span>Japan</span><span><duet-icon name="clock"></duet-icon><time data-tz="Asia/Tokyo">6:48 AM</time></span></div><p class="g-price">Stays from $142<small>/night</small></p><button class="g-cta" type="button">Plan a trip</button></div></article>
+      <article class="g-card"><img data-asset="globi-city-paris" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80&auto=format" alt="Paris"><div class="g-card__top"><span class="g-tag">City</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Paris"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Paris</h3><div class="g-chips"><span>France</span><span><duet-icon name="clock"></duet-icon><time data-tz="Europe/Paris">10:48 PM</time></span></div><p class="g-price">Stays from $168<small>/night</small></p><button class="g-cta" type="button">Plan a trip</button></div></article>
+      <article class="g-card"><img data-asset="globi-city-newyork" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=600&q=80&auto=format" alt="New York"><div class="g-card__top"><span class="g-tag">City</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save New York"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>New York</h3><div class="g-chips"><span>USA</span><span><duet-icon name="clock"></duet-icon><time data-tz="America/New_York">4:48 PM</time></span></div><p class="g-price">Stays from $189<small>/night</small></p><button class="g-cta" type="button">Plan a trip</button></div></article>
+      <article class="g-card"><img data-asset="globi-city-barcelona" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80&auto=format" alt="Barcelona"><div class="g-card__top"><span class="g-tag">City</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Barcelona"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Barcelona</h3><div class="g-chips"><span>Spain</span><span><duet-icon name="clock"></duet-icon><time data-tz="Europe/Madrid">10:48 PM</time></span></div><p class="g-price">Stays from $124<small>/night</small></p><button class="g-cta" type="button">Plan a trip</button></div></article>
+      <article class="g-card"><img data-asset="globi-city-lisbon" src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&q=80&auto=format" alt="Lisbon"><div class="g-card__top"><span class="g-tag">City</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Lisbon"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Lisbon</h3><div class="g-chips"><span>Portugal</span><span><duet-icon name="clock"></duet-icon><time data-tz="Europe/Lisbon">9:48 PM</time></span></div><p class="g-price">Stays from $118<small>/night</small></p><button class="g-cta" type="button">Plan a trip</button></div></article>
+      <article class="g-card"><img data-asset="globi-city-capetown" src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80&auto=format" alt="Cape Town"><div class="g-card__top"><span class="g-tag">City</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Cape Town"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Cape Town</h3><div class="g-chips"><span>South Africa</span><span><duet-icon name="clock"></duet-icon><time data-tz="Africa/Johannesburg">11:48 PM</time></span></div><p class="g-price">Stays from $96<small>/night</small></p><button class="g-cta" type="button">Plan a trip</button></div></article>
+    </div>
+  </section>
+
+  <section class="g-sec wrap" data-reveal>
+    <div class="g-head">
+      <div><span class="g-label"><duet-icon name="map-pin"></duet-icon>Destinations</span><h2>Popular destinations</h2><p>Where travellers are heading this season. Tap one and Globi drafts the whole trip, from flight to last dinner.</p></div>
+      <div class="g-nav"><a class="btn btn--ghost" href="#">See all</a><button class="btn btn--outline btn--icon" type="button" aria-label="Previous destinations" data-scroll="-1" data-target="dest"><duet-icon name="chevron-left"></duet-icon></button><button class="btn btn--outline btn--icon" type="button" aria-label="Next destinations" data-scroll="1" data-target="dest"><duet-icon name="chevron-right"></duet-icon></button></div>
+    </div>
+    <div class="g-reel g-wide" id="dest">
+      <article class="g-card"><img data-asset="globi-dest-santorini" src="https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=900&q=80&auto=format" alt="Santorini"><div class="g-card__top"><span class="g-tag">Island</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Santorini"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Santorini</h3><div class="g-chips"><span>Greece</span><span>7 nights from $2,140</span></div></div></article>
+      <article class="g-card"><img data-asset="globi-dest-mallorca" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=900&q=80&auto=format" alt="Mallorca"><div class="g-card__top"><span class="g-tag">Island</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Mallorca"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Mallorca</h3><div class="g-chips"><span>Spain</span><span>5 nights from $1,380</span></div></div></article>
+      <article class="g-card"><img data-asset="globi-dest-amalfi" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80&auto=format" alt="Amalfi Coast"><div class="g-card__top"><span class="g-tag">Coastline</span><button class="g-save" type="button" aria-pressed="false" aria-label="Save Amalfi Coast"><duet-icon name="bookmark"></duet-icon></button></div><div class="g-card__body"><h3>Amalfi Coast</h3><div class="g-chips"><span>Italy</span><span>6 nights from $2,620</span></div></div></article>
+    </div>
+    <div class="g-final">
+      <div><h2>Where to next?</h2><p>Say it the way you'd tell a friend. Globi books nothing until you've seen the plan and the total.</p></div>
+      <a class="btn btn--primary btn--xl" href="#main" data-magnetic>Describe a trip<duet-icon class="arrow" name="arrow-right"></duet-icon></a>
+    </div>
+    <footer class="g-foot"><span>© 2026 Globi</span><span>Prices include taxes and fees, per night, for the dates you pick.</span></footer>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // signature: real local time on every city card
+  const tick = () => document.querySelectorAll('time[data-tz]').forEach((t) => { t.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: t.dataset.tz }).format(new Date()); });
+  tick(); setInterval(tick, 15000);
+  document.querySelectorAll('.g-type').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+    b.querySelector('.x').setAttribute('name', on ? 'close' : 'plus');
+  }));
+  document.querySelectorAll('.g-save').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+    if (on) toast('Saved to Ideas', b.getAttribute('aria-label').replace('Save ', ''));
+  }));
+  document.querySelectorAll('[data-scroll]').forEach((b) => b.addEventListener('click', () => {
+    const r = document.getElementById(b.dataset.target); r.scrollBy({ left: +b.dataset.scroll * r.clientWidth * .8, behavior: 'smooth' });
+  }));
+});
+</script>
+</body>
+</html>

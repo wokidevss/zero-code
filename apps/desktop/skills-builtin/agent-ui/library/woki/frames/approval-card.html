@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>approval card · woki components</title>
+<!-- approval card: the agent shows its plan before it acts. irreversible actions need a hold, and every approval gets an undo window.
+     plain html/css/js, no dependencies. light + dark via [data-mode]. by woki — free to use. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap" />
+<style>
+  :root { --bg:#fcfcfc; --card:#fff; --text:#1f1f1f; --muted:#6f6f6f; --line:#ececec; --soft:#f4f4f4; --warn:#b45309; --warn-bg:#fdf3e6; --ok:#1f8a4c; --font:"Inter",system-ui,sans-serif; }
+  [data-mode="dark"] { --bg:#0e0e0f; --card:#161618; --text:#ededed; --muted:#9b9b9b; --line:#2a2a2d; --soft:#1e1e21; --warn:#f0b26b; --warn-bg:#2a2016; --ok:#4cc38a; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--text); font:15px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+  button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+  button:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+
+  .card { width:min(420px,100%); background:var(--card); border-radius:16px; box-shadow:0 0 0 1px var(--line), 0 12px 32px -16px rgb(0 0 0 / .18); padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .top { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+  .risk { margin-left:auto; padding:2px 8px; border-radius:999px; background:var(--warn-bg); color:var(--warn); font-weight:500; }
+  h2 { margin:0; font-size:16px; font-weight:500; letter-spacing:-.01em; }
+  .why { margin:0; font-size:14px; color:var(--muted); }
+  .plan { list-style:none; margin:0; padding:0; border-radius:12px; background:var(--soft); }
+  .plan li label { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 12px; font-size:14px; cursor:pointer; }
+  .plan li + li { border-top:1px solid var(--line); }
+  .plan input { width:16px; height:16px; accent-color:var(--text); margin:0; }
+  .plan li span { flex:1; }
+  .plan li label:hover span { text-decoration:underline; text-decoration-color:var(--line); }
+  .plan li em { font-style:normal; color:var(--muted); font-size:13px; }
+  .plan li.off span { color:var(--muted); text-decoration:line-through; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .hold { position:relative; overflow:hidden; isolation:isolate; flex:1; min-height:44px; padding:0 16px; border-radius:999px; background:var(--text); color:var(--card); font-weight:500; user-select:none; touch-action:manipulation; transition:transform .12s; }
+  .hold::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--ok); transform-origin:left; transform:scaleX(0); }
+  .hold.holding::before { transform:scaleX(1); transition:transform 1.2s linear; }
+  .hold:active { transform:scale(.98); }
+  .ghost { min-height:44px; padding:0 14px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--line); }
+  .ghost:hover { box-shadow:inset 0 0 0 1px var(--muted); }
+  .note { margin:0; font-size:12.5px; color:var(--muted); }
+
+  .done { display:none; align-items:center; gap:10px; padding:12px; border-radius:12px; background:var(--soft); }
+  .card.approved .done { display:flex; }
+  .card.approved .actions, .card.approved .note { display:none; }
+  .done b { font-weight:500; flex:1; }
+  .ring { width:22px; height:22px; flex:none; transform:rotate(-90deg); }
+  .ring circle { fill:none; stroke-width:3; }
+  .ring .t { stroke:var(--line); }
+  .ring .f { stroke:var(--text); stroke-dasharray:63; stroke-dashoffset:0; }
+  .card.approved .ring .f { animation:drain 10s linear forwards; }
+  @keyframes drain { to { stroke-dashoffset:63; } }
+  @media (prefers-reduced-motion: reduce) { .hold.holding::before { transition:none; } }
+</style>
+</head>
+<body>
+  <section class="card" aria-labelledby="ap-title">
+    <div class="top"><span>agent wants to</span><span class="risk">can't be unsent</span></div>
+    <h2 id="ap-title">email 3 customers about their refund</h2>
+    <p class="why">because you asked me to clear out duplicate charges, and these three were refunded today.</p>
+    <ul class="plan" aria-label="recipients">
+      <li><label><input type="checkbox" checked /><span>mia@northwind.co</span><em>$48.00</em></label></li>
+      <li><label><input type="checkbox" checked /><span>jon@tallyho.io</span><em>$112.50</em></label></li>
+      <li><label><input type="checkbox" checked /><span>priya@quill.app</span><em>$64.00</em></label></li>
+    </ul>
+    <div class="actions">
+      <button class="hold" type="button" id="send">hold to send 3 emails</button>
+      <button class="ghost" type="button">edit draft</button>
+      <button class="ghost" type="button">i'll do it</button>
+    </div>
+    <p class="note">hold for a second. sending is the one step i can't take back.</p>
+    <div class="done" role="status">
+      <svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="12" cy="12" r="10"/><circle class="f" cx="12" cy="12" r="10"/></svg>
+      <b>sending in 10s</b>
+      <button class="ghost" type="button" id="undo">undo</button>
+    </div>
+  </section>
+<script>
+(() => {
+  const card = document.querySelector('.card'), send = document.getElementById('send'), status = card.querySelector('.done b');
+  const boxes = [...card.querySelectorAll('.plan input')];
+  const count = () => boxes.filter((b) => b.checked).length;
+  const label = () => { const n = count(); send.textContent = n ? `hold to send ${n} email${n > 1 ? 's' : ''}` : 'pick someone to email'; send.disabled = !n; };
+  boxes.forEach((b) => b.addEventListener('change', () => { b.closest('li').classList.toggle('off', !b.checked); label(); }));
+  let t = 0, cd = 0;
+  const start = (e) => { if (send.disabled || (e.type === 'keydown' && (e.repeat || !['Enter', ' '].includes(e.key)))) return; e.preventDefault(); send.classList.add('holding'); t = setTimeout(approve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1200); };
+  const stop = () => { clearTimeout(t); send.classList.remove('holding'); };
+  function approve() {
+    stop(); card.classList.add('approved');
+    let s = 10; status.textContent = `sending in ${s}s`;
+    cd = setInterval(() => { s--; status.textContent = s > 0 ? `sending in ${s}s` : `sent to ${count()} customers`; if (s <= 0) { clearInterval(cd); document.getElementById('undo').textContent = 'reset'; } }, 1000);
+  }
+  document.getElementById('undo').addEventListener('click', () => { clearInterval(cd); card.classList.remove('approved'); document.getElementById('undo').textContent = 'undo'; card.querySelector('.ring .f').style.animation = 'none'; requestAnimationFrame(() => card.querySelector('.ring .f').style.animation = ''); });
+  send.addEventListener('pointerdown', start); send.addEventListener('keydown', start);
+  ['pointerup', 'pointerleave', 'pointercancel', 'keyup'].forEach((ev) => send.addEventListener(ev, stop));
+  const mode = new URLSearchParams(location.search).get('mode'); if (mode) document.documentElement.dataset.mode = mode;
+  addEventListener('message', (e) => { if (e.data && e.data.woki === 'mode') document.documentElement.dataset.mode = e.data.mode; });
+})();
+</script>
+</body>
+</html>

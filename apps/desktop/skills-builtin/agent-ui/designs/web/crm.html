@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-direction="pipewell">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipewell — one pipeline from request to payment</title>
+<meta name="description" content="Requests, quotes, jobs and invoices for service businesses, on one board, with every customer conversation attached.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Direction — Pipewell: dependable, clear, outdoorsy-practical / never: salesy.
+     Sky and mountain photography as the only colour, Inter 400 display, soft grey pill groups in the nav,
+     stage colours (lavender, honey, mint) reserved for the pipeline.
+     Signature: the board is real — drag the customer card into Success and the stage pill answers. */
+  :root[data-direction="pipewell"] {
+    --weight-display: 400; --track-display: -0.03em;
+    --bg-1: #f3f3f4; --accent: #1b1b1f; --accent-fg: #fff; --accent-hover: #333;
+    --r-sm: 9px; --r: 12px; --r-lg: 14px; --r-xl: 18px;
+    --q: #e6e3fb; --q-fg: #4a3db8; --f: #fbefc9; --f-fg: #8a5a00; --s: #dff4e4; --s-fg: #1c7a3b;
+  }
+  :root[data-direction="pipewell"][data-theme="dark"] { --bg-1: #151517; --q: #2a2650; --q-fg: #c6bdff; --f: #3d3216; --f-fg: #f1cd77; --s: #17331f; --s-fg: #8fe0a6; --accent: #f1f1f1; --accent-fg: #111; }
+  .site-nav__in { height: 76px; }
+  .brand { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; gap: 2px; } .brand duet-icon { width: 26px; height: 26px; }
+  .pw-group { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--bg-1); margin-left: 16px; }
+  .pw-group a { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 14px; border-radius: 9px; font-size: 14px; color: var(--fg-2); }
+  .pw-group a:hover { background: var(--bg); }
+  .pw-group duet-icon { width: 13px; height: 13px; color: var(--fg-3); }
+  .site-nav__end .btn { --h: 38px; font-size: 14px; padding: 0 16px; border-radius: 12px; }
+  .pw-hero { position: relative; text-align: center; padding-top: 52px; overflow: hidden; isolation: isolate; }
+  .pw-hero > img.sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; -webkit-mask: linear-gradient(#0000, #000 18%); mask: linear-gradient(#0000, #000 18%); }
+  .pw-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 40% at 50% 26%, color-mix(in srgb, var(--bg) 92%, transparent), transparent 80%); }
+  .pw-tag { display: inline-flex; height: 32px; align-items: center; padding: 0 14px; border-radius: 12px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+  .pw-h1 { margin: 34px auto 0; max-width: 22ch; font: var(--weight-display) clamp(40px, 3.8vw, 52px)/1.12 var(--font-display); letter-spacing: var(--track-display); text-wrap: balance; }
+  .pw-lead { max-width: 52ch; margin: 22px auto 0; color: var(--fg-2); font-size: 15.5px; line-height: 1.5; }
+  .pw-cta { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
+  .pw-cta .btn { --h: 46px; font-size: 16px; padding: 0 18px; border-radius: 12px; }
+  .pw-app { position: relative; display: grid; grid-template-columns: 196px 1fr; width: min(100%, 1110px); height: 580px; margin: 36px auto 0; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--bg-2) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgba(30, 40, 60, .3); text-align: left; font-size: 10.5px; overflow: hidden; }
+  .pw-peaks { position: absolute; left: 50%; bottom: 0; width: min(1400px, 130%); transform: translateX(-50%); pointer-events: none; }
+  .pw-side { padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; color: var(--fg-2); background: color-mix(in srgb, var(--bg-2) 60%, transparent); }
+  .pw-side b { font-size: 12px; font-weight: 600; } .pw-side > small { color: var(--fg-3); font-size: 8.5px; line-height: 1.5; margin-bottom: 14px; }
+  .pw-side h5 { margin: 12px 0 4px; font-size: 9.5px; font-weight: 500; color: var(--fg-3); }
+  .pw-side a { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 7px; border-radius: 7px; font-size: 11px; }
+  .pw-side a.on { background: var(--bg-2); box-shadow: 0 0 0 1px var(--line); }
+  .pw-side a span { margin-left: auto; color: var(--fg-3); }
+  .pw-side duet-icon { width: 13px; height: 13px; }
+  .pw-main { padding: 12px 16px; background: var(--bg-2); display: flex; flex-direction: column; gap: 12px; min-width: 0; border-left: 1px solid var(--line); }
+  .pw-top { display: flex; align-items: center; gap: 10px; color: var(--fg-3); }
+  .pw-top .sel { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--fg); font-weight: 500; }
+  .pw-top .srch { margin-left: auto; width: 140px; height: 26px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .pw-top duet-icon { width: 13px; height: 13px; }
+  .pw-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pw-col { display: grid; gap: 8px; align-content: start; }
+  .pw-st { justify-self: start; padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 500; }
+  .pw-st.q { background: var(--q); color: var(--q-fg); } .pw-st.f { background: var(--f); color: var(--f-fg); } .pw-st.u { background: color-mix(in srgb, #3f86e8 14%, transparent); color: #2862b8; } .pw-st.s { background: var(--s); color: var(--s-fg); }
+  .pw-card { padding: 9px 10px; border-radius: 9px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.04); display: grid; gap: 6px; }
+  .pw-card header { display: flex; align-items: center; gap: 5px; font-weight: 600; } .pw-card header time { margin-left: auto; color: var(--fg-4); font-weight: 400; font-size: 9px; }
+  .pw-card header i { width: 10px; height: 10px; border-radius: 50%; background: #2fa25d; }
+  .pw-card p { color: var(--fg-2); font-size: 9.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pw-card footer { display: flex; align-items: center; gap: 4px; color: var(--fg-4); } .pw-card footer span { padding: 1px 5px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--fg-2); font-size: 8.5px; } .pw-card footer duet-icon { width: 11px; height: 11px; } .pw-card footer duet-icon:first-of-type { margin-left: auto; }
+  .pw-none { height: 38px; display: grid; place-items: center; border-radius: 9px; border: 1px dashed var(--line-2); color: var(--fg-4); }
+  .pw-trust { margin-top: 36px; padding: 22px 16px; box-shadow: inset 0 0 0 1px var(--line); }
+  .pw-trust p { font-size: 17px; color: var(--fg-2); }
+  .pw-logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; margin-top: 22px; color: var(--fg); }
+  .pw-logos span { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .pw-logos span:nth-child(2) { font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+  .pw-logos span:nth-child(3) { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 22px; }
+  .pw-logos span:nth-child(4) { letter-spacing: .3em; font-weight: 700; font-size: 15px; }
+  .pw-logos span:nth-child(5) { padding: 4px 8px; background: var(--fg); color: var(--bg); font-size: 12px; letter-spacing: .06em; }
+  .pw-why { padding-top: clamp(56px, 8vw, 80px); }
+  .pw-why h2 { font: var(--weight-display) clamp(30px, 2.6vw, 36px)/1.15 var(--font-display); letter-spacing: -0.02em; }
+  .pw-why p { margin-top: 18px; max-width: 46ch; color: var(--fg-2); font-size: 17px; line-height: 1.55; }
+  .pw-why .btn { margin-top: 16px; --h: 42px; font-size: 16px; border-radius: 10px; }
+  .pw-board { position: relative; margin-top: 24px; height: 560px; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: repeat(3, 268px); justify-content: center; gap: 24px; padding-top: 148px; }
+  .pw-board > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .pw-lane { position: relative; display: grid; align-content: start; gap: 8px; height: 100%; border-radius: 14px 14px 0 0; background: rgba(255,255,255,.92); padding: 12px; transition: box-shadow 160ms var(--ease); }
+  :root[data-theme="dark"] .pw-lane { background: rgba(20,20,22,.9); }
+  .pw-lane.is-over { box-shadow: 0 0 0 3px rgba(255,255,255,.8), 0 0 0 6px color-mix(in srgb, var(--s-fg) 40%, transparent); }
+  .pw-lane > .pw-st { position: absolute; top: -50px; left: 0; padding: 6px 12px; border-radius: 10px; font-size: 20px; transition: transform 300ms var(--spring); }
+  .pw-lane > .pw-st.pop { transform: scale(1.12) rotate(-2deg); }
+  .pw-ghost { height: 100px; border-radius: 10px; background: var(--bg-1); }
+  .pw-drag { padding: 12px; border-radius: 12px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.05); display: grid; gap: 8px; font-size: 13px; cursor: grab; touch-action: none; user-select: none; transition: transform 200ms var(--spring), box-shadow 200ms var(--ease); }
+  .pw-drag header { display: flex; align-items: center; gap: 6px; font-weight: 600; } .pw-drag header time { margin-left: auto; color: var(--fg-3); font-weight: 400; font-size: 12px; } .pw-drag header i { width: 14px; height: 14px; border-radius: 50%; background: #2fa25d; }
+  .pw-drag footer { display: flex; align-items: center; gap: 6px; } .pw-drag footer span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 7px; font-size: 12px; box-shadow: inset 0 0 0 1px var(--line-2); } .pw-drag footer .act { color: var(--s-fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-fg) 50%, transparent); }
+  .pw-drag.is-drag { cursor: grabbing; transform: rotate(6deg) scale(1.03); box-shadow: 0 0 0 1px var(--line), 0 24px 40px -12px rgba(0,0,0,.35); position: relative; z-index: 5; }
+  .pw-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: 12.5px; backdrop-filter: blur(8px); }
+  .pw-foot { display: flex; justify-content: space-between; padding: 40px 0 56px; color: var(--fg-3); font-size: 13px; }
+  @media (max-width: 899px) {
+    .pw-group { display: none; } .site-nav__end .btn--ghost:not(.site-menu), .site-nav__end .pw-soft { display: none; }
+    .pw-app { grid-template-columns: 1fr; height: 520px; } .pw-side { display: none; }
+    .pw-cols { grid-template-columns: repeat(4, 220px); overflow-x: auto; }
+    .pw-cta { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; }
+    .pw-board { grid-template-columns: repeat(3, 240px); justify-content: start; overflow-x: auto; padding: 120px 16px 0; }
+    .pw-logos { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap site-nav__in">
+    <a class="brand" href="#"><duet-icon name="check"></duet-icon>Pipewell</a>
+    <nav class="pw-group" aria-label="Main"><a href="#">Products<duet-icon name="chevron-down"></duet-icon></a><a href="#">Industries<duet-icon name="chevron-down"></duet-icon></a><a href="#">Resources<duet-icon name="chevron-down"></duet-icon></a><a href="#">Pricing</a></nav>
+    <div class="site-nav__end"><a class="btn btn--ghost" href="#">Customers</a><a class="btn pw-soft" href="#">Login</a><a class="btn btn--primary" href="#">Book a demo</a><button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden><a href="#">Products</a><a href="#">Industries</a><a href="#">Resources</a><a href="#">Pricing</a><a href="#">Customers</a><a href="#">Login</a><a class="btn btn--primary btn--lg btn--block" href="#" style="margin-top:6px">Book a demo</a></div>
+
+<main id="main">
+  <section class="pw-hero">
+    <img class="sky" data-asset="pipewell-sky" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=2400&q=80&auto=format" alt="">
+    <div class="wrap">
+      <span class="pw-tag">PIPEWELL CRM</span>
+      <h1 class="pw-h1" data-split>One pipeline. Manage every job from request to payment</h1>
+      <p class="pw-lead">Requests, quotes, jobs and invoices managed from a single board. Stop switching apps and keep every customer conversation next to the job it belongs to.</p>
+      <div class="pw-cta"><a class="btn btn--primary" href="#" data-magnetic>Get started</a><a class="btn" href="#" style="background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2)">Book a demo</a></div>
+      <div class="pw-app" data-reveal role="img" aria-label="Pipewell opportunity pipeline: new leads, in communication, follow ups and won, with customer messages on each card">
+        <aside class="pw-side"><b>Bayside Auto Body</b><small>167 Lombard Ave, Suite 2<br>(415) 555-0142</small>
+          <h5>Pipeline</h5><a class="on"><duet-icon name="columns"></duet-icon>Pipeline<span>3</span></a>
+          <h5>All channels</h5><a><duet-icon name="inbox"></duet-icon>All channels</a><a><duet-icon name="chat"></duet-icon>Text / SMS</a><a><duet-icon name="call"></duet-icon>Calls</a><a><duet-icon name="globe"></duet-icon>Website chat</a><a><duet-icon name="mail"></duet-icon>Email</a>
+          <h5>Teams</h5><a><duet-icon name="users"></duet-icon>Groups</a><a style="padding-left:24px">Sales team</a><a style="padding-left:24px">Support team</a><a><duet-icon name="chat-dots"></duet-icon>Direct messages</a></aside>
+        <div class="pw-main">
+          <div class="pw-top"><span class="sel">Opportunity pipeline<duet-icon name="chevron-down"></duet-icon></span>New sales opportunities<span class="srch"><duet-icon name="search"></duet-icon>Search…</span><duet-icon name="filter"></duet-icon><duet-icon name="users"></duet-icon><duet-icon name="settings"></duet-icon><span class="sel" style="font-weight:400"><duet-icon name="columns"></duet-icon>Column view</span></div>
+          <div class="pw-cols">
+            <div class="pw-col"><span class="pw-st q">New leads 3</span>
+              <article class="pw-card"><header><i></i>Sarah M.<time>Aug 26</time></header><p>My bumper got scraped pulling out of a parking spot. I wanted to get a quote before the weekend.</p><footer><span>Mark ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>James T.<time>Aug 26</time></header><p>Someone rear-ended me last week. Wondering if you bill insurance directly?</p><footer><span>Phil ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>Priya K.<time>Aug 25</time></header><p>Need my side mirror replaced and the door panel repainted to match.</p><footer><span>Phil ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article></div>
+            <div class="pw-col"><span class="pw-st f">In communication 3</span>
+              <article class="pw-card"><header><i style="background:#e8873f"></i>Carlos R.<time>Aug 24</time></header><p>Sent over photos of the damage this morning. I'm waiting to hear back on the estimate.</p><footer><span>Mark ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>Emily W.<time>Aug 23</time></header><p>Insurance approved the claim on their end. When's the earliest I can drop the car off?</p><footer><span>James ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>Devon L.<time>Aug 22</time></header><p>Hi, I'm following up. I texted over the VIN yesterday.</p><footer><span>Mark ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article></div>
+            <div class="pw-col"><span class="pw-st s">Follow ups 4</span>
+              <article class="pw-card"><header><i></i>Nina P.<time>Aug 20</time></header><p>Car's been in the shop a few days now, just checking on the timeline for the fender.</p><footer><span>James ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>Marcus B.<time>Aug 19</time></header><p>Getting the quote reviewed by my adjuster, should have an answer for you by Friday.</p><footer><span>Phil ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>Olivia S.<time>Aug 18</time></header><p>Paint match sample looked great in person, ready to book the appointment whenever.</p><footer><span>Mark ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article></div>
+            <div class="pw-col"><span class="pw-st u">Won 2</span>
+              <article class="pw-card"><header><i></i>Grace N.<time>Aug 15</time></header><p>Booked in for Thursday, full bumper cover and headlight replacement.</p><footer><span>James ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <article class="pw-card"><header><i></i>Andre F.<time>Aug 12</time></header><p>Confirmed drop-off tomorrow at 9am for the door dent repair.</p><footer><span>Mark ×</span><duet-icon name="call"></duet-icon><duet-icon name="check-circle"></duet-icon><duet-icon name="chat"></duet-icon></footer></article>
+              <div class="pw-none">No further opportunities</div></div>
+          </div>
+        </div>
+      </div>
+      <img class="pw-peaks" data-asset="pipewell-peaks" src="../assets/pipewell-peaks.png" alt="" onerror="this.remove()">
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="pw-trust" data-reveal><p>Trusted by 5,000+ shops and service businesses</p>
+      <div class="pw-logos" aria-label="Customers"><span>HARBOR TRUCK</span><span>◐ ONE DAY PAINTING</span><span>Riverside</span><span>KESTREL</span><span>BRANDLINE</span><span>△ ALDER</span><span>Moto Union</span></div></div>
+    <section class="pw-why" data-reveal><h2>Why teams use Pipewell</h2><p>Teams manage every job from inquiry to payment in the same place they talk to customers, so nothing waits on a copy-paste.</p><a class="btn btn--primary" href="#">Try demo</a></section>
+    <div class="pw-board" id="board" data-reveal>
+      <img data-asset="pipewell-board" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=2000&q=80&auto=format" alt="">
+      <div class="pw-lane" data-lane="Quoted"><span class="pw-st q">Quoted</span>
+        <article class="pw-drag" style="cursor:default"><header><i style="background:#8b6cf0"></i>Matt H.<time>May 1</time></header>I need to book a dental appointment. How much would the cost be for a cleaning?<footer><span class="act"><duet-icon name="check-circle" style="width:13px;height:13px"></duet-icon>Active</span><span>Lee ×</span></footer></article></div>
+      <div class="pw-lane" data-lane="Followed up"><span class="pw-st f">Followed up</span>
+        <article class="pw-drag" id="drag" aria-roledescription="draggable card" tabindex="0" aria-label="Sarah R. Press space, then arrow right, to move to Success"><header><i></i>Sarah R.<time>May 6</time></header>Great, thanks! I just confirmed my appointment with your receptionist.<footer><span class="act"><duet-icon name="check-circle" style="width:13px;height:13px"></duet-icon>Active</span><span>Dan ×</span></footer></article></div>
+      <div class="pw-lane" data-lane="Success"><span class="pw-st s">Success</span><div class="pw-ghost" aria-hidden="true"></div></div>
+      <span class="pw-hint">Drag Sarah's card into Success</span>
+    </div>
+    <footer class="pw-foot"><span>© 2026 Pipewell</span><span>Prices in USD. Cancel any time.</span></footer>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // signature: a real drag between lanes (pointer and keyboard)
+  const card = document.getElementById('drag'), lanes = [...document.querySelectorAll('.pw-lane')];
+  let sx, sy, over = null;
+  const drop = (lane) => {
+    if (!lane || lane.contains(card) && lane !== lanes[2]) { card.style.translate = ''; return; }
+    const ghost = lane.querySelector('.pw-ghost'); ghost ? ghost.replaceWith(card) : lane.appendChild(card);
+    card.style.translate = ''; const pill = lane.querySelector('.pw-st'); pill.classList.add('pop'); setTimeout(() => pill.classList.remove('pop'), 320);
+    document.querySelector('.pw-hint')?.remove(); toast('Sarah R. moved to ' + lane.dataset.lane, 'Appointment confirmed · Dan notified');
+  };
+  card.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.classList.add('is-drag'); });
+  card.addEventListener('pointermove', (e) => {
+    if (!card.classList.contains('is-drag')) return; card.style.translate = `${e.clientX - sx}px ${e.clientY - sy}px`;
+    over = lanes.find((l) => { const b = l.getBoundingClientRect(); return e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom; });
+    lanes.forEach((l) => l.classList.toggle('is-over', l === over && !l.contains(card)));
+  });
+  card.addEventListener('pointerup', () => { card.classList.remove('is-drag'); lanes.forEach((l) => l.classList.remove('is-over')); drop(over && !over.contains(card) ? over : null); });
+  card.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); const i = lanes.findIndex((l) => l.contains(card)); if (i < lanes.length - 1) drop(lanes[i + 1]); } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>toast stack · woki components</title>
+<!-- toast stack: toasts pile up behind each other, fan out on hover, pause while you read, and carry an undo.
+     plain html/css/js, no dependencies. light + dark via [data-mode]. by woki — free to use. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap" />
+<style>
+  :root { --bg:#fcfcfc; --card:#fff; --text:#1f1f1f; --muted:#6f6f6f; --line:#ececec; --ok:#1f8a4c; --font:"Inter",system-ui,sans-serif; }
+  [data-mode="dark"] { --bg:#0e0e0f; --card:#1a1a1c; --text:#ededed; --muted:#9b9b9b; --line:#2c2c30; --ok:#4cc38a; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px 24px 140px; background:var(--bg); color:var(--text); font:15px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+  .trigger { min-height:44px; padding:0 18px; border:0; border-radius:999px; background:var(--text); color:var(--card); font:inherit; font-weight:500; cursor:pointer; transition:transform .12s; }
+  .trigger:active { transform:scale(.97); }
+  .trigger:focus-visible, .toast button:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+  .stack { position:fixed; left:50%; bottom:24px; width:min(360px, calc(100vw - 32px)); height:62px; transform:translateX(-50%); }
+  .toast { position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:14px; background:var(--card); box-shadow:0 0 0 1px var(--line), 0 10px 30px -12px rgb(0 0 0 / .25); font-size:14px;
+    --y: calc(var(--i) * -10px); --s: calc(1 - var(--i) * .05);
+    transform:translateY(var(--y)) scale(var(--s)); opacity:calc(1 - var(--i) * .25); transition:transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; transform-origin:50% 100%; }
+  .stack:hover .toast, .stack:focus-within .toast { --y: calc(var(--i) * -100% - var(--i) * 8px); --s: 1; opacity:1; }
+  .toast.enter { transform:translateY(100%); opacity:0; }
+  .toast.leave { transform:translateY(calc(var(--y) + 12px)) scale(.96); opacity:0; }
+  .toast.gone { visibility:hidden; }
+  .toast .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); flex:none; }
+  .toast span { flex:1; }
+  .toast button { min-height:48px; padding:0 10px; border:0; border-radius:8px; background:none; font:inherit; font-size:13px; font-weight:500; color:var(--text); cursor:pointer; box-shadow:inset 0 0 0 1px var(--line); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition:opacity .2s; } }
+</style>
+</head>
+<body>
+  <button class="trigger" type="button">archive a thread</button>
+  <div class="stack" role="region" aria-label="notifications" aria-live="polite"></div>
+<script>
+(() => {
+  const stack = document.querySelector('.stack');
+  const MSGS = ['archived "q3 invoices"', 'archived "launch checklist"', 'archived "design review"', 'archived "offsite ideas"'];
+  let n = 0, hovering = false;
+  stack.addEventListener('pointerenter', () => { hovering = true; }); stack.addEventListener('pointerleave', () => { hovering = false; });
+  const layout = () => [...stack.children].reverse().forEach((t, i) => { t.style.setProperty('--i', i); t.classList.toggle('gone', i > 2); });
+  function toast(text) {
+    const t = document.createElement('div'); t.className = 'toast enter';
+    t.innerHTML = '<i class="dot" aria-hidden="true"></i><span></span><button type="button">undo</button>';
+    t.querySelector('span').textContent = text;
+    stack.appendChild(t); layout(); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.remove('enter')));
+    let left = 4000, last = performance.now();
+    const tick = (now) => { if (!t.isConnected) return; if (!hovering && !stack.matches(':focus-within')) left -= now - last; last = now; if (left <= 0) close(); else requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    const close = () => { t.classList.add('leave'); setTimeout(() => { t.remove(); layout(); }, 300); };
+    t.querySelector('button').addEventListener('click', () => { t.querySelector('span').textContent = 'restored'; t.querySelector('button').remove(); left = 1200; });
+  }
+  document.querySelector('.trigger').addEventListener('click', () => toast(MSGS[n++ % MSGS.length]));
+  setTimeout(() => toast(MSGS[n++]), 300); setTimeout(() => toast(MSGS[n++]), 700);
+  const mode = new URLSearchParams(location.search).get('mode'); if (mode) document.documentElement.dataset.mode = mode;
+  addEventListener('message', (e) => { if (e.data && e.data.woki === 'mode') document.documentElement.dataset.mode = e.data.mode; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<div class="stack-v" style="width:340px;gap:34px">
+  <div class="ui-range" data-x="range" data-fmt="{v} posts">
+    <div class="ui-range-top"><label for="rg-1">posts per week</label><output for="rg-1"></output></div>
+    <div class="ui-range-box">
+      <span class="ui-range-track"><i class="ui-range-fill"></i></span>
+      <span class="ui-range-ticks" aria-hidden="true"></span>
+      <span class="ui-range-thumb" aria-hidden="true"><b class="ui-range-tip"></b></span>
+      <input type="range" id="rg-1" min="0" max="28" step="1" value="12" />
+    </div>
+  </div>
+  <div class="ui-range ui-range--dual" data-x="range2" data-fmt="${v}">
+    <div class="ui-range-top"><span id="rg-2l">budget per month</span><output></output></div>
+    <div class="ui-range-box">
+      <span class="ui-range-track"><i class="ui-range-fill"></i></span>
+      <span class="ui-range-thumb" data-t="a" aria-hidden="true"><b class="ui-range-tip"></b></span>
+      <span class="ui-range-thumb" data-t="b" aria-hidden="true"><b class="ui-range-tip"></b></span>
+      <input type="range" min="0" max="500" step="10" value="80" aria-labelledby="rg-2l" aria-label="minimum" />
+      <input type="range" min="0" max="500" step="10" value="320" aria-labelledby="rg-2l" aria-label="maximum" />
+    </div>
+  </div>
+</div>

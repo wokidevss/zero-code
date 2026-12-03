@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Halyard</title>
+<meta name="aui:kind" content="page">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  .p-hero { padding: clamp(64px, 11vh, 120px) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+  .plan h2 { font-size: 14px; font-weight: 500; }
+  .plan .who { color: var(--fg-3); font-size: 13.5px; line-height: 1.5; min-height: 40px; }
+  .save { margin-top: -8px; display: inline-flex; align-self: flex-start; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 85%, var(--fg)); font-size: 12px; font-weight: 500; animation: pop-in 260ms var(--spring); }
+  .plans { overflow: visible; }
+  .plan--pick { border-radius: var(--r-xl); box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .plan .btn { margin-top: auto; }
+  .plan--pick { position: relative; }
+  .plan--pick .tag { position: absolute; top: 28px; right: 28px; }
+  .compare { margin-top: 24px; }
+  .compare summary { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-sm); color: var(--fg-2); font-size: 13.5px; font-weight: 500; cursor: pointer; list-style: none; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .compare summary::-webkit-details-marker { display: none; }
+  .compare[open] summary duet-icon { transform: rotate(180deg); }
+  .compare summary duet-icon { transition: transform var(--med) var(--ease); }
+  .compare .table { margin-top: 16px; }
+  .compare .table td:not(:first-child), .compare .table th:not(:first-child) { text-align: center; }
+  .yes { color: var(--fg); } .no { color: var(--fg-4); }
+  .faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; }
+  .faq details { box-shadow: inset 0 -1px 0 var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-size: 14.5px; font-weight: 500; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary duet-icon { color: var(--fg-3); transition: transform var(--med) var(--ease); }
+  .faq details[open] summary duet-icon { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 18px; color: var(--fg-3); font-size: 14px; line-height: 1.65; max-width: 60ch; }
+  @media (max-width: 899px) { .p-hero, .faq { grid-template-columns: 1fr; } .plan--pick .tag { position: static; align-self: flex-start; } }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap site-nav__in">
+    <a class="brand" href="landing.html"><span class="brand__mark" aria-hidden="true"></span>Halyard</a>
+    <nav class="site-links" aria-label="Main"><a href="landing.html#waitlists">Product</a><a href="landing.html#assist">Assist</a><a href="#" aria-current="page" style="color:var(--fg)">Pricing</a><a href="#">Changelog</a><a href="#">Docs</a></nav>
+    <div class="site-nav__end">
+      <button class="btn btn--ghost btn--icon btn--sm" type="button" data-theme-toggle aria-label="Switch theme" data-keep><duet-icon name="sun-moon"></duet-icon></button>
+      <a class="btn btn--ghost btn--sm" href="#">Log in</a>
+      <a class="btn btn--primary btn--sm btn--pill" href="#">Start free trial</a>
+      <button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden><a href="landing.html#waitlists">Product</a><a href="landing.html#assist">Assist</a><a href="#">Pricing</a><a href="#">Log in</a><a class="btn btn--primary btn--lg btn--block" href="#" style="margin-top:6px">Start free trial</a></div>
+
+<main id="main" class="wrap">
+  <section class="p-hero">
+    <div><h1 class="d-lg" data-split>Pricing that grows with your gyms</h1><p class="lead" style="margin-top:16px;max-width:44ch">One price per location, every feature included. Try it free for 30 days, no card needed.</p></div>
+    <div class="seg" role="group" aria-label="Billing" id="billing"><button type="button" aria-pressed="true" data-value="month">Monthly</button><button type="button" aria-pressed="false" data-value="year">Yearly · 2 months free</button></div>
+  </section>
+
+  <section class="plans" aria-label="Plans" data-reveal>
+    <article class="plan" data-spotlight data-reveal-item>
+      <h2>Single gym</h2><p class="who">For one location with up to a few hundred members.</p>
+      <div class="plan__price"><b data-roll data-m="£149" data-y="£124">£149</b><span data-per>per month</span></div>
+      <p class="save" hidden>£300 a year saved</p>
+      <ul><li><duet-icon name="check"></duet-icon>Bookings, waitlists, memberships</li><li><duet-icon name="check"></duet-icon>Front-desk iPad app</li><li><duet-icon name="check"></duet-icon>Assist, 200 actions a month</li><li><duet-icon name="check"></duet-icon>Email support, 1-day reply</li></ul>
+      <a class="btn btn--outline btn--lg btn--block" href="#">Start free trial</a>
+    </article>
+    <article class="plan plan--pick beam" data-spotlight data-reveal-item>
+      <span class="badge tag">For most groups</span>
+      <h2>Multi-site</h2><p class="who">For 2 or more gyms sharing members and staff.</p>
+      <div class="plan__price"><b data-roll data-m="£129" data-y="£108">£129</b><span data-per>per location / month</span></div>
+      <p class="save" hidden>£252 a year saved per location</p>
+      <ul><li><duet-icon name="check"></duet-icon>Everything in Single gym</li><li><duet-icon name="check"></duet-icon>Members book at any location</li><li><duet-icon name="check"></duet-icon>Assist, unlimited actions</li><li><duet-icon name="check"></duet-icon>Reports across locations</li><li><duet-icon name="check"></duet-icon>Chat support, 2-hour reply</li></ul>
+      <a class="btn btn--primary btn--lg btn--block shine" href="#" data-magnetic=".12">Start free trial<duet-icon class="arrow" name="arrow-right"></duet-icon></a>
+    </article>
+    <article class="plan" data-spotlight data-reveal-item>
+      <h2>Chains</h2><p class="who">For 10+ locations, or if you need SSO and a contract.</p>
+      <div class="plan__price"><b>Custom</b></div>
+      <ul><li><duet-icon name="check"></duet-icon>Everything in Multi-site</li><li><duet-icon name="check"></duet-icon>SSO and audit log</li><li><duet-icon name="check"></duet-icon>Migration done for you</li><li><duet-icon name="check"></duet-icon>Named account manager</li></ul>
+      <a class="btn btn--outline btn--lg btn--block" href="#">Talk to us</a>
+    </article>
+  </section>
+
+  <details class="compare">
+    <summary>Compare plans<duet-icon name="chevron-down"></duet-icon></summary>
+    <div style="overflow-x:auto">
+      <table class="table">
+        <thead><tr><th>Only the differences</th><th>Single gym</th><th>Multi-site</th><th>Chains</th></tr></thead>
+        <tbody>
+          <tr><td>Assist actions per month</td><td>200</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Members book across locations</td><td class="no">—</td><td class="yes"><duet-icon name="check" style="margin:auto"></duet-icon></td><td class="yes"><duet-icon name="check" style="margin:auto"></duet-icon></td></tr>
+          <tr><td>Cross-location reports</td><td class="no">—</td><td class="yes"><duet-icon name="check" style="margin:auto"></duet-icon></td><td class="yes"><duet-icon name="check" style="margin:auto"></duet-icon></td></tr>
+          <tr><td>SSO and audit log</td><td class="no">—</td><td class="no">—</td><td class="yes"><duet-icon name="check" style="margin:auto"></duet-icon></td></tr>
+          <tr><td>Support reply time</td><td>1 day</td><td>2 hours</td><td>2 hours, named contact</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="section faq" aria-labelledby="faq-h" style="padding-bottom:120px">
+    <h2 class="d-sm" id="faq-h">Questions gym owners ask</h2>
+    <div>
+      <details><summary>Do you take a cut of class payments?<duet-icon name="plus"></duet-icon></summary><p>No. Payments go through your own Stripe account. You pay Stripe's card fee (1.5% + 20p in the UK) and nothing to us on top.</p></details>
+      <details><summary>What counts as an Assist action?<duet-icon name="plus"></duet-icon></summary><p>One approved job, like "credit these 22 members" or "email everyone booked on Friday". Reading data and drafting are free; only actions you approve count.</p></details>
+      <details><summary>Can we move from Mindbody mid-month?<duet-icon name="plus"></duet-icon></summary><p>Yes. We import members, passes and the timetable, run both side by side for a week, and switch when you say so. Your first month on Halyard is free.</p></details>
+      <details><summary>What happens to our data if we leave?<duet-icon name="plus"></duet-icon></summary><p>Export everything as CSV at any time from Settings. After you cancel we keep it for 90 days, then delete it.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><a class="brand" href="landing.html"><span class="brand__mark" aria-hidden="true"></span>Halyard</a><span>Prices exclude VAT.</span></div></footer>
+<script>
+  // yearly: digits roll to the new price, the saving appears, "billed yearly" replaces "per month"
+  document.getElementById('billing').addEventListener('change', (e) => {
+    const y = e.detail === 'year';
+    document.querySelectorAll('[data-m]').forEach((b) => roll(b, y ? b.dataset.y : b.dataset.m));
+    document.querySelectorAll('.save').forEach((p) => { p.hidden = !y; });
+    document.querySelectorAll('[data-per]').forEach((p) => { p.textContent = p.textContent.replace(y ? 'month' : 'month, billed yearly', y ? 'month, billed yearly' : 'month'); });
+  });
+</script>
+</body>
+</html>

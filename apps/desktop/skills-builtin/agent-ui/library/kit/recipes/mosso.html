@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-kit="mosso">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosso — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+@media (min-width: 900px) { .mo-actions { margin-left: 0 !important; } }
+.k-nav { min-height: calc(var(--u) * 60); }
+.k-logo--boxed { padding: calc(var(--u) * 7) calc(var(--u) * 9); font-size: calc(var(--u) * 13); }
+.k-nav--seg .k-nav__links { padding: calc(var(--u) * 4); }
+.k-nav--seg .k-nav__link { height: calc(var(--u) * 23); padding: 0 calc(var(--u) * 11); font-size: calc(var(--u) * 11); }
+.k-nav--seg .k-nav__pill { height: calc(var(--u) * 23); }
+.k-hero__body { padding-bottom: calc(var(--u) * 70) !important; }
+@media (max-width: 899px) { .k-hero__body { padding-top: 96px !important; padding-bottom: 40svh !important; } [data-k-bg="dotmatrix"] { top: 56% !important; height: 44% !important; } }
+.k-display { font-family: "VT323", monospace; font-size: calc(var(--u) * 52); letter-spacing: .04em; line-height: 1.1; -webkit-text-stroke: .018em currentColor; }
+.k-hero .k-sub { font-size: calc(var(--u) * 13.5); color: #4b5d66; max-width: 46ch; margin-top: calc(var(--u) * -6); }
+.k-hero .k-btn--lg { --h: calc(var(--u) * 37); font-size: calc(var(--u) * 13.5); padding: 0 calc(var(--u) * 21); }
+.k-logos--cells .k-logos__item { min-height: calc(var(--u) * 51); font-size: calc(var(--u) * 13); --k-logo-strip-ink: rgba(205, 214, 219, .62); }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: pixel-font hero on misty grey, dot-matrix mountain with glowing flows, dark segmented nav, square pink CTA, dark logo cells.
+     Measurements and notes: vault/references/landing-2026/mosso/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header k-header--abs">
+  <nav class="k-nav k-nav--seg k-wrap" style="max-width:none" aria-label="Main">
+    <a class="k-logo k-logo--boxed" href="#"><span class="k-mark k-mark--hex" style="--k-mark:#f2476d;--s:calc(var(--u) * 15.3)"></span>MOSSO</a>
+    <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#" aria-current="page">Platform</a></li><li><a class="k-nav__link" href="#">Features</a></li><li><a class="k-nav__link" href="#">Use cases</a></li><li><a class="k-nav__link" href="#">Pricing</a></li></ul>
+    <div class="k-nav__actions mo-actions"><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </nav>
+</header>
+<div class="k-sheet k-sheet--dark" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo k-logo--boxed">MOSSO</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Platform</a><a href="#">Features</a><a href="#">Use cases</a><a href="#">Pricing</a>
+  <a class="k-btn k-btn--square k-btn--block" href="#">Start free trial</a>
+</div>
+<main id="main">
+  <section class="k-hero k-hero--screen">
+    <div class="k-hero__bg" data-visual><div class="k-bg k-bg--mist k-bg--scanlines"></div><canvas data-k-bg="dotmatrix" data-cell="13" style="position:absolute;inset:0" data-illustration aria-hidden="true"></canvas></div>
+    <div class="k-hero__body k-wrap" style="max-width:none;justify-content:center;padding-bottom:12vh">
+      <div class="k-stack k-stack--left" style="max-width:calc(var(--u) * 569.4)">
+        <h1 class="k-display k-display--upper k-rise">Stop cyber attacks before they happen</h1>
+        <p class="k-sub k-rise" style="--i:1;max-width:48ch">Real-time AI to detect hidden vulnerabilities, stop intrusions, and give you 24/7 protection.</p>
+        <div class="k-actions k-rise" style="--i:2"><a class="k-btn k-btn--square k-btn--lg" href="#">Start free trial</a></div>
+      </div>
+    </div>
+    <div class="k-logos k-logos--cells k-logos--dark" aria-label="Customers"><span class="k-logos__item k-wm--light">pendo</span><span class="k-logos__item k-wm--wide">Rippling</span><span class="k-logos__item k-wm--round">airbnb</span><span class="k-logos__item k-wm--geo">amazon</span><span class="k-logos__item k-wm--geo">pipedrive</span><span class="k-logos__item k-wm--wide">Atlassian</span><span class="k-logos__item k-wm--round">zoom</span></div>
+  </section>
+</main>
+</body>
+</html>

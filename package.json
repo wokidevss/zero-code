@@ -1,0 +1,20 @@
+{
+  "name": "zero-code",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm --filter @zero/web dev",
+    "build": "pnpm --filter @zero/web build",
+    "desktop": "pnpm --filter @zero/desktop dev",
+    "desktop:start": "pnpm --filter @zero/desktop start",
+    "dist": "pnpm --filter @zero/desktop dist:win",
+    "typecheck": "pnpm --filter @zero/web exec tsc --noEmit -p ."
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  },
+  "license": "MIT"
+}

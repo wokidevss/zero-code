@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>agent run · woki components</title>
+<!-- agent run: a live checklist instead of a spinner. each step says what it's doing, on what, with limits.
+     plain html/css/js, no dependencies. light + dark via [data-mode]. by woki — free to use. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap" />
+<style>
+  :root { --bg:#fcfcfc; --card:#fff; --text:#1f1f1f; --muted:#6f6f6f; --line:#ececec; --ok:#1f8a4c; --bad:#c2410c; --run:#1f1f1f; --font: "Inter", system-ui, sans-serif; }
+  [data-mode="dark"] { --bg:#0e0e0f; --card:#161618; --text:#ededed; --muted:#9b9b9b; --line:#2a2a2d; --ok:#4cc38a; --bad:#ff8a5c; --run:#ededed; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--text); font:15px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+
+  .run { width:min(420px,100%); background:var(--card); border-radius:16px; box-shadow:0 0 0 1px var(--line), 0 12px 32px -16px rgb(0 0 0 / .18); overflow:hidden; }
+  .run-head { display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--line); }
+  .run-title { font-weight:500; flex:1; min-width:0; }
+  .run-time { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; }
+  .steps { list-style:none; margin:0; padding:8px 0; }
+  .step { display:grid; grid-template-columns:20px 1fr; gap:10px; padding:7px 16px; opacity:0; transform:translateY(4px); transition:opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+  .step.shown { opacity:1; transform:none; }
+  .mark { width:18px; height:18px; margin-top:2px; border-radius:50%; display:grid; place-items:center; box-shadow:inset 0 0 0 1.5px var(--line); }
+  .mark svg { width:12px; height:12px; }
+  .step[data-state="running"] .mark { box-shadow:inset 0 0 0 1.5px var(--run); }
+  .step[data-state="running"] .mark::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--run); animation:pulse 1s ease-in-out infinite; }
+  .step[data-state="done"] .mark { background:var(--ok); box-shadow:none; color:#fff; }
+  .step[data-state="failed"] .mark { background:var(--bad); box-shadow:none; color:#fff; }
+  @keyframes pulse { 50% { transform:scale(.55); opacity:.5; } }
+  .label { font-weight:450; }
+  .step[data-state="running"] .label { font-weight:500; }
+  @keyframes breathe { 50% { opacity:.55; } }
+  @keyframes shine { from { background-position:100% 0; } to { background-position:0 0; } }
+  .detail { display:block; font-size:13px; color:var(--muted); }
+  .step[data-state="failed"] .detail { color:var(--bad); }
+  .run-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px 14px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .summary b { color:var(--text); font-weight:500; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .ghost { min-height:44px; padding:0 12px; border:0; border-radius:999px; background:none; box-shadow:inset 0 0 0 1px var(--line); }
+  .ghost:hover { box-shadow:inset 0 0 0 1px var(--muted); }
+  .ghost:active { transform:scale(.97); }
+  .ghost:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { .step { transition:none; } .step[data-state="running"] .label { animation:none; color:var(--text); background:none; } .step[data-state="running"] .mark::after { animation:none; } }
+</style>
+</head>
+<body>
+  <section class="run" aria-labelledby="run-title">
+    <header class="run-head">
+      <span class="run-title" id="run-title">refund 3 duplicate orders</span>
+      <span class="run-time" aria-hidden="true">0.0s</span>
+    </header>
+    <ol class="steps" aria-live="polite"></ol>
+    <footer class="run-foot">
+      <span class="summary">starting…</span>
+      <button class="ghost" type="button" id="replay">run again</button>
+    </footer>
+  </section>
+<script>
+(() => {
+  // action word + specific item + limits, per step (after Victor Yocco, Smashing Magazine, May 2026)
+  const STEPS = [
+    { label: 'reading orders from the last 7 days', detail: '412 orders in shopify', ms: 900 },
+    { label: 'matching duplicate charges', detail: 'same card, same total, under 2 minutes apart', ms: 1200 },
+    { label: 'refunding #4021', detail: '$48.00 to visa ••42', ms: 700 },
+    { label: 'refunding #4033', detail: '$112.50 to mastercard ••07', ms: 700 },
+    { label: 'refunding #4040', detail: 'stripe returned "charge already refunded"', ms: 800, fail: true },
+    { label: 'emailing customers', detail: '2 sent · 1 skipped (no refund issued)', ms: 900 },
+  ];
+  const tick = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg>';
+  const cross = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3.5 3.5 5 5m0-5-5 5"/></svg>';
+  const list = document.querySelector('.steps'), time = document.querySelector('.run-time'), sum = document.querySelector('.summary');
+  let timer = 0, run = 0;
+  function start() {
+    const id = ++run; list.innerHTML = ''; sum.textContent = 'starting…';
+    const t0 = performance.now(); clearInterval(timer);
+    timer = setInterval(() => { time.textContent = ((performance.now() - t0) / 1000).toFixed(1) + 's'; }, 100);
+    let ok = 0, failed = 0, i = 0;
+    const next = () => {
+      if (id !== run) return;
+      if (i >= STEPS.length) {
+        clearInterval(timer);
+        sum.innerHTML = failed ? `<b>${ok} of ${STEPS.length} steps done.</b> 1 refund needs you.` : `<b>all ${ok} steps done.</b>`;
+        return;
+      }
+      const s = STEPS[i++];
+      const li = document.createElement('li'); li.className = 'step'; li.dataset.state = 'running';
+      li.innerHTML = `<span class="mark" aria-hidden="true"></span><span><span class="label"></span><span class="detail" hidden></span></span>`;
+      li.querySelector('.label').textContent = s.label;
+      list.appendChild(li); requestAnimationFrame(() => li.classList.add('shown'));
+      sum.textContent = `step ${i} of ${STEPS.length}`;
+      setTimeout(() => {
+        if (id !== run) return;
+        li.dataset.state = s.fail ? 'failed' : 'done';
+        li.querySelector('.mark').innerHTML = s.fail ? cross : tick;
+        const d = li.querySelector('.detail'); d.textContent = s.detail; d.hidden = false;
+        s.fail ? failed++ : ok++;
+        next();
+      }, s.ms);
+    };
+    next();
+  }
+  document.getElementById('replay').addEventListener('click', start);
+  const mode = new URLSearchParams(location.search).get('mode'); if (mode) document.documentElement.dataset.mode = mode;
+  addEventListener('message', (e) => { if (e.data && e.data.woki === 'mode') document.documentElement.dataset.mode = e.data.mode; });
+  start();
+})();
+</script>
+</body>
+</html>

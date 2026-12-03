@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-kit="baked">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baked — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-nav { min-height: calc(var(--u) * 46); padding-block: 0; }
+.k-logo { --k-logo-size: calc(var(--u) * 20) !important; }
+.k-nav__link { font-size: calc(var(--u) * 10.5); height: calc(var(--u) * 28); padding: 0 calc(var(--u) * 8); color: #24242a; }
+.k-display { font-size: calc(var(--u) * 43); max-width: calc(var(--u) * 360); text-wrap: wrap; }
+.bk-photo { filter: hue-rotate(-28deg) saturate(1.4) contrast(1.05) brightness(1.14); }
+.k-hero__media::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#3a3fd6 0, rgba(70, 64, 220, .8) 22%, rgba(110, 80, 220, .35) 46%, rgba(150, 90, 220, .1) 70%, rgba(150, 90, 230, .18) 100%); mix-blend-mode: multiply; z-index: 1; }
+.k-hero__media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, transparent .5px, rgba(255, 255, 255, .22) 1.1px) 0 0 / 3px 3px; z-index: 1; }
+.k-hero__media .k-chat { z-index: 2; }
+.k-nav__link duet-icon { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+.k-nav__actions .k-btn { --h: calc(var(--u) * 25); font-size: calc(var(--u) * 10.5); padding: 0 calc(var(--u) * 12); }
+.k-hero--split { min-height: 0; height: calc(var(--u) * 464); grid-template-columns: 480fr 520fr; }
+.k-hero--split .k-hero__text { padding: 0 calc(var(--u) * 40); gap: calc(var(--u) * 18); }
+.k-hero--split .k-sub { font-size: calc(var(--u) * 14); line-height: 1.45; max-width: 44ch; }
+.k-hero--split .k-actions { margin-top: calc(var(--u) * 6); gap: calc(var(--u) * 7); }
+.k-hero--split .k-actions .k-btn { --h: calc(var(--u) * 24); font-size: calc(var(--u) * 10.5); padding: 0 calc(var(--u) * 13); }
+.k-chat { gap: calc(var(--u) * 8); }
+.k-chat__card { width: calc(var(--u) * 246); padding: calc(var(--u) * 12); gap: calc(var(--u) * 9); font-size: calc(var(--u) * 10.5); line-height: 1.5; border-radius: calc(var(--u) * 10); --k-glass-card: rgba(150, 120, 210, .38); }
+.k-chat__me { padding: calc(var(--u) * 5) calc(var(--u) * 10); }
+.k-chat__slots { flex-wrap: nowrap; gap: calc(var(--u) * 4); }
+.k-chat__slot { height: calc(var(--u) * 20); font-size: calc(var(--u) * 9.5); padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 5); gap: calc(var(--u) * 3); white-space: nowrap; }
+.k-chat__slot duet-icon { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+.k-chat__input { min-height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 6) 0 calc(var(--u) * 9); border-radius: calc(var(--u) * 8); }
+.k-chat__input .k-prompt__send { width: calc(var(--u) * 26) !important; height: calc(var(--u) * 26) !important; }
+.k-chat__rail { padding: calc(var(--u) * 6) calc(var(--u) * 4); gap: calc(var(--u) * 6); }
+.k-chat__rail span { width: calc(var(--u) * 26); height: calc(var(--u) * 26); }
+.k-chat__rail duet-icon { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+.k-logos--spread { padding: calc(var(--u) * 22) calc(var(--u) * 26); }
+.k-logos--spread .k-logos__item { font-size: calc(var(--u) * 17); }
+@media (max-width: 899px) { .k-hero--split { height: auto; } .k-hero--split .k-hero__media { min-height: 420px; } }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: edge-to-edge split: grotesk headline on a pale panel, painted landscape on the right carrying a glass chat card that shows the product doing the job.
+     Measurements and notes: vault/references/landing-2026/baked/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header" style="background:#fff;border-bottom:1px solid rgba(0,0,0,.06)">
+  <nav class="k-nav k-nav--spread k-wrap" style="max-width:none;padding-inline:clamp(calc(var(--u) * 13.9),4vw,calc(var(--u) * 55.6))" aria-label="Main">
+    <a class="k-logo" href="#" style="--k-logo-size:calc(var(--u) * 19.4);font-weight:600;--k-mark:#1f4fe6"><span class="k-mark k-mark--chevrons"></span>Baked</a>
+    <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#" style="font-weight:500">Products<duet-icon name="chevron-down"></duet-icon></a></li><li><a class="k-nav__link" href="#" style="font-weight:500">Solutions<duet-icon name="chevron-down"></duet-icon></a></li><li><a class="k-nav__link" href="#" style="font-weight:500">Developer<duet-icon name="chevron-down"></duet-icon></a></li><li><a class="k-nav__link" href="#" style="font-weight:500">Resources<duet-icon name="chevron-down"></duet-icon></a></li><li><a class="k-nav__link" href="#" style="font-weight:500">Pricing</a></li></ul>
+    <div class="k-nav__actions"><a class="k-nav__link" href="#" style="font-weight:500">Docs</a><a class="k-btn k-btn--outline-strong k-btn--pill k-btn--sm" href="#">Log in</a><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </nav>
+</header>
+<div class="k-sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo" style="font-weight:600"><span class="k-mark k-mark--chevrons"></span>Baked</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Products</a><a href="#">Solutions</a><a href="#">Developer</a><a href="#">Resources</a><a href="#">Pricing</a><a href="#">Docs</a>
+  <a class="k-btn k-btn--pill k-btn--block" href="#">Get started</a>
+</div>
+<main id="main">
+  <section class="k-hero k-hero--split">
+    <div class="k-hero__text">
+      <h1 class="k-display k-rise">Work moves faster when AI takes the next step.</h1>
+      <p class="k-sub k-rise" style="--i:1;color:var(--k-ink)">Baked turns conversations into action, schedules meetings, follows up on tasks, and keeps everything moving.</p>
+      <div class="k-actions k-rise" style="--i:2"><a class="k-btn k-btn--pill" href="#">Get started</a><a class="k-btn k-btn--outline-strong k-btn--pill" href="#">See how it works</a></div>
+    </div>
+    <div class="k-hero__media" data-visual>
+      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80&auto=format" alt="" class="bk-photo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%">
+      <div class="k-chat">
+        <div class="k-chat__card k-glass" data-allow="backdrop">
+          <p style="margin:0">Looks like you're chatting with Antonio and Laura in the #launch-project-chat and need to book a meeting. Would you like me to find a good time?</p>
+          <span class="k-chat__me">yes!</span>
+          <p style="margin:0">You're all available during these times:</p>
+          <div class="k-chat__slots"><span class="k-chat__slot"><duet-icon name="clock"></duet-icon>Monday at 3:00 PM</span><span class="k-chat__slot"><duet-icon name="clock"></duet-icon>Tuesday at 1:00 PM</span></div>
+          <label class="k-chat__input"><span class="k-sr">Message</span><input type="text" value="book it for monday" style="background:none;border:0;color:inherit;font:inherit;flex:1;outline:0"><button class="k-prompt__send" style="width:calc(var(--u) * 27.8);height:calc(var(--u) * 27.8);background:none;color:#fff" aria-label="Send"><duet-icon name="send"></duet-icon></button></label>
+        </div>
+        <div class="k-chat__rail k-glass" data-allow="backdrop" aria-hidden="true"><span><duet-icon name="arrow-up"></duet-icon></span><span><duet-icon name="globe"></duet-icon></span><span><duet-icon name="user"></duet-icon></span><span><duet-icon name="search"></duet-icon></span><span><duet-icon name="calendar"></duet-icon></span></div>
+      </div>
+    </div>
+  </section>
+  <div class="k-logos k-logos--spread " style="--k-logo-strip-ink:#6b6b72;background:#fff" aria-label="Customers"><span class="k-logos__item k-wm--light">ramp</span><span class="k-logos__item k-wm--geo">deel.</span><span class="k-logos__item k-wm--geo">Klarna</span><span class="k-logos__item k-wm--round">OpenSea</span><span class="k-logos__item k-wm--light">dYdX</span><span class="k-logos__item k-wm--geo">bitso</span><span class="k-logos__item k-wm--round">fomo</span><span class="k-logos__item k-wm--wide">Blackbird</span><span class="k-logos__item k-wm--round">gusto</span></div>
+</main>
+</body>
+</html>

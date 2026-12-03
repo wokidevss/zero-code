@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune — describe your site, publish it tonight</title>
+<meta name="description" content="Describe the site you need. Dune writes the pages, picks the layout and publishes it on your domain.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Prompt-led variant (references: dune, goop, juma). The prompt box is the hero. */
+  :root { --accent: #3d45c8; --accent-hover: #4a52d6; }
+  :root[data-theme="dark"] { --accent: #5158e6; }
+  .p-hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); min-height: 100svh; padding: clamp(10px, 1.4vw, 20px); }
+  .p-left { position: relative; display: flex; flex-direction: column; padding: 0 clamp(8px, 2vw, 28px) clamp(20px, 4vw, 48px); }
+  .p-left::before { content: ""; position: absolute; inset: -20px; z-index: -1; }
+  .card-nav { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 18px; margin-top: 6px; border-radius: 16px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line), var(--shadow-1); }
+  .card-nav .site-links { margin-left: 18px; }
+  .card-nav .site-links a { font-size: 14px; }
+  .p-copy { margin-top: auto; display: grid; gap: 24px; padding-top: 80px; }
+  .p-copy h1 { font: 400 clamp(46px, 5.2vw, 84px)/1.02 var(--font-display); letter-spacing: -0.06em; }
+  .p-copy .lead { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.45; color: var(--fg-3); max-width: 30ch; }
+  .p-panel { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; display: grid; place-items: center; padding: 24px; min-height: 560px; }
+  .prompt { width: min(100%, 680px); border-radius: 18px; padding: 24px 20px 16px 26px; background: rgba(70, 90, 220, .28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 30px 80px -30px rgba(10, 10, 60, .6); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); color: #fff; }
+  .prompt p { min-height: 64px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; letter-spacing: -0.015em; }
+  .prompt .row { margin-top: 14px; }
+  .chip-g { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .13); color: #fff; font-size: 14px; cursor: pointer; transition: background-color var(--fast) var(--ease); }
+  .chip-g duet-icon { width: 17px; height: 17px; }
+  @media (hover: hover) and (pointer: fine) { .chip-g:hover { background: rgba(255, 255, 255, .22); } }
+  .go { margin-left: auto; width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #2b2d9a; cursor: pointer; box-shadow: 0 6px 20px -6px rgba(0, 0, 0, .4); transition: transform 160ms var(--spring); }
+  .go duet-icon { width: 22px; height: 22px; }
+  .go:active { transform: scale(.92); }
+  .suggest { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+  .suggest button { height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(60, 190, 220, .34); color: #fff; font-size: 14px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color var(--fast) var(--ease), transform 160ms var(--spring); }
+  @media (hover: hover) and (pointer: fine) { .suggest button:hover { background: rgba(255, 255, 255, .24); transform: translateY(-1px); } }
+  /* styles strip */
+  .styles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 48px; }
+  .sty { border-radius: 16px; overflow: hidden; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line); transition: transform 300ms var(--spring), box-shadow var(--med) var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .sty:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line-2), 0 20px 40px -20px rgba(0, 0, 0, .3); } }
+  .sty__img { aspect-ratio: 4 / 3; position: relative; overflow: hidden; }
+  .sty__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sty__img b { position: absolute; left: 14px; bottom: 12px; color: #fff; font: 500 20px/1.1 var(--font-display); letter-spacing: -0.02em; text-shadow: 0 1px 10px rgba(0, 0, 0, .5); }
+  .sty footer { display: flex; justify-content: space-between; padding: 12px 14px; font-size: 13px; color: var(--fg-3); }
+  /* edit by talking */
+  .talk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 48px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; background: var(--bg-1); }
+  .talk__chat { padding: 24px; display: grid; gap: 12px; align-content: start; border-right: 1px solid var(--line); font-size: 14px; }
+  .bub { justify-self: end; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--accent); color: #fff; line-height: 1.5; }
+  .bub--ai { justify-self: start; border-radius: 14px 14px 14px 4px; background: var(--bg-2); color: var(--fg-2); box-shadow: 0 0 0 1px var(--line); }
+  .talk__site { padding: 24px; display: grid; place-items: center; }
+  .mini { width: 100%; max-width: 420px; border-radius: 12px; overflow: hidden; background: #fbf7f1; color: #2a2118; box-shadow: 0 0 0 1px var(--line), 0 20px 50px -24px rgba(0, 0, 0, .35); font-family: Georgia, serif; }
+  .mini img { width: 100%; height: 150px; object-fit: cover; }
+  .mini div { padding: 16px 18px 20px; }
+  .mini h4 { font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+  .mini table { width: 100%; margin-top: 10px; font: 13px/1.9 var(--font); border-collapse: collapse; }
+  .mini td:last-child { text-align: right; color: #6a5b4a; }
+  .mini tr.new td { background: #ffe9a8; transition: background-color 1.2s var(--ease); }
+  @media (max-width: 899px) { .chip-g, .suggest button { min-height: 44px; } .p-hero { grid-template-columns: 1fr; } .card-nav .site-links { display: none; } .p-copy { padding-top: 48px; } .styles { grid-template-columns: 1fr 1fr; } .talk { grid-template-columns: 1fr; } .talk__chat { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="p-hero">
+    <div class="p-left">
+      <div class="bg-layer dots-bg" style="inset:-24px -24px -24px -40px;z-index:-1"></div>
+      <nav class="card-nav" aria-label="Main"><a class="brand" href="#"><span class="brand__mark" aria-hidden="true"></span>Dune</a><span class="site-links"><a href="#styles">Styles</a><a href="#talk">How it works</a><a href="#">Pricing</a></span><a class="btn btn--sm" href="#" style="margin-left:auto"><img src="https://cdn.simpleicons.org/apple/1b1b1f" alt="" width="15" height="15">Download</a></nav>
+      <div class="p-copy">
+        <h1 data-split>Describe your site. Publish it tonight.</h1>
+        <p class="lead">Dune writes the pages, picks a layout that fits, takes bookings or payments, and puts it on your domain.</p>
+        <div class="hero__actions" style="margin-top:4px"><a class="btn btn--xl btn--accent shine" href="#" data-magnetic=".15"><img src="https://cdn.simpleicons.org/apple/ffffff" alt="" width="17" height="17">Download for Mac</a><a class="btn btn--xl btn--ghost" href="#talk">See it work</a></div>
+      </div>
+    </div>
+    <div class="p-panel" data-visual>
+      <div class="bg-layer"><canvas data-shader="beams" data-colors="#211a8c,#3b2fd8,#4fd6ee,#b6f3ff" data-speed="1.1" aria-hidden="true"></canvas></div>
+      <div style="width:100%;display:grid;justify-items:center">
+        <form class="prompt" onsubmit="return false" aria-label="Describe your site">
+          <p><span data-typing="A booking site for my yoga studio with class times and online payments|A menu site for my café that shows today's specials|A portfolio for my wedding photography with a contact form"></span><span class="caret" aria-hidden="true"></span></p>
+          <div class="row"><button class="chip-g" type="button"><duet-icon name="attach"></duet-icon>Attach</button><button class="chip-g" type="button"><duet-icon name="palette"></duet-icon>Style</button><button class="go" aria-label="Build site" data-toast="Building your site" data-toast-text="About 40 seconds"><duet-icon name="arrow-up"></duet-icon></button></div>
+        </form>
+        <div class="suggest"><button type="button">Portfolio for a photographer</button><button type="button">Launch page for my app</button><button type="button">Menu site for a café</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="styles" aria-labelledby="s1" data-reveal>
+    <div class="section__head" data-reveal-item><h2 class="d-md" id="s1">Start from a look you like</h2><p>Pick a style or paste a site you admire. Dune keeps the type, spacing and colour consistent on every page it writes.</p></div>
+    <div class="styles">
+      <a class="sty" href="#" data-reveal-item><div class="sty__img"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=700&q=70&auto=format" alt="" loading="lazy"><b>Field</b></div><footer><span>Serif · warm paper</span><span>Studios</span></footer></a>
+      <a class="sty" href="#" data-reveal-item><div class="sty__img"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700&q=70&auto=format" alt="" loading="lazy"><b>Lagoon</b></div><footer><span>Clean · teal</span><span>Travel</span></footer></a>
+      <a class="sty" href="#" data-reveal-item><div class="sty__img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=70&auto=format" alt="" loading="lazy"><b>Grove</b></div><footer><span>Editorial · green</span><span>Cafés</span></footer></a>
+      <a class="sty" href="#" data-reveal-item><div class="sty__img"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=70&auto=format" alt="" loading="lazy"><b>Summit</b></div><footer><span>Bold · blue</span><span>Outdoors</span></footer></a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="talk" aria-labelledby="s2" data-reveal>
+    <div class="section__head" data-reveal-item><h2 class="d-md" id="s2">Change it by saying so</h2><p>No editor to learn. Ask for the change in plain words and watch the page update. Every version is kept, so you can go back.</p></div>
+    <div class="talk" data-reveal-item>
+      <div class="talk__chat">
+        <span class="bub">Add the Thursday 7pm candlelit flow, £16</span>
+        <span class="bub bub--ai">Added it under Thursday, between Yin and Hatha. It takes bookings the same way as the other classes.</span>
+        <span class="bub">Can the price be £14 for members?</span>
+        <span class="bub bub--ai">Done — members see £14 when they're signed in, everyone else £16.</span>
+      </div>
+      <div class="talk__site"><div class="mini" aria-label="Preview of the yoga studio site"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=70&auto=format" alt="" loading="lazy"><div><h4>Stillwater Yoga · Thursday</h4><table><tr><td>6:00pm Yin</td><td>£14</td></tr><tr class="new"><td>7:00pm Candlelit flow</td><td>£16 · £14 members</td></tr><tr><td>8:15pm Hatha</td><td>£14</td></tr></table></div></div></div>
+    </div>
+  </section>
+
+  <section class="final wrap" aria-labelledby="s3"><h2 class="d-md" id="s3" data-reveal style="max-width:14ch">Your site, by tomorrow morning</h2><div class="hero__actions"><a class="btn btn--xl btn--accent" href="#"><img src="https://cdn.simpleicons.org/apple/ffffff" alt="" width="17" height="17">Download for Mac</a></div></section>
+</main>
+<footer class="footer"><div class="wrap row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><a class="brand" href="#"><span class="brand__mark" aria-hidden="true"></span>Dune</a><span>Photos: Unsplash</span></div></footer>
+<script>
+  document.querySelectorAll('.suggest button').forEach((b) => b.addEventListener('click', () => { const t = document.querySelector('[data-typing]'); t.removeAttribute('data-typing'); t.textContent = b.textContent; }));
+</script>
+</body>
+</html>

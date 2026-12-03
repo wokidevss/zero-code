@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-kit="lansen">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lansen — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-nav { min-height: calc(var(--u) * 56); padding-block: 0; }
+.k-logo { --k-logo-size: calc(var(--u) * 15) !important; }
+.k-nav .k-btn--sm { --h: calc(var(--u) * 27); font-size: calc(var(--u) * 11.5); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 6); }
+.k-hero__body { padding-top: calc(var(--u) * 116) !important; }
+.k-display { font-size: calc(var(--u) * 44); line-height: 1.04; }
+.k-hero .k-sub { font-size: calc(var(--u) * 12.5) !important; max-width: 36ch; line-height: 1.35; }
+.k-btn--raised { --h: calc(var(--u) * 31); font-size: calc(var(--u) * 11.5); padding: 0 calc(var(--u) * 17); border-radius: calc(var(--u) * 7); }
+.k-stack { --k-stack-gap: calc(var(--u) * 14) !important; }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: calm centred serif with one italic accent word, indigo raised button, painted meadow filling the screen from the middle down, no links in the nav.
+     Measurements and notes: vault/references/landing-2026/lansen/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header k-header--abs">
+  <nav class="k-nav k-nav--min k-wrap" style="max-width:none;padding-inline:clamp(calc(var(--u) * 11.1),2.2vw,calc(var(--u) * 27.8))" aria-label="Main">
+    <a class="k-logo" href="#" style="--k-logo-size:calc(var(--u) * 18.1);font-weight:400;--k-mark:#4b3fe0"><span class="k-mark k-mark--checker"></span>Lansen</a>
+    <div class="k-nav__actions"><a class="k-btn k-btn--soft k-btn--round k-btn--sm" href="#" data-k-keep>Sign in</a></div>
+  </nav>
+</header>
+<main id="main">
+  <section class="k-hero k-hero--center k-hero--screen">
+    <div class="k-hero__bg" data-visual><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=2000&q=80&auto=format" alt="" style="position:absolute;inset:30% 0 0;width:100%;height:70%;object-fit:cover;object-position:50% 70%;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.35) 18%,#000 46%);mask:linear-gradient(transparent,rgba(0,0,0,.35) 18%,#000 46%)"></div>
+    <div class="k-hero__body" style="padding-top:clamp(calc(var(--u) * 69.4),18vh,calc(var(--u) * 145.8))">
+      <div class="k-stack k-wrap">
+        <h1 class="k-display k-rise">Build quietly.<br><span class="k-accent-word">Launch <em>beautifully.</em></span></h1>
+        <p class="k-sub k-rise" style="--i:1;color:var(--k-ink);max-width:40ch">The calm workspace for founders and creators turning late-night ideas into products.</p>
+        <div class="k-actions k-rise" style="--i:2"><a class="k-btn k-btn--raised" href="#">Start Building<duet-icon class="k-arrow" name="arrow-right"></duet-icon></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

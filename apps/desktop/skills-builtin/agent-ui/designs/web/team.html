@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-direction="daypart">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daypart — project management for remote teams</title>
+<meta name="description" content="Project plans that know when your remote team is working, and hand each day's work to the next time zone.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Direction — Daypart: calm, exact, international / never: hustle.
+     Stone-grey paper, ink type at 500, a single electric blue for "now" and the primary app action,
+     watercolour landscapes as the only colour. Signature: the "now" line sweeps across everyone's working day. */
+  :root[data-direction="daypart"] {
+    --weight-display: 500; --track-display: -0.03em;
+    --bg: #f2f2f0; --bg-1: #ebebe8; --bg-2: #ffffff; --bg-3: #ececea; --bg-4: #e2e2df;
+    --fg: #121212; --fg-2: #333331; --fg-3: #5c5c58; --fg-4: #a2a29c;
+    --accent: #2b55f0; --accent-hover: #3d66ff;
+    --r-sm: 5px; --r: 6px; --r-lg: 8px; --r-xl: 10px;
+  }
+  :root[data-direction="daypart"][data-theme="dark"] { --bg: #0e0e0d; --bg-1: #141413; --bg-2: #181817; --bg-3: #20201f; --bg-4: #2a2a28; --fg: #f1f1ee; --fg-2: #d2d2cd; --fg-3: #93938d; --fg-4: #5f5f5a; --accent: #5b7dff; }
+  .site-nav__in { height: 68px; }
+  .site-links { margin-inline: auto; gap: 14px; } .site-links a { font-size: 14px; color: var(--fg-2); }
+  .dp-mark { width: 20px; height: 20px; flex: none; }
+  .brand { font-size: 22px; font-weight: 600; letter-spacing: -0.05em; }
+
+  .dp-hero { position: relative; display: grid; grid-template-columns: minmax(0, 520px) 1fr; padding-top: 80px; min-height: 420px; }
+  .dp-mist { position: absolute; right: -32px; top: 0; width: 62%; height: 460px; z-index: -1; overflow: hidden; -webkit-mask: radial-gradient(70% 70% at 70% 40%, #000 30%, transparent 75%); mask: radial-gradient(70% 70% at 70% 40%, #000 30%, transparent 75%); }
+  .dp-mist img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); opacity: .5; }
+  .dp-mist::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent .9px, var(--bg) 1.5px) 0 0 / 4px 4px; }
+  .dp-eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .02em; color: var(--fg); text-transform: uppercase; }
+  .dp-eyebrow em { font-style: normal; color: var(--fg-3); }
+  .dp-h1 { margin-top: 28px; font: var(--weight-display) clamp(40px, 4.4vw, 56px)/1.08 var(--font-display); letter-spacing: var(--track-display); }
+  .dp-lead { margin-top: 32px; max-width: 44ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: var(--fg-2); }
+  .dp-actions { display: flex; gap: 10px; margin-top: 30px; }
+
+  /* the product */
+  .dp-stage { position: relative; margin-top: 28px; border-radius: var(--r-lg); overflow: hidden; padding: clamp(16px, 5.6vw, 64px) clamp(12px, 13vw, 170px) 0; isolation: isolate; }
+  .dp-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .dp-app { display: grid; grid-template-columns: 148px 1fr; height: 610px; border-radius: 8px 8px 0 0; background: var(--bg-2); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 30px 60px -20px rgba(20, 40, 30, .35); font-size: 9.5px; color: var(--fg); overflow: hidden; }
+  :root[data-theme="dark"] .dp-app { background: #141413; }
+  .dp-side { display: flex; flex-direction: column; gap: 1px; padding: 12px 8px; border-right: 1px solid var(--line); background: var(--bg-2); }
+  :root[data-theme="dark"] .dp-side { background: #141413; }
+  .dp-side b { display: flex; align-items: center; gap: 5px; font-size: 14px; letter-spacing: -0.04em; margin: 0 0 10px 4px; }
+  .dp-search { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 6px; margin-bottom: 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--fg-4); }
+  .dp-side a { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; border-radius: 4px; color: var(--fg-2); }
+  .dp-side a.sub { padding-left: 16px; }
+  .dp-side a.on { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+  .dp-side duet-icon { width: 11px; height: 11px; }
+  .dp-side .n { margin-left: auto; min-width: 13px; height: 13px; border-radius: 7px; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 8px; }
+  .dp-plan { margin: auto 0 6px; padding: 8px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg-3); font-size: 8.5px; line-height: 1.4; }
+  .dp-plan strong { display: block; color: var(--fg); font-weight: 500; }
+  .dp-plan span { display: inline-block; margin-top: 6px; padding: 3px 7px; border-radius: 3px; background: var(--accent); color: #fff; }
+  .dp-main { display: flex; flex-direction: column; min-width: 0; padding: 10px 14px; gap: 10px; }
+  .dp-top { display: flex; align-items: center; gap: 10px; }
+  .dp-top h3 { font-size: 13px; font-weight: 500; margin-right: 6px; }
+  .dp-tab { height: 18px; padding: 0 6px; border-radius: 3px; display: inline-flex; align-items: center; gap: 4px; color: var(--fg-3); }
+  .dp-tab.on { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+  .dp-tab i { font-style: normal; opacity: .7; }
+  .dp-top .sp { flex: 1; }
+  .dp-btn { height: 22px; padding: 0 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .dp-btn.pri { background: var(--accent); color: #fff; box-shadow: none; }
+  .dp-btn duet-icon { width: 10px; height: 10px; }
+  .dp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .dp-kpis div { padding: 8px 10px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); }
+  .dp-kpis small { font: 7.5px/1 var(--font-mono); text-transform: uppercase; color: var(--fg-4); letter-spacing: .04em; }
+  .dp-kpis b { display: block; margin: 5px 0 3px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .dp-kpis span { color: var(--fg-3); font-size: 8px; }
+  .dp-tools { display: flex; align-items: center; gap: 6px; }
+  .dp-now { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--fg-3); font-size: 8.5px; }
+  .dp-now::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .dp-tbl { position: relative; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .dp-r { display: grid; grid-template-columns: 1.35fr 1fr .9fr 1.4fr 1fr .8fr .5fr 16px; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-top: 1px solid var(--line); }
+  .dp-r.h { height: 22px; border-top: 0; background: var(--bg-1); font: 7.5px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--fg-4); }
+  .dp-r:not(.h):hover { background: var(--hover); }
+  .dp-who { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+  .dp-av { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-3); font-size: 6px; font-weight: 600; flex: none; }
+  .dp-mono { font-family: var(--font-mono); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dp-mono em { font-style: normal; color: var(--fg-3); font-family: var(--font); font-size: 8.5px; }
+  .dp-day { position: relative; height: 4px; border-radius: 2px; background: var(--bg-3); }
+  .dp-day i { position: absolute; top: 0; bottom: 0; left: var(--s); width: var(--w); border-radius: 2px; background: var(--c, var(--fg-4)); }
+  .dp-day i.on { --c: var(--accent); }
+  .dp-line { position: absolute; top: 22px; bottom: 0; width: 1px; background: color-mix(in srgb, var(--fg) 55%, transparent); pointer-events: none; transition: left 1.2s var(--ease); }
+  .dp-line::before { content: ""; position: absolute; top: -3px; left: -2.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); }
+  .dp-proj { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+  .dp-proj::before { content: ""; width: 5px; height: 5px; border-radius: 1px; background: var(--c, var(--accent)); flex: none; }
+  .dp-cap { display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+  .dp-cap i { width: 28px; height: 3px; border-radius: 2px; background: var(--fg); }
+  .dp-cap.over i { background: #c4302b; } .dp-cap.over { color: #c4302b; }
+  .dp-st { justify-self: start; padding: 1px 5px; border-radius: 3px; font-size: 7.5px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--fg-3); }
+  .dp-st.on { color: #178048; box-shadow: inset 0 0 0 1px color-mix(in srgb, #178048 35%, transparent); background: color-mix(in srgb, #178048 8%, transparent); }
+  .dp-st.off { color: #b06a00; background: color-mix(in srgb, #c58a00 12%, transparent); box-shadow: none; }
+  .dp-pop { position: absolute; z-index: 3; left: 120px; top: 34px; width: 210px; padding: 10px; border-radius: 6px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line), 0 14px 30px -10px rgba(0, 0, 0, .25); display: grid; gap: 8px; font-size: 9px; opacity: 0; transform: translateY(4px); transition: opacity 160ms var(--ease), transform 160ms var(--ease), top 160ms var(--ease); pointer-events: none; }
+  .dp-pop.is-in { opacity: 1; transform: none; }
+  .dp-pop header { display: flex; align-items: center; gap: 7px; }
+  .dp-pop header .dp-av { width: 20px; height: 20px; font-size: 7px; }
+  .dp-pop header b { font-weight: 500; font-size: 10px; } .dp-pop header small { display: block; color: var(--fg-3); font-size: 8px; }
+  .dp-pop .ok { margin-left: auto; padding: 1px 6px; border-radius: 8px; color: #178048; box-shadow: inset 0 0 0 1px color-mix(in srgb, #178048 40%, transparent); font-size: 7.5px; }
+  .dp-pop dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .dp-pop dt { color: var(--fg-4); font-size: 7.5px; } .dp-pop dd { margin: 2px 0 0; }
+  .dp-pop footer { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .dp-pop footer span { height: 20px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line-2); } .dp-pop footer span + span { background: var(--accent); color: #fff; box-shadow: none; }
+
+  /* proof + features */
+  .dp-trust { display: flex; justify-content: space-between; margin-top: 40px; font: 500 13px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .02em; color: var(--fg-3); }
+  .dp-logos { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin-top: 22px; font-size: 22px; color: var(--fg-3); letter-spacing: -0.02em; }
+  .dp-logos span:nth-child(3) { font-size: 24px; letter-spacing: -0.04em; } .dp-logos span:nth-child(4) { font-size: 15px; letter-spacing: .12em; font-weight: 500; align-self: center; }
+  .dp-feature { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: center; padding: clamp(80px, 12vw, 150px) 0 40px; }
+  .dp-feature::before { content: ""; position: absolute; inset: 20% 0 0 30%; z-index: -1; background: radial-gradient(circle, color-mix(in srgb, var(--fg) 14%, transparent) .7px, transparent 1.2px) 0 0 / 5px 5px; -webkit-mask: radial-gradient(50% 50% at 50% 50%, #000, transparent); mask: radial-gradient(50% 50% at 50% 50%, #000, transparent); }
+  .dp-feature h2 { font: var(--weight-display) clamp(36px, 4vw, 52px)/1.1 var(--font-display); letter-spacing: var(--track-display); }
+  .dp-feature p { margin-top: 56px; max-width: 44ch; color: var(--fg-2); font-size: 15px; }
+  .dp-feature .dp-actions { margin-top: 44px; align-items: center; }
+  .dp-ms { padding: 22px; border-radius: 12px; background: color-mix(in srgb, var(--bg-2) 85%, transparent); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0, 0, 0, .2); display: grid; gap: 18px; font-size: 13px; }
+  .dp-ms header { display: flex; align-items: flex-start; gap: 8px; } .dp-ms header b { font-weight: 500; } .dp-ms header small { display: block; color: var(--fg-3); font-size: 11px; }
+  .dp-ms .pill { padding: 4px 10px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 11.5px; } .dp-ms header .pill:first-of-type { margin-left: auto; }
+  .dp-ms h4 { font-weight: 500; font-size: 13px; margin-bottom: 8px; }
+  .dp-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; } .dp-tags span { padding: 2px 6px; border-radius: 4px; }
+  .dp-track { position: relative; height: 56px; }
+  .dp-track i { position: absolute; height: 5px; border-radius: 3px; }
+  .dp-track b { position: absolute; top: -10px; bottom: 6px; width: 1px; background: #e0566a; } .dp-track b::before { content: ""; position: absolute; top: -3px; left: -3px; width: 7px; height: 7px; border-radius: 50%; background: #e0566a; }
+  .dp-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-bottom: 96px; }
+  .dp-cells div { padding: 24px 20px; box-shadow: inset 0 0 0 1px var(--line-2); background: color-mix(in srgb, var(--bg-2) 50%, transparent); }
+  .dp-cells h3 { font: 500 20px/1.2 var(--font); letter-spacing: -0.02em; } .dp-cells p { margin-top: 14px; color: var(--fg-2); font-size: 14.5px; }
+  @media (max-width: 899px) {
+    .dp-hero { grid-template-columns: 1fr; padding-top: 48px; } .dp-mist { right: 0; width: 100%; opacity: .6; }
+    .dp-stage { padding: 20px 12px 0; } .dp-app { grid-template-columns: 1fr; height: 460px; } .dp-side { display: none; }
+    .dp-kpis { grid-template-columns: 1fr 1fr; } .dp-r { grid-template-columns: 1.4fr 1.2fr .8fr 16px; } .dp-r > :nth-child(2), .dp-r > :nth-child(5), .dp-r > :nth-child(6), .dp-r > :nth-child(7) { display: none; } .dp-line, .dp-pop { display: none; }
+    .dp-tab:not(.on) { display: none; }
+    .dp-trust span:last-child { display: none; } .dp-logos { justify-content: flex-start; font-size: 18px; }
+    .dp-feature { grid-template-columns: 1fr; } .dp-feature p { margin-top: 20px; }
+    .dp-cells { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap site-nav__in">
+    <a class="brand" href="#"><svg class="dp-mark" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="1" y="2" width="5" height="2.4"/><rect x="1" y="6" width="5" height="2.4"/><rect x="1" y="10" width="5" height="2.4"/><rect x="1" y="14" width="5" height="2.4"/><rect x="7.5" y="1" width="3" height="18"/><rect x="12" y="4" width="6" height="2.4"/><rect x="12" y="8.8" width="4.5" height="2.4"/><rect x="12" y="13.6" width="6" height="2.4"/></svg>daypart</a>
+    <nav class="site-links" aria-label="Main"><a href="#product">Product</a><a href="#tracking">For managers</a><a href="#">Integrations</a><a href="#">Pricing</a></nav>
+    <div class="site-nav__end">
+      <a class="btn btn--ghost" href="#">Log in</a>
+      <a class="btn btn--primary" href="#">Start free<duet-icon class="arrow" name="arrow-right"></duet-icon></a>
+      <button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden><a href="#product">Product</a><a href="#tracking">For managers</a><a href="#">Integrations</a><a href="#">Pricing</a><a href="#">Log in</a><a class="btn btn--primary btn--lg btn--block" href="#" style="margin-top:6px">Start free</a></div>
+
+<main id="main" class="wrap">
+  <section class="dp-hero">
+    <div class="dp-mist" aria-hidden="true"><img data-asset="daypart-mist" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1400&q=80&auto=format" alt=""></div>
+    <div>
+      <p class="dp-eyebrow">Boost <em>remote</em> team efficiency</p>
+      <h1 class="dp-h1" data-split>Project management for remote teams.</h1>
+      <p class="dp-lead">Daypart holds your project plans and shows when your remote team is working, then hands each day's work to the next time zone.</p>
+      <div class="dp-actions"><a class="btn btn--primary btn--lg" href="#" data-magnetic>Start free<duet-icon class="arrow" name="arrow-right"></duet-icon></a><a class="btn btn--outline btn--lg" href="#">Book a demo</a></div>
+    </div>
+  </section>
+
+  <div class="dp-stage" id="product" data-reveal>
+    <img data-asset="daypart-watercolour" src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?w=2000&q=80&auto=format" alt="" style="filter:saturate(.7) sepia(.15) brightness(1.08)">
+    <div class="dp-app" role="img" aria-label="Daypart People view: 24 people, their local time, working hours against yours, project and capacity">
+      <aside class="dp-side">
+        <b><svg class="dp-mark" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor" style="width:13px;height:13px"><rect x="1" y="2" width="5" height="2.4"/><rect x="1" y="6" width="5" height="2.4"/><rect x="1" y="10" width="5" height="2.4"/><rect x="1" y="14" width="5" height="2.4"/><rect x="7.5" y="1" width="3" height="18"/><rect x="12" y="4" width="6" height="2.4"/><rect x="12" y="8.8" width="4.5" height="2.4"/><rect x="12" y="13.6" width="6" height="2.4"/></svg>daypart</b>
+        <span class="dp-search"><duet-icon name="search" style="width:10px;height:10px"></duet-icon>Quick search</span>
+        <a><duet-icon name="home"></duet-icon>Home</a><a><duet-icon name="list"></duet-icon>Timeline</a><a><duet-icon name="users"></duet-icon>Team</a>
+        <a class="sub on"><duet-icon name="user"></duet-icon>People</a><a class="sub"><duet-icon name="folder"></duet-icon>Projects</a><a class="sub"><duet-icon name="chart-bar"></duet-icon>Capacity</a>
+        <a><duet-icon name="arrow-left-right"></duet-icon>Handoffs<span class="n">3</span></a><a><duet-icon name="clock"></duet-icon>Meeting finder</a><a><duet-icon name="calendar"></duet-icon>Time off</a><a><duet-icon name="layers"></duet-icon>Integrations</a>
+        <div class="dp-plan"><strong>Starter plan</strong>Upgrade to add handoffs and the week planner.<br><span>Upgrade</span></div>
+        <a><duet-icon name="help"></duet-icon>Getting started</a><a><duet-icon name="settings"></duet-icon>Settings</a>
+      </aside>
+      <div class="dp-main">
+        <div class="dp-top"><h3>People</h3><span class="dp-tab on">Everyone <i>24</i></span><span class="dp-tab">On now <i>9</i></span><span class="dp-tab">Freelancers <i>11</i></span><span class="dp-tab">Time off <i>3</i></span><span class="sp"></span><span class="dp-btn"><duet-icon name="clock"></duet-icon>Find a time</span><span class="dp-btn pri"><duet-icon name="plus"></duet-icon>Invite person</span></div>
+        <div class="dp-kpis"><div><small>On now</small><b>9 of 24</b><span>12 off · 3 on time off</span></div><div><small>Today's overlap</small><b>08:00 – 10:30</b><span>Your time · 14 people share it</span></div><div><small>Open handoffs</small><b>3</b><span>2 due before 18:00</span></div><div><small>Over capacity</small><b style="color:#c4302b">2</b><span>Maya Okafor, Paolo Reyes</span></div></div>
+        <div class="dp-tools"><span class="dp-btn"><duet-icon name="filter"></duet-icon>Filter</span><span class="dp-btn"><duet-icon name="bookmark"></duet-icon>Saved view</span><span class="dp-now" id="nowLbl">Now 08:50 PT</span><span class="dp-btn"><duet-icon name="columns"></duet-icon>Columns</span></div>
+        <div class="dp-tbl" id="tbl">
+          <div class="dp-r h"><span>Name</span><span>Role</span><span>Local time</span><span>Working day · your time</span><span>Project</span><span>Capacity</span><span>Status</span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dp-trust"><span>Trusted by distributed teams at</span><span>Client stories →</span></div>
+  <div class="dp-logos" aria-label="Customers"><span>Halyard</span><span>Moth &amp; Fern</span><span>oddhour</span><span>KILNWORKS</span><span>Paper Tiger</span><span>Northfold</span></div>
+
+  <section class="dp-feature" id="tracking" data-reveal>
+    <div><h2>Time tracking<br>Made easy</h2><p>Your team is spread across the map with the tools they need to complete tasks and log their hours and progress.</p><div class="dp-actions"><a class="btn btn--primary btn--lg" href="#">Try demo<duet-icon class="arrow" name="arrow-right"></duet-icon></a><a class="btn btn--ghost btn--lg" href="#">View pricing</a></div></div>
+    <div class="dp-ms" data-tilt>
+      <header><div><b>Multi page website</b><small>Elevant Studio</small></div><span class="pill">3 members</span><span class="pill"><span data-count="30">30</span>% done</span></header>
+      <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:16px"><div><h4>Assigned roles</h4><div class="dp-tags" style="display:grid;gap:6px"><span style="background:#f3f08a;color:#4a4500;justify-self:start">Design</span><span style="justify-self:start"><span style="background:#ffc98a;color:#5a3000;padding:2px 6px;border-radius:4px">Development</span> <span style="background:#9fe6e6;color:#044;padding:2px 6px;border-radius:4px">Testing</span></span></div></div><div><h4>Due dates</h4><div class="dp-tags" style="color:var(--fg-3)"><span style="box-shadow:inset 0 0 0 1px var(--line-2)">Oct 20 · Design approve</span><span style="box-shadow:inset 0 0 0 1px var(--line-2)">Nov 25 · Testing done</span><span style="box-shadow:inset 0 0 0 1px var(--line-2)">Dec 15 · Launch</span></div></div></div>
+      <div><h4>Milestones</h4><div class="dp-track"><i style="left:0;right:0;top:14px;background:var(--bg-3)"></i><i style="left:20%;width:38%;top:14px;background:#f2a43c"></i><i style="left:52%;width:44%;top:26px;background:#7fd8d8"></i><i style="left:0;width:24%;top:38px;background:#e5e58a"></i><b style="left:22%"></b><b style="left:55%"></b><b style="left:85%"></b></div></div>
+    </div>
+  </section>
+  <div class="dp-cells" data-reveal>
+    <div data-reveal-item><h3>Time zone friendly</h3><p>Schedules adjust to everyone's time zone, so "Thursday 10:00" means the same moment for all.</p></div>
+    <div data-reveal-item><h3>Async work sessions</h3><p>Each person gets a quiet block to work and a clear handoff when their day ends.</p></div>
+    <div data-reveal-item><h3>Easy progress tracking</h3><p>Hours, tasks and milestones roll up per project, so nobody asks "where are we?" on a call.</p></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const people = [
+    ['MO', 'Maya Okafor', 'Design Lead', '11:50', 'Toronto', [32, 30, 1], 'Atlas rebrand', '#2b55f0', 118, 'on'],
+    ['PR', 'Paolo Reyes', 'Engineer', '08:50', 'Vancouver', [38, 34, 0], 'Northwind app', '#f2994a', 105, ''],
+    ['IC', 'Inês Carvalho', 'Product Designer', '16:50', 'Lisbon', [8, 32, 1], 'Atlas rebrand', '#2b55f0', 80, 'on'],
+    ['JW', 'Jonas Weber', 'Developer', '17:50', 'Berlin', [0, 36, 0], 'Northwind app', '#f2994a', 99, ''],
+    ['AT', 'Aiko Tanaka', 'Illustrator', '00:50', 'Tokyo', [62, 30, 0], 'Fieldnotes site', '#178048', 40, ''],
+    ['SW', 'Sam Whitlock', 'Creative Director', '08:50', 'Vancouver', [38, 32, 1], 'Atlas rebrand', '#2b55f0', 78, 'on'],
+    ['LF', 'Lucía Fernández', 'Copywriter', '10:50', 'Mexico City', [30, 32, 1], 'Fieldnotes site', '#178048', 60, 'on'],
+    ['TA', 'Tunde Adeyemi', 'Brand Designer', '17:50', 'Lagos', [0, 40, 1], 'Kiln packaging', '#7c4fe0', 85, 'on'],
+    ['PR', 'Priya Raman', 'UX Researcher', '22:20', 'Bengaluru', [0, 18, 0], 'Northwind app', '#f2994a', 50, ''],
+    ['RS', 'Rafael Souza', '3D Artist', '13:50', 'São Paulo', [20, 34, 1], 'Kiln packaging', '#7c4fe0', 75, 'on'],
+    ['HL', 'Hannah Lindqvist', 'Project Manager', '17:50', 'London', [4, 36, 0], 'Atlas rebrand', '#2b55f0', 95, 'off'],
+    ['NK', 'Noah Klein', 'Developer', '11:50', 'New York', [28, 34, 1], 'Fieldnotes site', '#178048', 65, 'on'],
+    ['ZM', 'Zanele Mokoena', 'Art Director', '18:50', 'Cape Town', [0, 34, 0], 'Atlas rebrand', '#2b55f0', 55, ''],
+  ];
+  const tbl = document.getElementById('tbl');
+  tbl.insertAdjacentHTML('beforeend', people.map((p) => `<div class="dp-r" data-p="${p[1]}"><span class="dp-who"><span class="dp-av">${p[0]}</span>${p[1]}</span><span class="truncate">${p[2]}</span><span class="dp-mono">${p[3]} <em>${p[4]}</em></span><span class="dp-day"><i class="${p[5][2] ? 'on' : ''}" style="--s:${p[5][0]}%;--w:${p[5][1]}%"></i></span><span class="dp-proj" style="--c:${p[7]}">${p[6]}</span><span class="dp-cap ${p[8] > 100 ? 'over' : ''}"><i style="width:${Math.min(100, p[8]) * .28}px"></i>${p[8]}%</span><span class="dp-st ${p[9]}">${p[9] === 'on' ? '• On' : p[9] === 'off' ? 'Time off' : 'Off'}</span><span style="color:var(--fg-4)">···</span></div>`).join(''));
+  // signature: the "now" line sweeps to the current position on the working-day column
+  const line = document.createElement('div'); line.className = 'dp-line'; tbl.appendChild(line);
+  const place = () => {
+    const head = tbl.querySelector('.dp-r.h > span:nth-child(4)'); if (!head) return;
+    const tb = tbl.getBoundingClientRect(), hb = head.getBoundingClientRect();
+    const d = new Date(), frac = (d.getHours() * 60 + d.getMinutes()) / 1440;
+    line.style.left = (hb.left - tb.left + hb.width * frac) + 'px';
+    document.getElementById('nowLbl').textContent = 'Now ' + d.toTimeString().slice(0, 5) + ' your time';
+  };
+  line.style.left = '0px'; requestAnimationFrame(() => requestAnimationFrame(place)); addEventListener('resize', place); setInterval(place, 30000);
+  // hover a person → profile card follows the row
+  const pop = document.createElement('div'); pop.className = 'dp-pop'; tbl.appendChild(pop);
+  tbl.addEventListener('mouseover', (e) => {
+    const r = e.target.closest('.dp-r:not(.h)'); if (!r) return; const p = people.find((x) => x[1] === r.dataset.p);
+    pop.innerHTML = `<header><span class="dp-av">${p[0]}</span><div><b>${p[1]}</b><small>${p[2]} · ${p[6].split(' ')[0]} team</small></div><span class="ok">${p[9] === 'on' ? 'On now' : 'Off'}</span></header><dl><div><dt>Local time</dt><dd class="dp-mono">${p[3]} · ${p[4]}</dd></div><div><dt>Working hours</dt><dd class="dp-mono">09:00 – 17:00</dd></div><div><dt>Projects</dt><dd>${p[6]}</dd></div><div><dt>Next handoff</dt><dd>17:00 to Paolo Reyes</dd></div></dl><footer><span>Message</span><span>View profile</span></footer>`;
+    pop.style.top = Math.min(r.offsetTop + 30, tbl.clientHeight - 150) + 'px'; pop.classList.add('is-in');
+  });
+  tbl.addEventListener('mouseleave', () => pop.classList.remove('is-in'));
+});
+</script>
+</body>
+</html>

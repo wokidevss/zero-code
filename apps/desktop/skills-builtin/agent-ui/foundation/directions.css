@@ -1,0 +1,113 @@
+/* =========================================================================
+   directions.css — complete visual directions on top of core.css.
+   Load after core.css, then set <html data-direction="…">. Each direction
+   changes the whole token set: type, neutrals, radii, density, depth, motion.
+   These are worked examples, not a menu. A product gets its own direction:
+   copy the closest block, rename it, and change every line on purpose
+   (skill/direction.md walks through each decision).
+   Fonts each direction needs are listed above its block; load them yourself.
+   ========================================================================= */
+
+/* ---------- product (default) — Linear/Vercel calibration ----------
+   Inter 510, cool neutrals, 6–8px radii, hairlines, 32px controls. core.css as is. */
+
+/* ---------- editorial — calm, written, grown-up ----------
+   fonts: Newsreader (display) + Inter. Warm paper, ink-brown text, 2–6px radii,
+   no shadows (rules and paper steps only), serif headings at 400. */
+:root[data-direction="editorial"] {
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --weight-display: 400; --track-display: -0.015em;
+  --bg: #fbfaf6; --bg-1: #f4f2ec; --bg-2: #fffefb; --bg-3: #efece4; --bg-4: #e6e2d8; --elev: #fffefb;
+  --line: rgba(60, 45, 20, .1); --line-2: rgba(60, 45, 20, .17);
+  --fg: #1f1b14; --fg-2: #463f33; --fg-3: #6b6355; --fg-4: #a39a89;
+  --hover: rgba(60, 45, 20, .045); --active: rgba(60, 45, 20, .08);
+  --invert: #1f1b14; --invert-fg: #fbfaf6;
+  --accent: #2f6b4f; --accent-hover: #3a7c5d;
+  --r-xs: 2px; --r-sm: 3px; --r: 4px; --r-lg: 6px; --r-xl: 8px;
+  --shadow-1: none; --shadow-2: 0 0 0 1px var(--line);
+}
+:root[data-direction="editorial"][data-theme="dark"] {
+  --bg: #15130f; --bg-1: #1b1914; --bg-2: #1f1c17; --bg-3: #27241e; --bg-4: #312d26; --elev: #24211b;
+  --line: rgba(255, 240, 210, .08); --line-2: rgba(255, 240, 210, .13);
+  --fg: #f3eee4; --fg-2: #d9d1c2; --fg-3: #a59c8b; --fg-4: #6f6858;
+  --invert: #f3eee4; --invert-fg: #15130f; --accent: #6fbf95; --accent-hover: #82cca4; --accent-fg: #10140f;
+}
+
+/* ---------- soft — friendly consumer, rounded, roomy ----------
+   fonts: Inter (600 display). Lilac-tinted neutrals, 10–20px radii, 36px controls,
+   soft two-layer shadows on cards, springy motion. */
+:root[data-direction="soft"] {
+  --weight-display: 600; --track-display: -0.03em;
+  --bg: #fbfbfe; --bg-1: #f4f3fb; --bg-2: #ffffff; --bg-3: #efeef8; --bg-4: #e5e3f3; --elev: #ffffff;
+  --line: rgba(40, 30, 110, .08); --line-2: rgba(40, 30, 110, .14);
+  --fg: #1c1a2e; --fg-2: #3e3b57; --fg-3: #615d7c; --fg-4: #a09cb8;
+  --accent: #6d4aff; --accent-hover: #7d5eff;
+  --r-xs: 6px; --r-sm: 10px; --r: 12px; --r-lg: 18px; --r-xl: 24px;
+  --control: 36px; --row: 48px;
+  --shadow-1: 0 1px 2px rgba(40, 30, 110, .06), 0 2px 8px -2px rgba(40, 30, 110, .06);
+  --shadow-2: 0 1px 2px rgba(40, 30, 110, .05), 0 12px 32px -8px rgba(40, 30, 110, .16);
+  --ease: cubic-bezier(.2, .9, .25, 1.05); --med: 220ms;
+}
+:root[data-direction="soft"][data-theme="dark"] {
+  --bg: #0f0e17; --bg-1: #14131f; --bg-2: #1a1927; --bg-3: #232134; --bg-4: #2c2a40; --elev: #1e1c2c;
+  --line: rgba(200, 190, 255, .08); --line-2: rgba(200, 190, 255, .14);
+  --fg: #f4f2ff; --fg-2: #d6d2ef; --fg-3: #9c97bd; --fg-4: #65618a; --accent: #9b85ff; --accent-hover: #ab98ff; --accent-fg: #120d2b;
+}
+
+/* ---------- terminal — developer, infra, precise ----------
+   fonts: Geist Mono for labels/chrome + Inter Tight for headings. Square (0–2px),
+   high-contrast hairlines, uppercase mono labels, orange signal accent, compact. */
+:root[data-direction="terminal"] {
+  --font-display: "Inter Tight", "Inter", sans-serif;
+  --weight-display: 500; --track-display: -0.035em;
+  --bg: #f7f7f5; --bg-1: #efefec; --bg-2: #ffffff; --bg-3: #e9e9e5; --bg-4: #deded9; --elev: #ffffff;
+  --line: rgba(0, 0, 0, .12); --line-2: rgba(0, 0, 0, .2);
+  --fg: #111110; --fg-2: #2e2e2b; --fg-3: #5e5e58; --fg-4: #9d9d96;
+  --accent: #ff5f1f; --accent-hover: #ff7440; --accent-fg: #111;
+  --r-xs: 0; --r-sm: 2px; --r: 2px; --r-lg: 2px; --r-xl: 4px; --r-pill: 2px;
+  --control: 28px; --row: 36px;
+  --shadow-1: none; --shadow-2: 0 0 0 1px var(--line-2);
+  --shadow-pop: 0 0 0 1px var(--line-2), 4px 4px 0 rgba(0, 0, 0, .08);
+}
+:root[data-direction="terminal"][data-theme="dark"] {
+  --bg: #0b0b0a; --bg-1: #111110; --bg-2: #141413; --bg-3: #1c1c1a; --bg-4: #262624; --elev: #161615;
+  --line: rgba(255, 255, 255, .1); --line-2: rgba(255, 255, 255, .17);
+  --fg: #f2f2ee; --fg-2: #cfcfc8; --fg-3: #8f8f88; --fg-4: #5c5c56;
+  --shadow-pop: 0 0 0 1px var(--line-2), 4px 4px 0 rgba(0, 0, 0, .5);
+}
+[data-direction="terminal"] :is(.label, .menu__label, .nav-section, .table th, .badge, .kbd, .field > label) { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+
+/* ---------- vivid — energetic consumer, fintech, social ----------
+   fonts: Inter (650 display, very tight). Pill controls, saturated accent, 40px controls
+   on marketing, coloured tiles for categories, springy everything. Dark-first. */
+:root[data-direction="vivid"] {
+  --weight-display: 650; --track-display: -0.045em;
+  --accent: #1f6bff; --accent-hover: #3a7dff;
+  --r-xs: 8px; --r-sm: 999px; --r: 14px; --r-lg: 20px; --r-xl: 28px;
+  --control: 36px; --row: 52px;
+  --spring: cubic-bezier(.3, 1.5, .5, 1); --med: 240ms;
+}
+:root[data-direction="vivid"][data-theme="dark"] {
+  --bg: #050506; --bg-1: #0b0b0d; --bg-2: #111114; --bg-3: #1a1a1f; --bg-4: #24242a; --elev: #16161a;
+  --fg: #f6f6f8; --fg-2: #d0d0d6; --fg-3: #8e8e98; --fg-4: #5a5a63; --accent: #2b7bff;
+}
+/* inputs and menus stay rounded-rect even when buttons are pills */
+[data-direction="vivid"] :is(.input, .select, .textarea, .menu__item) { border-radius: 12px; }
+
+/* ---------- atelier — studio, craft, portfolio ----------
+   fonts: Instrument Serif (display, italic accents) + Inter. Off-white, charcoal,
+   one deep accent, 0px cards with heavy hairlines, wide spacing. */
+:root[data-direction="atelier"] {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --weight-display: 400; --track-display: -0.01em;
+  --bg: #f6f5f1; --bg-1: #efeee9; --bg-2: #fbfaf7; --bg-3: #e9e7e1; --bg-4: #dddad2; --elev: #fbfaf7;
+  --line: rgba(20, 20, 18, .14); --line-2: rgba(20, 20, 18, .24);
+  --fg: #141412; --fg-2: #353531; --fg-3: #5f5e58; --fg-4: #9a9890;
+  --accent: #b5401f; --accent-hover: #c64f2c;
+  --r-xs: 0; --r-sm: 0; --r: 0; --r-lg: 0; --r-xl: 0;
+  --shadow-1: none; --shadow-2: 0 0 0 1px var(--line);
+}
+
+/* ---------- density, independent of direction ---------- */
+:root[data-density="compact"] { --control: 28px; --row: 34px; }
+:root[data-density="comfortable"] { --control: 36px; --row: 48px; }

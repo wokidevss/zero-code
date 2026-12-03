@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Crux Leeds</title>
+<meta name="aui:kind" content="app">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<style>
+  /* Vercel-style top navigation: identity row + tab row, content in a 1200px column */
+  .dash-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+  .dash-id { display: flex; align-items: center; gap: 8px; height: 56px; }
+  .dash-id .slash { color: var(--fg-4); font-size: 20px; font-weight: 300; }
+  .dash-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-bottom: -1px; }
+  .dash-tabs a { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0 12px; color: var(--fg-3); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .dash-tabs a[aria-current="page"] { color: var(--fg); }
+  .dash-tabs a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 2px; background: var(--fg); }
+  @media (hover: hover) and (pointer: fine) { .dash-tabs a:hover { color: var(--fg); } }
+  .page-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 36px 0 24px; }
+  .page-title h1 { font: 510 24px/30px var(--font-display); letter-spacing: -0.02em; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); background: var(--bg-2); }
+  .stats > div { padding: 18px 20px; }
+  .stats > div + div { box-shadow: inset 1px 0 0 var(--line); }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  /* CSS bar chart: each bar is a div; values are real numbers in the markup */
+  .chart { display: grid; grid-template-columns: 36px 1fr; gap: 0 10px; padding: 20px 20px 16px 12px; }
+  .chart__axis { display: flex; flex-direction: column; justify-content: space-between; height: 200px; color: var(--fg-4); font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+  .chart__plot { position: relative; height: 200px; display: flex; align-items: flex-end; gap: 6px; background: repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px 50px); }
+  .bar { position: relative; flex: 1; height: var(--v); border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--accent) 38%, var(--bg-3)); transition: background-color var(--fast) var(--ease); }
+  .bar--now { background: var(--accent); }
+  .bar:focus-visible { outline-offset: 1px; }
+  .bar .bar__tip { display: none; position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; padding: 4px 8px; border-radius: var(--r-sm); background: var(--elev); box-shadow: var(--shadow-pop); font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--fast) var(--ease); }
+  .bar:hover .bar__tip, .bar:focus-visible .bar__tip { display: block; opacity: 1; }
+  @media (hover: hover) and (pointer: fine) { .bar:hover { background: var(--accent); } }
+  .chart__x { grid-column: 2; display: flex; gap: 6px; margin-top: 8px; color: var(--fg-4); font-size: 11px; }
+  .chart__x span { flex: 1; text-align: center; }
+  .cap { display: flex; align-items: center; gap: 10px; min-width: 140px; }
+  .cap .meter { flex: 1; }
+  .feed { display: grid; }
+  .feed li { display: flex; gap: 10px; padding: 12px 16px; font-size: 13px; line-height: 18px; color: var(--fg-2); }
+  .feed li + li { box-shadow: inset 0 1px 0 var(--line); }
+  .feed time { margin-left: auto; color: var(--fg-3); font-size: 12px; white-space: nowrap; padding-left: 8px; }
+  .feed .ic { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--bg-3); color: var(--fg-3); }
+  .feed .ic duet-icon { width: 13px; height: 13px; }
+  @media (max-width: 899px) { .stats { grid-template-columns: 1fr 1fr; } .stats > div:nth-child(3) { box-shadow: inset 0 1px 0 var(--line); } .stats > div:nth-child(4) { box-shadow: inset 1px 0 0 var(--line), inset 0 1px 0 var(--line); } .grid2 { grid-template-columns: 1fr; } .chart__x span:nth-child(even) { visibility: hidden; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to overview</a>
+<header class="dash-head">
+  <div class="wrap">
+    <div class="dash-id">
+      <span aria-hidden="true" class="ws-mark" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px;font-weight:700">H</span>
+      <span class="slash" aria-hidden="true">/</span>
+      <button class="btn btn--ghost btn--sm" type="button" data-menu="m-loc" style="font-weight:600;color:var(--fg)">Crux Leeds<duet-icon name="chevron-down" style="width:14px;height:14px"></duet-icon></button>
+      <div class="menu" id="m-loc" hidden><div class="menu__label">Locations</div><button class="menu__item" type="button">Crux Leeds<duet-icon name="check" style="margin-left:auto;color:var(--fg)"></duet-icon></button><button class="menu__item" type="button">Crux York</button><button class="menu__item" type="button">Crux Sheffield</button><div class="menu__sep"></div><button class="menu__item" type="button"><duet-icon name="plus"></duet-icon>Add location</button></div>
+      <div class="row" style="margin-left:auto;gap:6px">
+        <button class="btn btn--outline btn--sm hide-sm" type="button" data-cmdk><duet-icon name="search"></duet-icon>Search<span class="kbd">⌘K</span></button>
+        <button class="btn btn--ghost btn--icon btn--sm" type="button" data-theme-toggle data-tip="Switch theme"><duet-icon name="sun-moon"></duet-icon></button>
+        <span class="avatar avatar--lg" style="--av:#f8c7a6">MR</span>
+      </div>
+    </div>
+    <nav class="dash-tabs" aria-label="Sections"><a href="#" aria-current="page">Overview</a><a href="#">Classes</a><a href="#">Members</a><a href="#">Payments</a><a href="#">Reports</a><a href="#">Settings</a></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" style="padding-bottom:96px">
+  <div class="page-title"><h1>This week</h1><span class="badge badge--green"><span class="dot"></span>Open · closes 22:00</span>
+    <div class="row" style="margin-left:auto;gap:8px"><div class="seg" role="group" aria-label="Range"><button type="button" aria-pressed="false">Today</button><button type="button" aria-pressed="true">7 days</button><button type="button" aria-pressed="false">30 days</button></div><button class="btn btn--primary btn--sm" type="button" aria-label="Export report" data-toast="Report queued" data-toast-text="We'll email maya@halyard.co when it's ready"><duet-icon name="download"></duet-icon><span class="hide-sm">Export</span></button></div>
+  </div>
+
+  <section class="stats" aria-label="Key numbers">
+    <div><div class="stat__label">Bookings</div><div class="stat__value">1,284</div><div class="stat__delta"><span class="up">+8.2%</span> vs last week</div></div>
+    <div><div class="stat__label">Check-in rate</div><div class="stat__value">91.4%</div><div class="stat__delta"><span class="up">+1.1 pts</span></div></div>
+    <div><div class="stat__label">Late cancels</div><div class="stat__value">47</div><div class="stat__delta"><span class="down">+12</span> · 31 went unfilled</div></div>
+    <div><div class="stat__label">Revenue</div><div class="stat__value">£18,420</div><div class="stat__delta"><span class="up">+£1,260</span></div></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="c-chart">
+      <div class="card__head"><span id="c-chart">Bookings per day</span><span class="muted" style="font-weight:400;margin-left:auto;font-size:12.5px">Peak Tue 6–8pm</span></div>
+      <div class="chart">
+        <div class="chart__axis" aria-hidden="true"><span>240</span><span>180</span><span>120</span><span>60</span><span>0</span></div>
+        <div class="chart__plot" role="list" aria-label="Bookings per day, last 14 days">
+          <div class="bar" style="--v:58%" role="listitem" tabindex="0" aria-label="Nov 14: 139"><span class="bar__tip">Nov 14 · 139</span></div>
+          <div class="bar" style="--v:71%" role="listitem" tabindex="0" aria-label="Nov 15: 170"><span class="bar__tip">Nov 15 · 170</span></div>
+          <div class="bar" style="--v:49%" role="listitem" tabindex="0" aria-label="Nov 16: 118"><span class="bar__tip">Nov 16 · 118</span></div>
+          <div class="bar" style="--v:43%" role="listitem" tabindex="0" aria-label="Nov 17: 103"><span class="bar__tip">Nov 17 · 103</span></div>
+          <div class="bar" style="--v:66%" role="listitem" tabindex="0" aria-label="Nov 18: 158"><span class="bar__tip">Nov 18 · 158</span></div>
+          <div class="bar" style="--v:84%" role="listitem" tabindex="0" aria-label="Nov 19: 202"><span class="bar__tip">Nov 19 · 202</span></div>
+          <div class="bar" style="--v:69%" role="listitem" tabindex="0" aria-label="Nov 20: 166"><span class="bar__tip">Nov 20 · 166</span></div>
+          <div class="bar" style="--v:62%" role="listitem" tabindex="0" aria-label="Nov 21: 149"><span class="bar__tip">Nov 21 · 149</span></div>
+          <div class="bar" style="--v:75%" role="listitem" tabindex="0" aria-label="Nov 22: 180"><span class="bar__tip">Nov 22 · 180</span></div>
+          <div class="bar" style="--v:54%" role="listitem" tabindex="0" aria-label="Nov 23: 130"><span class="bar__tip">Nov 23 · 130</span></div>
+          <div class="bar" style="--v:46%" role="listitem" tabindex="0" aria-label="Nov 24: 110"><span class="bar__tip">Nov 24 · 110</span></div>
+          <div class="bar" style="--v:70%" role="listitem" tabindex="0" aria-label="Nov 25: 168"><span class="bar__tip">Nov 25 · 168</span></div>
+          <div class="bar" style="--v:91%" role="listitem" tabindex="0" aria-label="Nov 26: 218"><span class="bar__tip">Nov 26 · 218</span></div>
+          <div class="bar bar--now" style="--v:52%" role="listitem" tabindex="0" aria-label="Today so far: 125"><span class="bar__tip">Today so far · 125</span></div>
+        </div>
+        <div class="chart__x" aria-hidden="true"><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>Today</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="c-feed">
+      <div class="card__head"><span id="c-feed">Front desk</span><a class="btn btn--ghost btn--xs" href="#" style="margin-left:auto">View all</a></div>
+      <ul class="feed">
+        <li><span class="ic"><duet-icon name="user-check"></duet-icon></span><span><b style="color:var(--fg);font-weight:500">Priya N.</b> checked in to Lead Climbing 101</span><time>2m</time></li>
+        <li><span class="ic"><duet-icon name="arrow-reload"></duet-icon></span><span>Waitlist spot in <b style="color:var(--fg);font-weight:500">Bouldering Basics</b> went to Tom H.</span><time>14m</time></li>
+        <li><span class="ic" style="color:var(--red)"><duet-icon name="close-circle"></duet-icon></span><span><b style="color:var(--fg);font-weight:500">Sam O.</b> cancelled Youth Squad, 40 min before start</span><time>38m</time></li>
+        <li><span class="ic"><duet-icon name="credit-card"></duet-icon></span><span>10-visit pass sold to <b style="color:var(--fg);font-weight:500">Elif K.</b> · £72</span><time>1h</time></li>
+        <li><span class="ic"><duet-icon name="user-plus"></duet-icon></span><span>3 new members from the open evening</span><time>3h</time></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px" aria-labelledby="c-today">
+    <div class="card__head"><span id="c-today">Today's classes</span><span class="muted" style="font-weight:400;font-size:12.5px">6 classes · 58 booked</span><button class="btn btn--outline btn--xs" type="button" style="margin-left:auto"><duet-icon name="plus"></duet-icon>Add class</button></div>
+    <div style="overflow-x:auto">
+      <table class="table">
+        <thead><tr><th>Time</th><th>Class</th><th>Instructor</th><th>Booked</th><th class="num">Waitlist</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="tnum muted">07:00</td><td>Early Bouldering</td><td><span class="row"><span class="avatar" style="--av:#b6e3c8">JT</span>Jonah Tull</span></td><td><span class="cap"><span class="meter"><i style="--v:100%;--c:var(--green)"></i></span><span class="tnum">12/12</span></span></td><td class="num">0</td><td><span class="badge">Finished</span></td></tr>
+          <tr><td class="tnum muted">12:30</td><td>Lunchtime Lead</td><td><span class="row"><span class="avatar" style="--av:#f8c7a6">MR</span>Maya Reyes</span></td><td><span class="cap"><span class="meter"><i style="--v:62%"></i></span><span class="tnum">5/8</span></span></td><td class="num">0</td><td><span class="badge badge--yellow"><span class="dot"></span>In progress</span></td></tr>
+          <tr><td class="tnum muted">17:00</td><td>Youth Squad</td><td><span class="row"><span class="avatar" style="--av:#c9c5f7">AK</span>Arjun Kale</span></td><td><span class="cap"><span class="meter"><i style="--v:90%"></i></span><span class="tnum">9/10</span></span></td><td class="num">2</td><td></td></tr>
+          <tr><td class="tnum muted">18:00</td><td>Lead Climbing 101</td><td><span class="row"><span class="avatar" style="--av:#f8c7a6">MR</span>Maya Reyes</span></td><td><span class="cap"><span class="meter"><i style="--v:100%;--c:var(--green)"></i></span><span class="tnum">8/8</span></span></td><td class="num">5</td><td></td></tr>
+          <tr><td class="tnum muted">19:30</td><td>Bouldering Basics</td><td><span class="row"><span class="avatar" style="--av:#f5d68a">LS</span>Lena Shaw</span></td><td><span class="cap"><span class="meter"><i style="--v:100%;--c:var(--green)"></i></span><span class="tnum">14/14</span></span></td><td class="num">3</td><td></td></tr>
+          <tr><td class="tnum muted">20:30</td><td>Mobility for Climbers</td><td><span class="row"><span class="avatar" style="--av:#b6e3c8">JT</span>Jonah Tull</span></td><td><span class="cap"><span class="meter"><i style="--v:40%"></i></span><span class="tnum">4/10</span></span></td><td class="num">0</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog class="cmdk" aria-label="Search">
+  <label class="cmdk__input"><duet-icon name="search" style="color:var(--fg-3)"></duet-icon><span class="sr">Search members, classes and payments</span><input type="text" placeholder="Search members, classes, payments…"></label>
+  <div class="cmdk__list">
+    <div class="menu__label">Members</div>
+    <button class="menu__item" type="button"><span class="avatar" style="--av:#c7e7f7">PN</span>Priya Nair<span class="muted" style="margin-left:auto;font-size:12px">Unlimited</span></button>
+    <button class="menu__item" type="button"><span class="avatar" style="--av:#f7d0e3">EK</span>Elif Kaya<span class="muted" style="margin-left:auto;font-size:12px">10-visit</span></button>
+    <div class="menu__label">Classes</div>
+    <button class="menu__item" type="button"><duet-icon name="calendar"></duet-icon>Lead Climbing 101 · Today 18:00</button>
+    <button class="menu__item" type="button"><duet-icon name="calendar"></duet-icon>Bouldering Basics · Today 19:30</button>
+  </div>
+  <div class="cmdk__foot"><span class="row" style="gap:6px"><span class="kbd">↑</span><span class="kbd">↓</span>to move</span><span class="row" style="gap:6px"><span class="kbd">↵</span>to open</span></div>
+</dialog>
+</body>
+</html>

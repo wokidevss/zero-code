@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-kit="woki">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing kit — references and recipes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="kit.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<style>
+  .g-head { max-width: 1320px; margin: 0 auto; padding: 72px 24px 24px; }
+  .g-head h1 { margin: 0 0 10px; font: 600 32px/1.15 var(--k-font-body); letter-spacing: -0.03em; }
+  .g-head p { margin: 0; color: var(--k-muted); max-width: 70ch; }
+  .g-grid { max-width: 1320px; margin: 0 auto; padding: 24px; display: grid; gap: 48px; }
+  .g-item { display: grid; gap: 14px; }
+  .g-item header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .g-item h2 { margin: 0; font: 600 20px/1.2 var(--k-font-body); text-transform: capitalize; }
+  .g-item header p { margin: 4px 0 0; color: var(--k-muted); font-size: 15px; max-width: 70ch; }
+  .g-links { display: flex; gap: 8px; }
+  .g-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g-pair figure { margin: 0; display: grid; gap: 6px; }
+  .g-pair figcaption { font: 400 13px/1 var(--k-font-mono); color: var(--k-faint); }
+  .g-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--k-line); background: #fff; }
+  .g-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .g-frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  @media (max-width: 899px) { .g-pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="k-page">
+<header class="g-head">
+  <h1>Landing kit</h1>
+  <p>Left: the reference screenshot. Right: the recipe rebuilt only from <code>kit.css</code>, <code>kit.js</code>, Duet icons and woki components, live at 1440×900. Open a recipe to copy it; use these only with real art (see <code>README.md</code>).</p>
+</header>
+<main class="g-grid" id="grid"></main>
+<script>
+  const R = { lala: 'halftone cliffs, condensed serif, blue pill', moss: 'dithered cove, text serif, teal pill', baked: 'edge split, grotesk, glass chat card', mosso: 'pixel font, dot-matrix ridge, segmented nav', gamma: 'two panels, icon tiles in the headline, pixel field', fluxa: 'dark aurora, text serif, tinted pill', sync: 'ember glow, boxed nav, square button', pluto: 'canyon band, centre-logo nav, gradient pill', aevra: 'stacked serif, violet bars card', dune: 'dot page, nav card, light-curtain prompt', acme: 'mono nav with keys, pixel night, typing prompt', mist: 'blue sky, glass chunks, snow peak', goop: 'black to blue, big white prompt, logo tiles', ailix: 'character glow, split nav, bottom headline', juma: 'sunset gradient, framed prompt card', lansen: 'meadow, italic accent word, raised button', flowstack: 'square split buttons, product on scan lines', keyline: 'navy frame, mono buttons, credential cards', vale: 'countryside, peach pill, glass app window', woki: 'one column, 17px, rows — minimal personal site' };
+  const grid = document.getElementById('grid');
+  grid.innerHTML = Object.entries(R).map(([n, d]) => `
+    <section class="g-item" id="${n}">
+      <header><div><h2>${n}</h2><p>${d}</p></div>
+        <div class="g-links"><a class="k-btn k-btn--soft k-btn--round k-btn--sm" href="../../vault/references/landing-2026/${n}/reference.md">Notes</a><a class="k-btn k-btn--round k-btn--sm" href="recipes/${n}.html">Open recipe<duet-icon class="k-arrow" name="arrow-right"></duet-icon></a></div></header>
+      <div class="g-pair">
+        <figure><div class="g-frame">${n === 'woki' ? '' : `<img src="../../vault/references/landing-2026/${n}/reference.webp" alt="${n} reference screenshot" loading="lazy">`}</div><figcaption>reference</figcaption></figure>
+        <figure><div class="g-frame"><iframe data-src="recipes/${n}.html" title="${n} recipe" tabindex="-1"></iframe></div><figcaption>recipe</figcaption></figure>
+      </div>
+    </section>`).join('');
+  const fit = () => document.querySelectorAll('.g-frame iframe').forEach((f) => { f.style.transform = `scale(${f.parentElement.clientWidth / 1440})`; });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: '400px' });
+  document.querySelectorAll('.g-frame iframe').forEach((f) => io.observe(f));
+  fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

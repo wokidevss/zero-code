@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-template="precision-dark" data-theme="light" data-template-locked>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>woki</title>
+  <meta name="description" content="woki is a founder in sydney building postrush and studymax. projects, a working desktop, free components and writing." />
+  <meta name="aui:kind" content="page" />
+  <meta name="theme-color" content="#fcfcfc" />
+  <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+  <link rel="stylesheet" href="aui/agent-ui.css?v=26" />
+  <link rel="stylesheet" href="css/site.css?v=26" />
+  <link rel="stylesheet" href="css/extras.css?v=26" />
+  <link rel="stylesheet" href="css/delight.css?v=26" />
+  <link rel="stylesheet" href="css/v2.css?v=26" />
+  <link rel="stylesheet" href="css/desktop.css?v=26" />
+  <link rel="stylesheet" href="css/desktop-mac.css?v=26" />
+  <link rel="stylesheet" href="css/home.css?v=26" />
+  <link rel="stylesheet" href="css/tm.css?v=26" />
+  <link rel="stylesheet" href="css/folio.css?v=26" />
+  <link rel="stylesheet" href="css/chrome.css?v=26" />
+  <link rel="stylesheet" href="css/notch.css?v=26" />
+  <script>try{var m=localStorage.getItem("woki-mode");if(m){document.documentElement.dataset.mode=m;document.documentElement.dataset.theme=m;}}catch(e){}</script>
+  <script>
+    window.AUI_ICONS = {
+      check: '<i class="hgi hgi-stroke hgi-tick-02" aria-hidden="true"></i>',
+      success: '<i class="hgi hgi-stroke hgi-checkmark-circle-02" aria-hidden="true"></i>',
+      danger: '<i class="hgi hgi-stroke hgi-alert-circle" aria-hidden="true"></i>',
+      info: '<i class="hgi hgi-stroke hgi-information-circle" aria-hidden="true"></i>',
+      close: '<i class="hgi hgi-stroke hgi-cancel-01" aria-hidden="true"></i>'
+    };
+  </script>
+</head>
+<body>
+  <a class="skip" href="#desktop">skip to the desktop</a>
+
+  <main id="main">
+    <div class="col top-col">
+      <header class="intro rise" style="--d:0">
+        <h1>woki</h1>
+        <p>i'm a founder in sydney. i build products and then do the harder part: getting people to use them.</p>
+        <p>right now that's <a class="il" href="https://postrush.co" target="_blank" rel="noopener"><img src="assets/logos/postrush.svg" alt="" width="14" height="14" />postrush</a>, an ai marketing team. before it came <a class="il" href="https://studymax.io" target="_blank" rel="noopener"><img src="assets/logos/studymax.webp" alt="" width="14" height="14" />studymax</a>, a study app i grew on tiktok. i'm finishing year 12, so most of this happens after school. it's <time id="clock">--:--</time> here. press <button class="kbd-hint" type="button" data-cmdk aria-label="open command menu"><kbd class="key">⌘</kbd><kbd class="key">k</kbd></button> to jump anywhere.</p>
+        <div class="intro-actions">
+          <a class="desk-btn" href="#desktop"><span class="db-glow" aria-hidden="true"></span><span class="db-face"><span class="db-ico" aria-hidden="true"><span class="db-screen"></span></span><span class="db-txt">open my desktop</span><span class="db-arrow" aria-hidden="true"><i class="hgi hgi-stroke hgi-arrow-down-01"></i></span><span class="db-shine" aria-hidden="true"></span></span></a>
+          <a class="ghost-sm" href="components.html"><i class="hgi hgi-stroke hgi-layers-01" aria-hidden="true"></i>components</a>
+        </div>
+      </header>
+
+      <!-- markets -->
+      <section class="sec markets rise" style="--d:1" aria-labelledby="mk-h">
+        <h2 class="sec-label" id="mk-h"><span>markets i watch</span></h2>
+        <div class="ticker" id="ticker" aria-label="live stock prices"></div>
+        <button class="folio-btn" type="button" aria-expanded="false" aria-controls="folio">
+          <span class="fb-ico" aria-hidden="true"><svg class="fb-spark" viewBox="0 0 40 22" preserveAspectRatio="none"><defs><linearGradient id="fb-grad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-opacity=".28"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path class="a" d=""/><path class="l" d=""/></svg></span>
+          <span class="fb-txt"><b>my stock folio</b><em>6 holdings · updates live</em></span>
+          <span class="fb-val" aria-hidden="true"></span>
+          <i class="hgi hgi-stroke hgi-arrow-down-01 fb-chev" aria-hidden="true"></i>
+        </button>
+        <div class="folio" id="folio" role="region" aria-label="my stock folio">
+          <div class="folio-in">
+            <div class="fo-head">
+              <div>
+                <p class="fo-label">portfolio value <span class="fo-dot" aria-hidden="true">·</span> <span class="fo-clock"></span></p>
+                <p class="fo-total" aria-live="off">$0.00</p>
+                <p class="fo-change"><span class="fo-abs"></span><span class="fo-pct"></span><span class="fo-span">today</span></p>
+              </div>
+              <div class="fo-ranges" role="tablist" aria-label="time range">
+                <span class="fo-pill" aria-hidden="true"></span>
+                <button role="tab" aria-selected="true" data-r="1d">1d</button><button role="tab" aria-selected="false" data-r="1w">1w</button><button role="tab" aria-selected="false" data-r="1m">1m</button><button role="tab" aria-selected="false" data-r="1y">1y</button><button role="tab" aria-selected="false" data-r="all">all</button>
+              </div>
+            </div>
+            <div class="fo-chart">
+              <svg class="fo-svg" role="img" aria-label="portfolio value over time"></svg>
+              <div class="fo-tip" aria-hidden="true"><b></b><span></span></div>
+            </div>
+            <dl class="fo-stats"></dl>
+            <table class="fo-hold">
+              <thead><tr><th scope="col">holding</th><th scope="col">price</th><th scope="col">today</th><th scope="col">value</th><th scope="col" class="fo-alloc-h">allocation</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="fo-note">not financial advice.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- desktop -->
+    <section class="dt-scroll" id="desktop" aria-label="woki desktop">
+      <div class="dt-sticky">
+        <div class="dt-title"><h2>my desktop</h2><p>keep scrolling and step inside. it all works.</p></div>
+        <div class="dt-screen">
+          <div class="mac" id="mac"></div>
+          <button class="dt-cover" type="button" aria-label="open the desktop"><span>scroll or click to open</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="col">
+      <!-- experience -->
+      </div>
+
+    <section class="tm" id="experience" aria-labelledby="exp-h">
+      <div class="tm-sticky">
+        <div class="tm-head">
+          <h2 class="sec-label" id="exp-h"><span>experience</span></h2>
+        </div>
+        <p class="tm-year" aria-hidden="true">2026</p>
+        <div class="tm-stage">
+          <ol class="tm-track">
+            <li class="tm-rail" aria-hidden="true"><i></i></li>
+          <li class="tm-ev up">
+            <span class="tm-node"><img src="assets/logos/studymax.webp" alt="" width="22" height="22" /></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>jan</b> 2026</p>
+              <h3><a href="https://studymax.io" target="_blank" rel="noopener">studymax<i class="hgi hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></a></h3>
+              <p class="tm-desc">built a study app that plays like a game. ranks, streaks, a mascot.</p>
+            </div>
+          </li>
+          <li class="tm-ev down">
+            <span class="tm-node"><i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>jun</b> 2026</p>
+              <h3>took apart the competition</h3>
+              <p class="tm-desc">went through every big study app frame by frame, then rebuilt mine.</p>
+            </div>
+          </li>
+          <li class="tm-ev up">
+            <span class="tm-node"><i class="hgi hgi-stroke hgi-chart-increase" aria-hidden="true"></i></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>jul</b> 2026</p>
+              <h3>8.7 million views</h3>
+              <p class="tm-desc">grew studymax on tiktok by hand. 390k likes, no ad budget.</p>
+            </div>
+          </li>
+          <li class="tm-ev down">
+            <span class="tm-node"><i class="hgi hgi-stroke hgi-rocket-01" aria-hidden="true"></i></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>sep</b> 2026</p>
+              <h3>postpilot</h3>
+              <p class="tm-desc">started building an ai marketing team that does what i did by hand.</p>
+            </div>
+          </li>
+          <li class="tm-ev up">
+            <span class="tm-node"><img src="assets/logos/postrush.svg" alt="" width="22" height="22" /></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>oct</b> 2026</p>
+              <h3><a href="https://postrush.co" target="_blank" rel="noopener">postrush goes live<i class="hgi hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></a></h3>
+              <p class="tm-desc">new name, new domain, five platforms, twelve languages.</p>
+            </div>
+          </li>
+          <li class="tm-ev down">
+            <span class="tm-node"><i class="hgi hgi-stroke hgi-magic-wand-01" aria-hidden="true"></i></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>oct</b> 2026</p>
+              <h3><a href="https://github.com/lkidevss" target="_blank" rel="noopener">agent ui<i class="hgi hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></a></h3>
+              <p class="tm-desc">open-sourced my design taste as a skill for coding agents.</p>
+            </div>
+          </li>
+          <li class="tm-ev up">
+            <span class="tm-node"><i class="hgi hgi-stroke hgi-mortarboard-02" aria-hidden="true"></i></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>oct</b> 2026</p>
+              <h3>hsc prac</h3>
+              <p class="tm-desc">built the study tool i needed for year 12.</p>
+            </div>
+          </li>
+          <li class="tm-ev down tm-last">
+            <span class="tm-node"><i class="hgi hgi-stroke hgi-hourglass" aria-hidden="true"></i></span>
+            <span class="tm-stem" aria-hidden="true"></span>
+            <div class="tm-text">
+              <p class="tm-date"><b>2027</b></p>
+              <h3>what's next</h3>
+              <p class="tm-desc">the hsc, then whatever postrush becomes.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+        <p class="tm-hint" aria-hidden="true"><span>scroll</span><i></i></p>
+      </div>
+    </section>
+
+    <div class="col">
+
+      <!-- writing -->
+      <section class="sec" id="writing" aria-labelledby="writing-h">
+        <h2 class="sec-label" id="writing-h"><span>writing</span></h2>
+        <ul class="rows">
+          <li><a class="row" href="notes/building-a-company-in-year-12.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">building a company in year 12</span><span class="row-sub">life · how the hours actually work</span></span>
+          </a></li>
+          <li><a class="row" href="notes/do-things-that-dont-scale.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">do things that don't scale, on tiktok</span><span class="row-sub">growth · how studymax got its first millions of views</span></span>
+          </a></li>
+          <li><a class="row" href="notes/swipe-dont-edit.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">swipe, don't edit</span><span class="row-sub">product · the decision that made postrush feel easy</span></span>
+          </a></li>
+          <li><a class="row" href="notes/the-boring-parts.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">the boring parts are the product</span><span class="row-sub">building · from demo to something people pay for</span></span>
+          </a></li>
+          <li><a class="row" href="notes/renaming-a-live-product.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">renaming a live product</span><span class="row-sub">building · what moving postpilot to postrush taught me</span></span>
+          </a></li>
+          <li><a class="row" href="notes/i-built-my-own-study-tool.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">i built my own study tool</span><span class="row-sub">product · being your own first user</span></span>
+          </a></li>
+          <li><a class="row" href="notes/taste-is-a-process.html">
+            <span class="tile tile-doc" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="row-text"><span class="row-title">taste is a process</span><span class="row-sub">design · how i stop ai output looking generic</span></span>
+          </a></li>
+        </ul>
+      </section>
+
+      <!-- contact -->
+      <section class="sec contact" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">say hi</h2>
+        <p class="note">ideas, partnerships, or something you want built. i reply after school.</p>
+        <div class="pill-field">
+          <input id="email" type="text" value="hello@woki.dev" readonly aria-label="email address" />
+          <button class="pill-btn" type="button" id="copy-email"><span class="pb-idle">copy</span><span class="pb-done"><i class="hgi hgi-stroke hgi-tick-02" aria-hidden="true"></i>copied</span></button>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-links">
+          <a href="https://github.com/lkidevss" target="_blank" rel="noopener">github</a>
+          <button class="theme-btn" type="button" id="theme-btn" aria-label="switch to dark theme"><i class="hgi hgi-stroke hgi-moon-02" aria-hidden="true"></i><i class="hgi hgi-stroke hgi-sun-03" aria-hidden="true"></i></button>
+        </div>
+        <span class="sign" aria-label="woki">woki</span>
+      </footer>
+    </div>
+  </main>
+
+  <dialog class="cmdk" id="cmdk" aria-label="command menu">
+    <div class="cmdk-field">
+      <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
+      <input id="cmdk-q" type="text" placeholder="type a command or search" autocomplete="off" spellcheck="false" aria-label="search commands" role="combobox" aria-expanded="true" aria-controls="cmdk-list" />
+      <kbd class="key">esc</kbd>
+    </div>
+    <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="commands">
+      <li class="cmdk-group" role="presentation">go to</li>
+      <li role="option" data-go="#desktop"><i class="hgi hgi-stroke hgi-computer" aria-hidden="true"></i>my desktop</li>
+      <li role="option" data-open="components.html" data-same="1"><i class="hgi hgi-stroke hgi-layers-01" aria-hidden="true"></i>components</li>
+      <li role="option" data-go="#experience"><i class="hgi hgi-stroke hgi-briefcase-06" aria-hidden="true"></i>experience</li>
+      <li role="option" data-go="#writing"><i class="hgi hgi-stroke hgi-note-01" aria-hidden="true"></i>writing</li>
+      <li role="option" data-go="#contact"><i class="hgi hgi-stroke hgi-mail-01" aria-hidden="true"></i>say hi</li>
+      <li class="cmdk-group" role="presentation">open</li>
+      <li role="option" data-open="https://postrush.co"><img src="assets/logos/postrush.svg" alt="" width="16" height="16" />postrush<i class="hgi hgi-stroke hgi-arrow-up-right-01 cmdk-out" aria-hidden="true"></i></li>
+      <li role="option" data-open="https://studymax.io"><img src="assets/logos/studymax.webp" alt="" width="16" height="16" />studymax<i class="hgi hgi-stroke hgi-arrow-up-right-01 cmdk-out" aria-hidden="true"></i></li>
+      <li role="option" data-open="https://github.com/lkidevss"><i class="hgi hgi-stroke hgi-github" aria-hidden="true"></i>github<i class="hgi hgi-stroke hgi-arrow-up-right-01 cmdk-out" aria-hidden="true"></i></li>
+      <li class="cmdk-group" role="presentation">do</li>
+      <li role="option" data-act="tabs"><i class="hgi hgi-stroke hgi-sidebar-left" aria-hidden="true"></i>show tabs<kbd class="key cmdk-kbd">\</kbd></li>
+      <li role="option" data-act="copy"><i class="hgi hgi-stroke hgi-copy-01" aria-hidden="true"></i>copy my email</li>
+      <li role="option" data-act="theme"><i class="hgi hgi-stroke hgi-moon-02" aria-hidden="true"></i>switch theme<kbd class="key cmdk-kbd">t</kbd></li>
+      <li class="cmdk-empty" role="presentation" hidden>nothing matches that</li>
+    </ul>
+  </dialog>
+
+  <script src="aui/ui.js?v=26"></script>
+  <script src="js/site.js?v=26"></script>
+  <script src="js/folio.js?v=26"></script>
+  <script src="js/desktop.js?v=26"></script>
+  <script src="js/chrome.js?v=26"></script>
+</body>
+</html>

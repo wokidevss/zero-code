@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-kit="gamma">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+[data-kit="gamma"] { --k-accent: #2dbd79; --k-accent-hover: #27ad6e; }
+.k-hero--panels { padding: calc(var(--u) * 7); gap: calc(var(--u) * 7); }
+.k-panel { border-radius: calc(var(--u) * 12); }
+.k-panel--pad { padding: calc(var(--u) * 12) calc(var(--u) * 18) calc(var(--u) * 30); }
+.k-nav--card { padding: calc(var(--u) * 4) calc(var(--u) * 10) calc(var(--u) * 4) calc(var(--u) * 12); border-radius: calc(var(--u) * 9); gap: 0; margin-left: calc(var(--u) * 10); }
+.k-nav--card .k-logo { --k-logo-size: calc(var(--u) * 11.5) !important; }
+.k-nav--card .k-nav__link { font-size: calc(var(--u) * 11.5); height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 9); }
+.k-panel__foot { gap: calc(var(--u) * 20); }
+.k-display { font-size: calc(var(--u) * 44); }
+.k-hero .k-sub { font-size: calc(var(--u) * 14); line-height: 1.35; max-width: 40ch; color: #555; }
+.k-btn--3d.k-btn--lg { --h: calc(var(--u) * 36); font-size: calc(var(--u) * 13); padding: 0 calc(var(--u) * 14) calc(var(--u) * 3); border-radius: calc(var(--u) * 9); font-weight: 500; }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: two rounded panels: left a dotted canvas with a floating white nav card and a bottom-anchored serif headline carrying icon tiles, right a dithered pixel-colour field.
+     Measurements and notes: vault/references/landing-2026/gamma/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="k-hero k-hero--panels">
+    <div class="k-panel k-panel--soft k-panel--pad">
+      <div class="k-bg k-bg--dotgrid" style="--k-dot:rgba(0,0,0,.09)"></div>
+      <header class="k-header"><nav class="k-nav k-nav--card" aria-label="Main">
+        <a class="k-logo" href="#" style="--k-logo-size:calc(var(--u) * 13.2);font-weight:500"><span class="k-mark k-mark--diamond"></span>Gamma</a>
+        <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#">Features</a></li><li><a class="k-nav__link" href="#">Use cases</a></li><li><a class="k-nav__link" href="#">Pricing</a></li><li><a class="k-nav__link" href="#">Integrations</a></li></ul>
+        <div class="k-nav__actions mo-actions"><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+      </nav></header>
+      <div class="k-panel__foot">
+        <h1 class="k-display k-rise">Automate <span class="k-tile" aria-hidden="true"><duet-icon name="users"></duet-icon></span> sales Calls <span class="k-tile k-tile--pink" aria-hidden="true"><duet-icon name="call"></duet-icon></span><br><em>With Smart AI.</em></h1>
+        <p class="k-sub k-rise" style="--i:1;max-width:46ch">Generate, publish, and scale high-ranking SEO pages automatically without writing or managing content teams.</p>
+        <div class="k-actions k-rise" style="--i:2"><a class="k-btn k-btn--3d k-btn--lg" href="#">Get Started Now</a></div>
+      </div>
+    </div>
+    <div class="k-panel" data-visual><canvas data-k-bg="pixel" data-cell="3.4" style="position:absolute;inset:0" data-illustration aria-hidden="true"></canvas></div>
+  </section>
+</main>
+<div class="k-sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo"><span class="k-mark k-mark--diamond"></span>Gamma</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Features</a><a href="#">Use cases</a><a href="#">Pricing</a><a href="#">Integrations</a>
+  <a class="k-btn k-btn--3d k-btn--block" href="#">Get Started Now</a>
+</div>
+</body>
+</html>

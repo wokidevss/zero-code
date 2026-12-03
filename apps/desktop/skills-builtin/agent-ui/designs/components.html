@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-direction="product">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · Agent UI</title>
+<meta name="description" content="Every foundation component and all 131 woki components, in every state, across six visual directions.">
+<meta name="aui:kind" content="app">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Inter+Tight:wght@400..700&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../foundation/core.css">
+<link rel="stylesheet" href="../foundation/directions.css">
+<link rel="stylesheet" href="../foundation/motion.css">
+<link rel="stylesheet" href="../library/woki/woki-ui.css">
+<link rel="stylesheet" href="../foundation/woki-bridge.css">
+<script src="../packages/icons/dist/duet.global.js"></script>
+<script src="../foundation/core.js" defer></script>
+<script src="../foundation/motion.js" defer></script>
+<script src="../library/woki/woki.js" defer></script>
+<style>
+  body { background: var(--bg); }
+  /* ---------- shell: top bar, sticky side index, content ---------- */
+  .cg-top { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px 0 20px; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--line); }
+  .cg-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .cg-brand span { color: var(--fg-3); font-weight: 400; }
+  .cg-search { position: relative; flex: 0 1 320px; margin-left: 12px; }
+  .cg-search .input { padding-left: 32px; padding-right: 40px; background: var(--bg-1); }
+  .cg-search > duet-icon { position: absolute; left: 10px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--fg-4); pointer-events: none; }
+  .cg-search .kbd { position: absolute; right: 8px; top: 50%; translate: 0 -50%; }
+  .cg-ctrls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .cg-ctrls .select { width: auto; height: 32px; padding-left: 10px; font-weight: 500; }
+  .cg-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); max-width: 1480px; margin: 0 auto; }
+  .cg-side { position: sticky; top: 56px; align-self: start; height: calc(100dvh - 56px); overflow: auto; padding: 20px 12px 40px 20px; scrollbar-width: thin; }
+  .cg-side h4 { margin: 18px 8px 6px; font-size: 11.5px; font-weight: 500; color: var(--fg-3); }
+  .cg-side h4:first-child { margin-top: 0; }
+  .cg-side a { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 8px; border-radius: var(--r-sm); color: var(--fg-2); font-size: 13px; transition: background-color 80ms linear, color 80ms linear; }
+  .cg-side a span { color: var(--fg-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .cg-side a:hover { background: var(--hover); color: var(--fg); }
+  .cg-side a.is-on { background: var(--active); color: var(--fg); font-weight: 500; }
+  .cg-side a.is-empty { opacity: .35; pointer-events: none; }
+  .cg-main { min-width: 0; padding: 0 32px 120px; border-left: 1px solid var(--line); }
+  .cg-hero { padding: 48px 0 20px; max-width: 70ch; }
+  .cg-hero h1 { font: var(--weight-display) clamp(30px, 3.4vw, 44px)/1.06 var(--font-display); letter-spacing: var(--track-display); text-wrap: balance; }
+  .cg-hero p { margin-top: 12px; color: var(--fg-3); font-size: 15px; line-height: 1.55; }
+  .cg-hero code, .spec code { font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border-radius: var(--r-xs); background: var(--bg-3); color: var(--fg-2); }
+  .cg-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; color: var(--fg-3); font-size: 13px; }
+  .cg-facts b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .cg-part { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; }
+  .cg-part h2 { font: var(--weight-display) 24px/1.2 var(--font-display); letter-spacing: var(--track-display); }
+  .cg-part p { color: var(--fg-3); font-size: 13px; }
+  section.cg-sec { padding-top: 36px; scroll-margin-top: 72px; }
+  .cg-sec > h3 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; font: 600 15px/1.2 var(--font); letter-spacing: -0.01em; }
+  .cg-sec > h3 span { color: var(--fg-3); font-weight: 400; font-size: 13px; text-transform: none; }
+  .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .spec--wide { grid-column: 1 / -1; }
+
+  /* ---------- a specimen: header + stage ---------- */
+  .spec { display: flex; flex-direction: column; min-width: 0; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1); overflow: hidden; scroll-margin-top: 72px; }
+  .spec > header { display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 12px 16px; }
+  .spec > header > div { flex: 1; min-width: 0; }
+  .spec h4 { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .spec h4 .id { margin-left: 6px; font: 400 11.5px/1 var(--font-mono); color: var(--fg-3); text-transform: none; }
+  .spec header p { margin-top: 3px; color: var(--fg-3); font-size: 12.5px; line-height: 1.45; }
+  .spec__copy { flex: none; opacity: 0; transition: opacity var(--fast) var(--ease); }
+  .spec:hover .spec__copy, .spec:focus-within .spec__copy, .spec__copy:focus-visible { opacity: 1; }
+  @media (hover: none) { .spec__copy { opacity: 1; } }
+  .stage { position: relative; flex: 1; display: grid; place-items: center; gap: 14px; min-height: 140px; padding: 24px 20px; border-top: 1px solid var(--line); background: radial-gradient(circle, color-mix(in srgb, var(--fg) 7%, transparent) .8px, transparent 1.2px) 0 0 / 14px 14px, var(--bg-1); overflow-x: auto; overflow-y: visible; }
+  .stage > * { max-width: 100%; }
+  .stage--start { place-items: start stretch; }
+  .stage--tall { min-height: 420px; }
+  .stage--flush { padding: 0; }
+  .stage .lab { position: absolute; left: 12px; top: 10px; font-size: 11px; color: var(--fg-3); font-weight: 500; }
+  .w-block { width: min(100%, 420px); display: grid; gap: 14px; }
+  .w-wide { width: min(100%, 640px); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  .row--l { justify-content: flex-start; }
+  .rows { display: grid; gap: 14px; justify-items: center; }
+  .cap { margin-top: -4px; color: var(--fg-3); font-size: 12px; text-align: center; }
+  .woki-mount { width: 100%; }
+  .woki-mount > iframe { display: block; }
+  .spec.is-hidden, .cg-sec.is-hidden { display: none; }
+  .cg-none { display: none; padding: 60px 0; color: var(--fg-3); text-align: center; }
+  .cg-none.is-on { display: block; }
+
+  /* ---------- foundation specimens' own bits ---------- */
+  .range { display: grid; gap: 10px; width: min(100%, 360px); }
+  .range__top { display: flex; justify-content: space-between; font-size: 13px; }
+  .range__top b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; height: 20px; accent-color: var(--accent); }
+  .cal { width: min(100%, 300px); padding: 12px; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: var(--shadow-pop); }
+  .cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 500; }
+  .cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .cal__grid span { color: var(--fg-3); font-size: 11px; padding: 6px 0; }
+  .cal__grid button { height: 36px; border: 0; border-radius: var(--r-sm); background: none; cursor: pointer; color: var(--fg); transition: background-color 80ms linear; }
+  .cal__grid button:hover { background: var(--hover); }
+  .cal__grid .is-out { color: var(--fg-3); }
+  .cal__grid .is-today { font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .cal__grid .is-band { background: var(--accent-soft); border-radius: 0; }
+  .cal__grid .is-end { background: var(--accent); color: var(--accent-fg); font-weight: 500; }
+  .cal__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--fg-3); }
+  .drop { display: grid; justify-items: center; gap: 6px; padding: 24px; border-radius: var(--r); border: 1px dashed var(--line-2); background: var(--bg-2); text-align: center; color: var(--fg-3); font-size: 12.5px; transition: border-color var(--fast), background-color var(--fast); }
+  .drop duet-icon { width: 22px; height: 22px; color: var(--fg-3); }
+  .drop b { color: var(--fg); font-weight: 500; font-size: 13px; }
+  .drop.is-over { border-color: var(--accent); background: var(--accent-soft); }
+  .file { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
+  .file .grow small { display: block; color: var(--fg-3); font-size: 12px; }
+  .file .meter { margin-top: 6px; height: 4px; }
+  .file--err small { color: var(--red) !important; }
+  .otp { display: flex; gap: 8px; justify-content: center; }
+  .otp input { flex: 0 1 46px; min-width: 0; height: 52px; border: 0; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-2); text-align: center; font: 500 20px/1 var(--font); font-variant-numeric: tabular-nums; outline: 0; transition: box-shadow var(--fast); }
+  .otp input:focus { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft); }
+  .otp.is-ok input { box-shadow: inset 0 0 0 1px var(--green); }
+  .steps { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; justify-content: center; }
+  .steps li { display: flex; align-items: center; gap: 8px; color: var(--fg-3); }
+  .steps li + li::before { content: ""; width: 28px; height: 1px; background: var(--line-2); }
+  .steps i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); font: 500 11.5px/1 var(--font); font-style: normal; }
+  .steps .is-done i { background: var(--fg); color: var(--bg); box-shadow: none; }
+  .steps .is-now { color: var(--fg); font-weight: 500; }
+  .steps .is-now i { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-text); }
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(100%, 420px); font-size: 13px; color: var(--fg-3); }
+  .alert { --c: var(--blue); display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 10px 10px 12px; border-radius: var(--r); background: color-mix(in srgb, var(--c) 7%, var(--bg-2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); font-size: 13px; line-height: 1.45; }
+  .alert > duet-icon { color: var(--c); flex: none; margin-top: 1px; width: 16px; height: 16px; }
+  .alert .grow b { font-weight: 500; }
+  .alert .btn { margin: -3px 0; }
+  .alert--warn { --c: var(--yellow); } .alert--err { --c: var(--red); } .alert--ok { --c: var(--green); }
+  .stat { display: grid; gap: 6px; padding: 16px; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); width: 100%; }
+  .stat small { color: var(--fg-3); font-size: 12px; }
+  .stat b { font: var(--weight-display) 28px/1 var(--font-display); letter-spacing: var(--track-display); font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12px; color: var(--fg-3); } .delta em { font-style: normal; font-weight: 500; color: var(--green); } .delta em.down { color: var(--red); }
+  .spark { height: 34px; width: 100%; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .bulk { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: var(--r); background: var(--invert); color: var(--invert-fg); font-size: 13px; transition: opacity var(--fast), translate var(--fast); }
+  .bulk[hidden] { display: flex !important; opacity: 0; translate: 0 4px; pointer-events: none; }
+  .bulk .btn { --h: 26px; --btn-bg: color-mix(in srgb, var(--invert-fg) 12%, transparent); --btn-fg: inherit; --btn-hover: color-mix(in srgb, var(--invert-fg) 20%, transparent); box-shadow: none; }
+  .tbl { width: 100%; display: grid; gap: 10px; }
+  .tbl-wrap { overflow-x: auto; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table tr.is-sel td { background: var(--accent-soft); }
+  .tl { display: grid; gap: 14px; position: relative; padding-left: 22px; font-size: 13px; width: min(100%, 420px); }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); }
+  .tl li { position: relative; }
+  .tl li::before { content: ""; position: absolute; left: -19px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg-1); box-shadow: inset 0 0 0 2px var(--c, var(--fg-4)); }
+  .tl small { color: var(--fg-3); font-size: 12px; }
+  .listbox { width: min(100%, 520px); border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; font-size: 13px; width: min(100%, 420px); }
+  .kv dt, .kv dd { min-height: 34px; display: flex; align-items: center; border-top: 1px solid var(--line); margin: 0; }
+  .kv dt { color: var(--fg-3); }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 12px; width: 100%; overflow-x: auto; }
+  .col { display: grid; gap: 8px; align-content: start; padding: 8px; border-radius: var(--r-lg); background: var(--bg-3); min-height: 220px; transition: background-color var(--fast), box-shadow var(--fast); }
+  .col.is-over { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+  .col > header { display: flex; align-items: center; gap: 8px; padding: 4px 6px; font-size: 12.5px; font-weight: 500; }
+  .col > header .muted { margin-left: auto; font-weight: 400; }
+  .kcard { display: grid; gap: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1); font-size: 13px; cursor: grab; transition: transform 160ms var(--spring), box-shadow var(--fast); }
+  .kcard:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-2); }
+  .kcard.is-drag { opacity: .4; }
+  .kcard .row { justify-content: space-between; color: var(--fg-3); font-size: 12px; }
+  .chat { display: grid; gap: 12px; font-size: 13.5px; line-height: 1.55; width: min(100%, 460px); }
+  .msg-me { justify-self: end; max-width: 80%; padding: 8px 12px; border-radius: var(--r-lg); background: var(--bg-3); }
+  .steps-ai { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 12.5px; color: var(--fg-2); }
+  .steps-ai span { display: flex; align-items: center; gap: 8px; }
+  .steps-ai duet-icon { width: 14px; height: 14px; color: var(--green); }
+  .approve { display: grid; gap: 10px; padding: 14px; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-1); background: var(--bg-2); }
+  .approve dl { display: grid; grid-template-columns: 56px 1fr; gap: 6px 12px; font-size: 13px; }
+  .approve dt { color: var(--fg-3); }
+  .composer { display: grid; gap: 8px; width: min(100%, 460px); padding: 10px; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-1); transition: box-shadow var(--fast); }
+  .composer:focus-within { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft); }
+  .composer textarea { border: 0; outline: 0; resize: none; background: none; min-height: 48px; font-size: 13.5px; }
+  .composer .row { justify-content: space-between; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 11px; border: 0; border-radius: var(--r-pill); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--fg-2); font-size: 12.5px; cursor: pointer; transition: background-color var(--fast), color var(--fast), transform 100ms var(--ease); }
+  .chip:hover { background: var(--bg-3); color: var(--fg); } .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--invert); color: var(--invert-fg); box-shadow: none; }
+  .price { display: flex; align-items: baseline; gap: 6px; } .price b { font: var(--weight-display) 44px/1 var(--font-display); letter-spacing: var(--track-display); }
+  .price small { color: var(--fg-3); font-size: 13px; }
+  .faq { width: min(100%, 520px); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary duet-icon { transition: transform var(--med) var(--ease); color: var(--fg-3); flex: none; }
+  .faq details[open] summary duet-icon { transform: rotate(45deg); }
+  .faq p { padding-bottom: 14px; color: var(--fg-3); font-size: 13.5px; }
+  .mini-menu { position: static; display: block; width: 230px; }
+  .mini-menu.is-in { animation: none; }
+  .tip-demo { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
+  .tip-demo .tip { position: static; opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) { .specs { grid-template-columns: 1fr; } .cg-search { flex-basis: 220px; } }
+  @media (max-width: 899px) {
+    .cg-top { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+    .cg-search { order: 4; flex: 1 1 55%; margin: 0; }
+    .cg-jump { order: 3; flex: 1 1 40%; min-width: 0; }
+    .cg-search .input { font-size: 16px; padding-right: 10px; }
+    .cg-search .kbd { display: none; }
+    .cg-ctrls { gap: 6px; }
+    .cg-ctrls .cg-den { display: none; }
+    .cg-layout { grid-template-columns: 1fr; }
+    .cg-side { display: none; }
+    .cg-main { padding: 0 16px 96px; border: 0; }
+    .cg-top .cg-jump { display: block; }
+    .cg-ctrls { margin-left: auto; }
+    .cg-ctrls .select { max-width: 130px; }
+    .cg-brand > span:not(.brand__mark) { display: none; }
+    .cg-brand { min-height: 44px; }
+    .cal { padding: 8px 2px; width: 100%; }
+    .drop a { display: inline-flex; align-items: center; min-height: 44px; }
+    .stage { padding: 22px 14px; min-height: 150px; }
+    .stage--tall { min-height: 360px; }
+    .stats3 { grid-template-columns: 1fr; }
+    .board { grid-template-columns: repeat(3, 240px); }
+    .hide-sm { display: none; }
+    .cal__grid button { height: 44px; }
+    .chip, .faq summary { min-height: 44px; }
+    input[type=range] { height: 44px; }
+    .spec h4 .id { display: block; margin: 4px 0 0; }
+  }
+  .cg-jump { display: none; }
+  .cg-jump .select { width: 100%; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to components</a>
+<header class="cg-top">
+  <a class="cg-brand" href="index.html"><span class="brand__mark" aria-hidden="true"></span>Agent UI <span>/ Components</span></a>
+  <div class="cg-jump"><select class="select" id="jump" aria-label="Jump to section"></select></div>
+  <label class="cg-search"><span class="sr">Search components</span><duet-icon name="search"></duet-icon><input class="input" id="q" type="search" placeholder="Search 170 components" autocomplete="off"><span class="kbd">/</span></label>
+  <div class="cg-ctrls">
+    <select class="select" id="dir" aria-label="Direction">
+      <option value="product">Product</option><option value="editorial">Editorial</option><option value="soft">Soft</option><option value="terminal">Terminal</option><option value="vivid">Vivid</option><option value="atelier">Atelier</option>
+    </select>
+    <div class="seg cg-den" role="group" aria-label="Density" id="den">
+      <button type="button" aria-pressed="false" data-den="compact">Compact</button>
+      <button type="button" aria-pressed="true" data-den="">Default</button>
+      <button type="button" aria-pressed="false" data-den="comfortable">Roomy</button>
+    </div>
+    <button class="btn btn--icon" type="button" data-theme-toggle aria-label="Switch theme" data-tip="Light / dark" data-kbd="T"><duet-icon name="sun-moon"></duet-icon></button>
+  </div>
+</header>
+
+<div class="cg-layout">
+  <nav class="cg-side" id="side" aria-label="Components"></nav>
+  <main class="cg-main" id="content">
+    <div class="cg-hero">
+      <h1>Every component, in every state, in any direction</h1>
+      <p>Foundation components from <code>core.css</code> and the interactive pieces from the woki library, on one page. Pick a direction above: type, neutrals, shape, density, depth and motion all change together, because they're tokens. Specs live in <code>skill/components.md</code>; how to choose your own direction is in <code>skill/direction.md</code>.</p>
+      <div class="cg-facts"><span><b id="nF">0</b> foundation</span><span><b id="nW">0</b> woki</span><span>Hover a card to copy its markup</span></div>
+    </div>
+    <p class="cg-none" id="none">Nothing matches that. Try “button”, “date” or “agent”.</p>
+
+    <div class="cg-part" data-part="f"><h2>Foundation</h2><p>core.css + core.js · use the classes directly</p></div>
+
+    <section class="cg-sec" id="buttons" data-group="Buttons"><h3>Buttons <span>one primary per view · a verb on every label</span></h3><div class="specs">
+      <article class="spec spec--wide" data-name="button variants primary secondary outline ghost soft accent danger link"><header><div><h4>Variants</h4><p>Primary is inverted; accent only when the action is the point of the screen.</p></div></header>
+        <div class="stage"><div class="rows">
+          <div class="row"><button class="btn btn--primary" type="button">Send invites</button><button class="btn" type="button">Save draft</button><button class="btn btn--outline" type="button">Preview</button><button class="btn btn--ghost" type="button">Cancel</button><button class="btn btn--link" type="button">Learn more</button></div>
+          <div class="row"><button class="btn btn--accent" type="button"><duet-icon name="check"></duet-icon>Approve 3 refunds</button><button class="btn btn--soft" type="button"><duet-icon name="plus"></duet-icon>Add rule</button><button class="btn btn--danger" type="button"><duet-icon name="trash"></duet-icon>Delete 4 projects</button><button class="btn btn--danger-solid" type="button">Delete forever</button></div>
+        </div></div></article>
+      <article class="spec" data-name="button sizes"><header><div><h4>Sizes</h4><p>24 · 28 · control · 40 · 48. Padding is ⅜ of the height.</p></div></header>
+        <div class="stage"><div class="row"><button class="btn btn--primary btn--xs" type="button">Assign</button><button class="btn btn--primary btn--sm" type="button">Assign</button><button class="btn btn--primary" type="button">Assign</button><button class="btn btn--primary btn--lg" type="button">Assign</button><button class="btn btn--primary btn--xl" type="button">Assign<duet-icon class="arrow" name="arrow-right"></duet-icon></button></div></div></article>
+      <article class="spec" data-name="button states loading saving saved disabled"><header><div><h4>States</h4><p>Loading keeps the width. Click to run save → saved.</p></div></header>
+        <div class="stage"><div class="rows"><div class="row"><button class="btn btn--primary" type="button" id="saveBtn"><span>Save changes</span></button><button class="btn btn--primary" type="button" disabled>Save changes</button><button class="btn" type="button" aria-busy="true" aria-label="Importing"><span>Importing</span></button></div><p class="cap">Rest · disabled · loading</p></div></div></article>
+      <article class="spec" data-name="icon button tooltip shortcut kbd"><header><div><h4>Icon buttons and shortcuts</h4><p>Icon-only means a tooltip and a name; expert actions carry their key.</p></div></header>
+        <div class="stage"><div class="rows"><div class="row">
+          <button class="btn btn--ghost btn--icon" type="button" aria-label="Filter" data-tip="Filter" data-kbd="F"><duet-icon name="filter"></duet-icon></button>
+          <button class="btn btn--ghost btn--icon" type="button" aria-label="Share" data-tip="Share"><duet-icon name="share"></duet-icon></button>
+          <button class="btn btn--icon" type="button" aria-label="Copy link" data-tip="Copy link" data-kbd="⌘L" data-toast="Link copied"><duet-icon name="link"></duet-icon></button>
+          <button class="btn btn--primary btn--icon" type="button" aria-label="New issue" data-tip="New issue" data-kbd="C"><duet-icon name="plus"></duet-icon></button>
+          <button class="btn btn--ghost btn--icon" type="button" aria-label="More actions" data-tip="More" data-menu="m-more"><duet-icon name="dots"></duet-icon></button>
+        </div><div class="row" style="margin-top:12px"><button class="btn btn--primary" type="button">Create issue<span class="kbd">C</span></button><button class="btn" type="button" data-cmdk><duet-icon name="search"></duet-icon>Search<span class="kbd">⌘K</span></button></div></div>
+        <div class="menu" id="m-more" hidden><button class="menu__item" type="button" data-toast="Link copied"><duet-icon name="link"></duet-icon>Copy link<span class="kbd">⌘L</span></button><button class="menu__item" type="button"><duet-icon name="copy"></duet-icon>Duplicate</button><div class="menu__sep"></div><button class="menu__item" type="button" style="color:var(--red)"><duet-icon name="trash" style="color:var(--red)"></duet-icon>Delete</button></div></div></article>
+      <article class="spec" data-name="button group split toggle"><header><div><h4>Groups and split</h4><p>Toggles say aria-pressed; the split holds the alternatives.</p></div></header>
+        <div class="stage"><div class="row">
+          <div class="btn-group" role="group" aria-label="Text style" id="fmt"><button class="btn btn--icon" type="button" aria-pressed="true" aria-label="Bold"><duet-icon name="bold"></duet-icon></button><button class="btn btn--icon" type="button" aria-pressed="false" aria-label="Italic"><duet-icon name="italic"></duet-icon></button><button class="btn btn--icon" type="button" aria-pressed="false" aria-label="Link"><duet-icon name="link"></duet-icon></button></div>
+          <div class="btn-group"><button class="btn btn--primary" type="button" data-toast="Merged #482" data-toast-text="Squash and merge into main">Merge</button><button class="btn btn--primary btn--icon" type="button" aria-label="Merge options" data-menu="m-merge"><duet-icon name="chevron-down"></duet-icon></button></div>
+        </div>
+        <div class="menu" id="m-merge" hidden><div class="menu__label">Merge strategy</div><button class="menu__item" type="button" data-toast="Squashed and merged" data-toast-text="#482 into main">Squash and merge</button><button class="menu__item" type="button">Rebase and merge</button><button class="menu__item" type="button">Create a merge commit</button></div></div></article>
+      
+    </div></section>
+
+    <section class="cg-sec" id="inputs" data-group="Inputs"><h3>Inputs <span>labels always visible · errors say how to fix</span></h3><div class="specs">
+      <article class="spec" data-name="text field input label help error"><header><div><h4>Text fields</h4><p>Label above, help below, error replaces help.</p></div></header>
+        <div class="stage"><div class="w-block">
+          <div class="field"><label for="f1">Workspace name</label><input class="input" id="f1" value="Halyard Climbing"><span class="help">Shown on invoices and emails.</span></div>
+          <div class="field"><label for="f2">Password</label><input class="input" id="f2" type="password" value="short" aria-invalid="true" aria-describedby="f2e"><span class="help help--error" id="f2e">Use 8 or more characters. You have 5.</span></div>
+          <div class="field"><label for="f3">Monthly budget</label><div class="input-wrap"><duet-icon name="dollar"></duet-icon><input class="input" id="f3" inputmode="decimal" placeholder="2,400"></div></div>
+        </div></div></article>
+      <article class="spec" data-name="search select textarea"><header><div><h4>Search, select, textarea</h4><p>Placeholders are examples, never labels.</p></div></header>
+        <div class="stage"><div class="w-block">
+          <div class="input-wrap"><duet-icon name="search"></duet-icon><input class="input" type="search" placeholder="Search 1,204 orders" aria-label="Search orders"><span class="kbd">/</span></div>
+          <div class="field"><label for="f4">Assignee</label><select class="select" id="f4"><option>Maya Okafor</option><option>Paolo Reyes</option><option>Unassigned</option></select></div>
+          <div class="field"><label for="f5">Note to client <span class="muted">(optional)</span></label><textarea class="textarea" id="f5" placeholder="Anything they should know before Thursday"></textarea></div>
+        </div></div></article>
+      <article class="spec" data-name="checkbox radio switch choices"><header><div><h4>Checkbox, radio, switch</h4><p>Switches act now; checkboxes wait for Save.</p></div></header>
+        <div class="stage"><div class="w-block">
+          <label class="check"><input type="checkbox" checked>Email me when a booking is cancelled</label>
+          <label class="check"><input type="checkbox" id="indet">Notify the whole team</label>
+          <fieldset style="border:0;padding:0;margin:0;display:flex;gap:18px;flex-wrap:wrap"><legend class="sr">Billing</legend><label class="check"><input type="radio" name="bill" checked>Monthly</label><label class="check"><input type="radio" name="bill">Yearly, 2 months free</label></fieldset>
+          <label class="row row--l" style="justify-content:space-between;cursor:pointer"><span>Auto-approve refunds under $20</span><span class="switch"><input type="checkbox" checked aria-label="Auto-approve refunds under $20"></span></label>
+        </div></div></article>
+      <article class="spec" data-name="segmented control view switch"><header><div><h4>Segmented control</h4><p>2–5 modes of one view. The thumb slides.</p></div></header>
+        <div class="stage"><div class="rows"><div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true"><duet-icon name="list"></duet-icon>List</button><button type="button" aria-pressed="false"><duet-icon name="columns"></duet-icon>Board</button><button type="button" aria-pressed="false"><duet-icon name="calendar"></duet-icon>Calendar</button></div><div class="seg" role="group" aria-label="Range"><button type="button" aria-pressed="false">Day</button><button type="button" aria-pressed="true">Week</button><button type="button" aria-pressed="false">Month</button><button type="button" aria-pressed="false">Year</button></div></div></div></article>
+    </div></section>
+
+    <section class="cg-sec" id="pickers" data-group="Pickers"><h3>Pickers and uploads <span>typing always works · values show live</span></h3><div class="specs">
+      <article class="spec" data-name="slider range live value"><header><div><h4>Slider with live value</h4><p>The cost updates with rolling digits as you drag.</p></div></header>
+        <div class="stage"><div class="range"><div class="range__top"><label for="seats">Seats</label><b><span data-roll id="seatsOut">12</span> seats · $<span data-roll id="seatsCost">96</span>/mo</b></div><input type="range" id="seats" min="1" max="50" value="12"><div class="range__top muted" style="font-size:12px"><span>1</span><span>50</span></div></div></div></article>
+      <article class="spec" data-name="date range calendar picker"><header><div><h4>Date range</h4><p>Today outlined, the range banded, the count spelled out.</p></div></header>
+        <div class="stage"><div class="cal">
+          <div class="cal__head"><button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Previous month"><duet-icon name="chevron-left"></duet-icon></button>March 2027<button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Next month"><duet-icon name="chevron-right"></duet-icon></button></div>
+          <div class="cal__grid" id="cal"></div>
+          <div class="cal__foot"><span id="calN">Mar 14 – Mar 20 · 7 days</span><button class="btn btn--primary btn--sm" type="button">Apply</button></div>
+        </div></div></article>
+      <article class="spec" data-name="upload dropzone file progress error"><header><div><h4>Upload</h4><p>Each file gets progress, cancel, and its own error.</p></div></header>
+        <div class="stage"><div class="w-block">
+          <div class="drop" id="drop"><duet-icon name="cloud-upload"></duet-icon><b>Drop receipts or <a href="#" style="color:var(--accent-text);text-decoration:underline">browse</a></b><span>PDF, JPG or PNG up to 5 MB</span></div>
+          <div class="file"><duet-icon name="file"></duet-icon><div class="grow">march-receipts.pdf<small>2.4 MB · <span id="upP">64</span>%</small><div class="meter"><i id="upBar" style="--v:64%"></i></div></div><button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Cancel upload"><duet-icon name="close"></duet-icon></button></div>
+          <div class="file file--err"><duet-icon name="alert-circle" style="color:var(--red)"></duet-icon><div class="grow">studio-logo.tiff<small>12 MB, the limit is 5 MB</small></div><button class="btn btn--ghost btn--sm" type="button">Remove</button></div>
+        </div></div></article>
+      <article class="spec" data-name="otp one-time code verification"><header><div><h4>One-time code</h4><p>Auto-advances, accepts paste, goes green when complete.</p></div></header>
+        <div class="stage"><div class="rows"><p class="cap" style="margin:0">Sent to •••• 4821</p><div class="otp" id="otp"><input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6"></div><button class="btn btn--ghost btn--sm" type="button">Resend in 0:42</button></div></div></article>
+    </div></section>
+
+    <section class="cg-sec" id="navigation" data-group="Navigation"><h3>Navigation <span>where am I · where can I go</span></h3><div class="specs">
+      <article class="spec" data-name="tabs breadcrumbs"><header><div><h4>Tabs and breadcrumbs</h4><p>Counts sit quietly beside the tab name.</p></div></header>
+        <div class="stage"><div class="rows">
+          <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--fg-3);display:flex;gap:6px;align-items:center">Clients <duet-icon name="chevron-right" style="width:12px;height:12px"></duet-icon> Northwind <duet-icon name="chevron-right" style="width:12px;height:12px"></duet-icon> <span style="color:var(--fg)" aria-current="page">Brand refresh</span></nav>
+          <div class="tabs" role="tablist" id="tabsDemo"><button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Tasks <span class="count">14</span></button><button role="tab" aria-selected="false">Files <span class="count">6</span></button><button role="tab" aria-selected="false">Invoices</button></div>
+        </div></div></article>
+      <article class="spec" data-name="stepper pagination steps"><header><div><h4>Steps and pages</h4><p>Done steps are clickable; the count is exact.</p></div></header>
+        <div class="stage"><div class="rows">
+          <ol class="steps"><li class="is-done"><i><duet-icon name="check" style="width:12px;height:12px"></duet-icon></i>Business</li><li class="is-now"><i>2</i>Bank account</li><li><i>3</i>Review</li></ol>
+          <div class="pager"><span class="tnum">1–50 of 1,204</span><div class="row"><button class="btn btn--sm" type="button" disabled><duet-icon name="chevron-left"></duet-icon>Previous</button><button class="btn btn--sm" type="button">Next<duet-icon name="chevron-right"></duet-icon></button></div></div>
+        </div></div></article>
+    </div></section>
+
+    <section class="cg-sec" id="overlays" data-group="Overlays"><h3>Overlays <span>decisions in dialogs · confirmations in toasts</span></h3><div class="specs">
+      <article class="spec" data-name="menu dropdown"><header><div><h4>Menu</h4><p>Icon, label, shortcut. Destructive last.</p></div></header>
+        <div class="stage"><div class="menu mini-menu" role="menu" aria-label="Issue actions"><div class="menu__label">Issue</div><button class="menu__item" type="button" role="menuitem"><duet-icon name="user"></duet-icon>Assign to me<span class="kbd">I</span></button><button class="menu__item" type="button" role="menuitem" data-active="true"><duet-icon name="calendar"></duet-icon>Set due date<span class="kbd">D</span></button><button class="menu__item" type="button" role="menuitem"><duet-icon name="copy"></duet-icon>Copy ID</button><div class="menu__sep"></div><button class="menu__item" type="button" role="menuitem" style="color:var(--red)"><duet-icon name="trash" style="color:var(--red)"></duet-icon>Delete issue</button></div></div></article>
+      <article class="spec" data-name="dialog confirm modal command palette toast tooltip"><header><div><h4>Dialog, palette, toast, tooltip</h4><p>Open each one; Esc closes.</p></div></header>
+        <div class="stage"><div class="rows">
+          <div class="row"><button class="btn btn--danger" type="button" data-dialog="dlg">Delete project…</button><button class="btn" type="button" data-cmdk><duet-icon name="search"></duet-icon>Jump to…<span class="kbd">⌘K</span></button><button class="btn" type="button" data-toast="Invoice INV-204 sent" data-toast-text="To billing@northwind.co">Send invoice</button></div>
+          <div class="tip-demo"><span class="tip" role="tooltip">Filter<span class="kbd">F</span></span><button class="btn btn--icon" type="button" aria-label="Filter (example)"><duet-icon name="filter"></duet-icon></button></div>
+        </div></div></article>
+    </div>
+      <dialog class="dialog" id="dlg" aria-labelledby="dlgT"><form method="dialog"><div class="dialog__body"><h2 class="h-md" id="dlgT">Delete “Brand refresh”?</h2><p class="muted">14 tasks, 6 files and 3 invoices go with it. Invoices already sent stay with the client.</p></div><div class="dialog__foot"><button class="btn btn--ghost" value="cancel">Keep project</button><button class="btn btn--danger-solid" value="ok" data-toast="Project deleted" data-toast-text="Brand refresh · Undo for 30s">Delete project</button></div></form></dialog>
+      <dialog class="cmdk" id="cmdk"><div class="cmdk__input"><duet-icon name="search"></duet-icon><input placeholder="Search or jump to…" aria-label="Command"></div><div class="cmdk__list"><div class="menu__label">Actions</div><button class="menu__item" type="button"><duet-icon name="plus"></duet-icon>New invoice<span class="kbd">I</span></button><button class="menu__item" type="button"><duet-icon name="user-plus"></duet-icon>Invite teammate</button><div class="menu__label">Go to</div><button class="menu__item" type="button"><duet-icon name="folder"></duet-icon>Brand refresh</button><button class="menu__item" type="button"><duet-icon name="users"></duet-icon>Clients</button></div><div class="cmdk__foot"><span><span class="kbd">↑↓</span> move</span><span><span class="kbd">↵</span> open</span><span><span class="kbd">esc</span> close</span></div></dialog>
+    </section>
+
+    <section class="cg-sec" id="feedback" data-group="Feedback"><h3>Feedback and status <span>what happened · what to do</span></h3><div class="specs">
+      <article class="spec" data-name="alert banner info warning error success"><header><div><h4>Alerts</h4><p>Icon + one sentence + the fix.</p></div></header>
+        <div class="stage"><div class="w-block" style="width:min(100%,460px)">
+          <div class="alert"><duet-icon name="info"></duet-icon><div class="grow"><b>Payouts move to Mondays</b> from April 7.</div></div>
+          <div class="alert alert--warn"><duet-icon name="alert"></duet-icon><div class="grow">2 bookings overlap on Thursday.</div><button class="btn btn--sm" type="button">Review</button></div>
+          <div class="alert alert--err"><duet-icon name="alert-circle"></duet-icon><div class="grow"><b>Card declined on Mar 3.</b> Update it to keep the Team plan.</div><button class="btn btn--sm" type="button">Update card</button></div>
+          <div class="alert alert--ok"><duet-icon name="check-circle"></duet-icon><div class="grow">Domain verified. Emails now send from <b>halyard.co</b>.</div></div>
+        </div></div></article>
+      <article class="spec" data-name="badge status progress skeleton empty state"><header><div><h4>Badges, progress, empty</h4><p>Status colours mean status; empty states give the next step.</p></div></header>
+        <div class="stage"><div class="w-block">
+          <div class="row"><span class="badge badge--green"><span class="dot"></span>Paid</span><span class="badge badge--yellow"><span class="dot"></span>Due in 3 days</span><span class="badge badge--red"><span class="dot"></span>Overdue</span><span class="badge"><span class="dot"></span>Draft</span></div>
+          <div style="display:grid;gap:8px"><div class="row row--l" style="justify-content:space-between;font-size:13px"><span>Importing contacts</span><span class="muted tnum">3 of 8 files</span></div><div class="meter"><i style="--v:38%"></i></div></div>
+          <div style="display:grid;gap:8px" aria-hidden="true"><div class="skeleton" style="height:12px;width:72%"></div><div class="skeleton" style="height:12px;width:46%"></div></div>
+          <div class="empty" style="padding:12px 0 0"><duet-icon name="inbox"></duet-icon><b>No orders match “refund”</b><span style="font-size:13px">Try February, or clear the date filter.</span><button class="btn btn--sm" type="button" style="margin-top:4px">Clear filters</button></div>
+        </div></div></article>
+    </div></section>
+
+    <section class="cg-sec" id="data" data-group="Data"><h3>Data <span>numbers right-aligned and tabular · deltas with a period</span></h3><div class="specs">
+      <article class="spec spec--wide" data-name="stat kpi metric sparkline avatars"><header><div><h4>Stats</h4><p>Label, value, delta with its period. Values roll in on view.</p></div></header>
+        <div class="stage"><div class="stats3">
+          <div class="stat"><small>Revenue · March</small><b>$<span data-count="62400">62,400</span></b><span class="delta"><em>+18%</em> vs February</span><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 L15 24 L30 27 L45 18 L60 20 L75 12 L90 14 L105 6 L120 4" fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="stat"><small>Open invoices</small><b><span data-count="7">7</span></b><span class="delta"><em class="down">2 overdue</em> · $5,280 outstanding</span></div>
+          <div class="stat"><small>Team on now</small><b>9 of 24</b><span class="delta">Overlap 08:00–10:30 your time</span><div class="avatars"><span class="avatar avatar--md" style="--av:#f1c7a8">MO</span><span class="avatar avatar--md" style="--av:#c7dff5">PR</span><span class="avatar avatar--md" style="--av:#d8f0c9">IC</span><span class="avatar avatar--md" style="--av:var(--bg-3);color:var(--fg-2)">+6</span></div></div>
+        </div></div></article>
+      <article class="spec spec--wide" data-name="table selection bulk actions"><header><div><h4>Table with selection</h4><p>Select rows; the bulk bar appears with the count.</p></div></header>
+        <div class="stage"><div class="tbl">
+          <div class="bulk" id="bulk"><span id="bulkN">2 selected</span><span class="grow"></span><button class="btn" type="button">Send reminder</button><button class="btn" type="button">Mark paid</button></div>
+          <div class="tbl-wrap"><table class="table" style="min-width:480px"><thead><tr><th style="width:40px"><label class="check"><input type="checkbox" id="all" aria-label="Select all"></label></th><th>Client</th><th class="hide-sm">Invoice</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody id="tb">
+            <tr class="is-sel"><td><label class="check"><input type="checkbox" checked aria-label="Select Northwind"></label></td><td>Northwind Studio</td><td class="hide-sm mono">INV-204</td><td><span class="badge badge--red"><span class="dot"></span>Overdue</span></td><td class="num">$3,800</td></tr>
+            <tr class="is-sel"><td><label class="check"><input type="checkbox" checked aria-label="Select Hearth Coffee"></label></td><td>Hearth Coffee</td><td class="hide-sm mono">INV-207</td><td><span class="badge badge--yellow"><span class="dot"></span>Due Fri</span></td><td class="num">$1,600</td></tr>
+            <tr><td><label class="check"><input type="checkbox" aria-label="Select Kiln Packaging"></label></td><td>Kiln Packaging</td><td class="hide-sm mono">INV-198</td><td><span class="badge badge--green"><span class="dot"></span>Paid</span></td><td class="num">$6,800</td></tr>
+            <tr><td><label class="check"><input type="checkbox" aria-label="Select Stellar"></label></td><td>Stellar</td><td class="hide-sm mono">INV-211</td><td><span class="badge"><span class="dot"></span>Draft</span></td><td class="num">$4,200</td></tr>
+          </tbody></table></div></div></div></article>
+      <article class="spec" data-name="list rows issues"><header><div><h4>List rows</h4><p>Status, title, meta, owner. Hover a row.</p></div></header>
+        <div class="stage"><div class="listbox list">
+          <div class="list-row"><span class="status status--started" style="--c:var(--yellow)"></span><span class="grow truncate">Waitlist spots aren't released inside 2 hours</span><span class="muted hide-sm">HAL-212</span><span class="avatar" style="--av:#f1c7a8">MO</span></div>
+          <div class="list-row"><span class="status status--todo"></span><span class="grow truncate">Gift cards can't be split across two bookings</span><span class="muted hide-sm">HAL-209</span><span class="avatar" style="--av:#c7dff5">PR</span></div>
+          <div class="list-row"><span class="status status--done" style="--c:var(--accent)"></span><span class="grow truncate">Class reminders go out in the gym's time zone</span><span class="muted hide-sm">HAL-201</span><span class="avatar" style="--av:#d8f0c9">IC</span></div>
+        </div></div></article>
+      <article class="spec" data-name="details key value activity timeline"><header><div><h4>Details and activity</h4><p>Key-value pairs; actor, verb, object, time.</p></div></header>
+        <div class="stage"><div class="w-block"><dl class="kv"><dt>Client</dt><dd>Northwind Studio</dd><dt>Owner</dt><dd>Maya Okafor</dd><dt>Due</dt><dd>Mar 28</dd></dl>
+          <ol class="tl"><li style="--c:var(--green)">Maya marked <b>INV-198</b> paid <small>· 2m</small></li><li style="--c:var(--accent)">Paolo moved <b>Brand refresh</b> to Review <small>· 1h</small></li><li>Reminder for <b>INV-204</b> sent <small>· yesterday</small></li></ol></div></div></article>
+      <article class="spec spec--wide" data-name="kanban board drag"><header><div><h4>Board</h4><p>Drag a card between columns; totals update.</p></div></header>
+        <div class="stage"><div class="board" id="kb">
+          <div class="col" data-col><header><span class="dot" style="--c:var(--gray)"></span>Quoted<span class="muted" data-sum></span></header>
+            <article class="kcard" draggable="true" data-v="1200"><b style="font-weight:500">Bumper repair · Sarah M.</b><div class="row"><span>$1,200</span><span>Aug 26</span></div></article>
+            <article class="kcard" draggable="true" data-v="4200"><b style="font-weight:500">Side mirror + paint · Priya K.</b><div class="row"><span>$4,200</span><span>Aug 25</span></div></article></div>
+          <div class="col" data-col><header><span class="dot" style="--c:var(--yellow)"></span>Followed up<span class="muted" data-sum></span></header>
+            <article class="kcard" draggable="true" data-v="860"><b style="font-weight:500">Dent removal · Carlos R.</b><div class="row"><span>$860</span><span>Aug 24</span></div></article></div>
+          <div class="col" data-col><header><span class="dot" style="--c:var(--green)"></span>Won<span class="muted" data-sum></span></header>
+            <article class="kcard" draggable="true" data-v="2100"><b style="font-weight:500">Headlight · Grace N.</b><div class="row"><span>$2,100</span><span>Aug 15</span></div></article></div>
+        </div></div></article>
+    </div></section>
+
+    <section class="cg-sec" id="conversation" data-group="Conversation"><h3>Conversation and agents <span>show the steps · ask before acting</span></h3><div class="specs">
+      <article class="spec" data-name="agent approval steps chat"><header><div><h4>Steps and approval</h4><p>What it did, then exactly what it will do.</p></div></header>
+        <div class="stage"><div class="chat">
+          <div class="msg-me">Send thank-you emails to every client who paid this week</div>
+          <div class="steps-ai"><span><duet-icon name="check"></duet-icon>Found 4 payments since Monday</span><span><duet-icon name="check"></duet-icon>Drafted 4 emails from “Payment thanks”</span></div>
+          <div class="approve"><b style="font-weight:500">Send 4 emails?</b><dl><dt>To</dt><dd>Kiln, Hearth, Stellar, Northwind</dd><dt>When</dt><dd>Now</dd></dl><div class="row row--l"><button class="btn btn--accent btn--sm" type="button" data-toast="4 emails sent" data-toast-text="Undo for 30s">Send 4 emails</button><button class="btn btn--ghost btn--sm" type="button">Review drafts</button></div></div>
+        </div></div></article>
+      <article class="spec" data-name="composer prompt suggestions chips"><header><div><h4>Composer</h4><p>Send enables with content; suggestions are real tasks.</p></div></header>
+        <div class="stage"><div class="rows" style="width:100%">
+          <div class="composer"><textarea id="cmp" aria-label="Message" placeholder="Ask about clients, invoices or projects"></textarea><div class="row"><div class="row"><button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Attach" data-tip="Attach"><duet-icon name="attach"></duet-icon></button><button class="btn btn--ghost btn--sm" type="button" data-menu="m-model">Careful<duet-icon name="chevron-down"></duet-icon></button></div><button class="btn btn--primary btn--icon btn--sm" id="send" type="button" aria-label="Send" disabled><duet-icon name="arrow-up"></duet-icon></button></div></div>
+          <div class="menu" id="m-model" hidden><button class="menu__item" type="button">Careful<span class="muted" style="margin-left:auto">asks first</span></button><button class="menu__item" type="button">Quick<span class="muted" style="margin-left:auto">acts on drafts</span></button></div>
+          <div class="chips" id="sugg"><button class="chip" type="button">Draft March reminders</button><button class="chip" type="button">Who hasn't paid in 30 days?</button><button class="chip" type="button">Summarise Kiln</button></div>
+        </div></div></article>
+    </div></section>
+
+    <section class="cg-sec" id="marketing" data-group="Marketing"><h3>Marketing pieces <span>real numbers · structure marks the pick</span></h3><div class="specs">
+      <article class="spec" data-name="pricing billing toggle rolling price"><header><div><h4>Price with billing toggle</h4><p>Digits roll; the saving is stated.</p></div></header>
+        <div class="stage"><div class="rows"><div class="seg" role="group" aria-label="Billing" id="bill"><button type="button" aria-pressed="true" data-p="24">Monthly</button><button type="button" aria-pressed="false" data-p="20">Yearly · 2 months free</button></div>
+          <div class="price"><b>$<span data-roll id="price">24</span></b><small>per seat / month</small></div>
+          <button class="btn btn--primary btn--lg" type="button" data-magnetic>Start 14-day trial<duet-icon class="arrow" name="arrow-right"></duet-icon></button></div></div></article>
+      <article class="spec" data-name="faq accordion questions"><header><div><h4>FAQ</h4><p>Real objections; + turns into ×.</p></div></header>
+        <div class="stage"><div class="faq">
+          <details open><summary>Can clients see internal notes?<duet-icon name="plus"></duet-icon></summary><p>No. Notes stay inside your workspace. Clients only see what you send or share by link.</p></details>
+          <details><summary>What happens when I cancel?<duet-icon name="plus"></duet-icon></summary><p>You keep read access for 90 days and can export everything as CSV and PDF.</p></details>
+          <details><summary>Do you charge per client?<duet-icon name="plus"></duet-icon></summary><p>No. You pay per teammate. Clients are free and unlimited.</p></details>
+        </div></div></article>
+    </div></section>
+
+    <div class="cg-part" data-part="w" id="woki-start"><h2>Woki library</h2><p>library/woki · <code>&lt;div data-woki="id"&gt;</code> · follows your direction through woki-bridge.css</p></div>
+    <div id="woki"></div>
+  </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+
+  /* ---------- direction + density ---------- */
+  const dir = $('#dir');
+  const setDir = (v) => { root.dataset.direction = v; dir.value = v; try { localStorage.setItem('cg-dir', v); } catch {} };
+  dir.addEventListener('change', () => setDir(dir.value));
+  try { const d = localStorage.getItem('cg-dir'); if (d) setDir(d); } catch {}
+  $('#den').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('#den button').forEach((x) => x.setAttribute('aria-pressed', x === b)); b.dataset.den ? (root.dataset.density = b.dataset.den) : delete root.dataset.density; });
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+    if (e.key === 't' && !e.metaKey && !e.ctrlKey) $('[data-theme-toggle]').click();
+  });
+
+  /* ---------- woki specimens, built from the library itself ---------- */
+  const W = (window.Woki && Woki.items) || [];
+  const GROUPS = ['actions', 'buttons', 'forms', 'display', 'navigation', 'overlays', 'feedback', 'data', 'ai', 'motion', 'effects'];
+  const LABEL = { ai: 'AI and agents', actions: 'Actions', buttons: 'Button effects', forms: 'Forms', display: 'Display', navigation: 'Navigation', overlays: 'Overlays', feedback: 'Feedback', data: 'Data', motion: 'Motion', effects: 'Effects' };
+  const WIDE = new Set(['data-table', 'kanban', 'schedule', 'bento', 'leaderboard', 'carousel', 'heatmap', 'agent-graph', 'model-compare', 'ai-thread', 'sidebar', 'notifications', 'pricing', 'code-block', 'terminal', 'marquee', 'aurora', 'file-tree', 'ai-answer', 'diff-review', 'track-changes', 'date-range', 'lightbox', 'dock']);
+  const host = $('#woki');
+  host.innerHTML = GROUPS.map((g) => {
+    const items = W.filter((c) => c.g === g); if (!items.length) return '';
+    return `<section class="cg-sec" id="w-${g}" data-group="${LABEL[g]}" data-part="w"><h3>${LABEL[g]} <span>${items.length} components</span></h3><div class="specs">${items.map((c) => `<article class="spec${WIDE.has(c.id) ? ' spec--wide' : ''}" data-name="${c.n} ${c.id} ${c.d}" data-woki-id="${c.id}"><header><div><h4>${c.n.charAt(0).toUpperCase() + c.n.slice(1)}<span class="id">${c.id}</span></h4><p>${c.d.charAt(0).toUpperCase() + c.d.slice(1)}</p></div></header><div class="stage${c.frame ? ' stage--tall stage--flush' : ''}"><div class="woki-mount" data-pending="${c.id}" style="min-height:${c.frame ? 420 : 120}px"></div></div></article>`).join('')}</div></section>`;
+  }).join('');
+  // mount when near the viewport, so 131 components don't all start at once
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, id = el.dataset.pending; delete el.dataset.pending;
+    try { Woki.mount(el, id); el.style.minHeight = ''; } catch (err) { el.textContent = 'Could not load ' + id; }
+  }), { rootMargin: '600px 0px' });
+  $$('[data-pending]').forEach((el) => io.observe(el));
+
+  /* ---------- copy markup on every specimen ---------- */
+  $$('.spec').forEach((s) => {
+    const b = document.createElement('button');
+    b.className = 'btn btn--ghost btn--sm spec__copy'; b.type = 'button'; b.innerHTML = '<duet-icon name="copy"></duet-icon>Copy';
+    b.setAttribute('aria-label', 'Copy markup for ' + s.querySelector('h4').firstChild.textContent);
+    b.addEventListener('click', async () => {
+      const id = s.dataset.wokiId;
+      const html = id ? `<div data-woki="${id}"></div>` : s.querySelector('.stage').innerHTML.replace(/\n\s+/g, '\n').trim();
+      try { await navigator.clipboard.writeText(html); } catch {}
+      b.innerHTML = '<duet-icon name="check"></duet-icon>Copied'; b.classList.add('is-done');
+      setTimeout(() => { b.innerHTML = '<duet-icon name="copy"></duet-icon>Copy'; b.classList.remove('is-done'); }, 1400);
+    });
+    s.querySelector('header').appendChild(b);
+  });
+
+  /* ---------- side index, jump menu, scroll-spy ---------- */
+  const secs = $$('.cg-sec');
+  const count = (sec) => $$('.spec:not(.is-hidden)', sec).length;
+  const buildNav = () => {
+    const f = secs.filter((s) => !s.dataset.part), w = secs.filter((s) => s.dataset.part === 'w');
+    const link = (s) => `<a href="#${s.id}" data-for="${s.id}" class="${count(s) ? '' : 'is-empty'}">${s.dataset.group}<span>${count(s)}</span></a>`;
+    $('#side').innerHTML = `<h4>Foundation</h4>${f.map(link).join('')}<h4>Woki library</h4>${w.map(link).join('')}`;
+    $('#jump').innerHTML = `<option value="">Sections</option><optgroup label="Foundation">${f.map((s) => `<option value="${s.id}">${s.dataset.group} (${count(s)})</option>`).join('')}</optgroup><optgroup label="Woki library">${w.map((s) => `<option value="${s.id}">${s.dataset.group} (${count(s)})</option>`).join('')}</optgroup>`;
+    $('#nF').textContent = f.reduce((n, s) => n + count(s), 0); $('#nW').textContent = w.reduce((n, s) => n + count(s), 0);
+  };
+  buildNav();
+  $('#jump').addEventListener('change', (e) => { if (e.target.value) document.getElementById(e.target.value).scrollIntoView({ behavior: 'smooth' }); });
+  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) $$('#side a').forEach((a) => a.classList.toggle('is-on', a.dataset.for === e.target.id)); }), { rootMargin: '-80px 0px -70% 0px' });
+  secs.forEach((s) => spy.observe(s));
+
+  /* ---------- search ---------- */
+  const q = $('#q');
+  q.addEventListener('input', () => {
+    const t = q.value.trim().toLowerCase(); let shown = 0;
+    $$('.spec').forEach((s) => { const hit = !t || s.dataset.name.toLowerCase().includes(t); s.classList.toggle('is-hidden', !hit); if (hit) shown++; });
+    secs.forEach((s) => s.classList.toggle('is-hidden', !count(s)));
+    $$('.cg-part').forEach((p) => p.classList.toggle('is-hidden', !secs.some((s) => (s.dataset.part || 'f') === p.dataset.part && count(s))));
+    $('#none').classList.toggle('is-on', !shown); buildNav();
+  });
+  if (matchMedia('(max-width: 899px)').matches) q.placeholder = 'Search';
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); q.blur(); } });
+
+  /* ---------- foundation demos ---------- */
+  $('#indet').indeterminate = true;
+  const save = $('#saveBtn');
+  save.addEventListener('click', () => {
+    if (save.getAttribute('aria-busy')) return; save.setAttribute('aria-busy', 'true');
+    setTimeout(() => { save.removeAttribute('aria-busy'); save.classList.add('is-done'); save.innerHTML = '<duet-icon name="check"></duet-icon><span>Saved</span>';
+      setTimeout(() => { save.classList.remove('is-done'); save.innerHTML = '<span>Save changes</span>'; }, 1500); }, 1000);
+  });
+  $('#fmt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+  $('#tabsDemo').addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) $$('#tabsDemo [role=tab]').forEach((x) => x.setAttribute('aria-selected', x === b)); });
+
+  const seats = $('#seats');
+  seats.addEventListener('input', () => { const n = +seats.value; if (window.roll) { roll($('#seatsOut'), String(n)); roll($('#seatsCost'), String(n * 8)); } });
+
+  const cal = $('#cal'); let a = 14, b = 20;
+  const drawCal = () => {
+    cal.innerHTML = 'Mo Tu We Th Fr Sa Su'.split(' ').map((d) => `<span>${d}</span>`).join('');
+    for (let i = 0; i < 35; i++) { const n = i + 1, out = n > 31, d = out ? n - 31 : n;
+      const cls = [out ? 'is-out' : '', !out && n === 11 ? 'is-today' : '', !out && (n === a || n === b) ? 'is-end' : '', !out && n > a && n < b ? 'is-band' : ''].join(' ');
+      cal.insertAdjacentHTML('beforeend', `<button type="button" class="${cls}" data-d="${out ? '' : n}" aria-label="${out ? 'April' : 'March'} ${d}">${d}</button>`); }
+    $('#calN').textContent = `Mar ${a} – Mar ${b} · ${b - a + 1} days`;
+  };
+  drawCal(); let pickEnd = false;
+  cal.addEventListener('click', (e) => { const d = +e.target.dataset.d; if (!d) return; if (!pickEnd) { a = d; b = d; } else { if (d < a) { b = a; a = d; } else b = d; } pickEnd = !pickEnd; drawCal(); });
+
+  const drop = $('#drop');
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('is-over'); }));
+  let up = 64; const upT = setInterval(() => { up = up >= 100 ? 12 : up + 2; $('#upP').textContent = up; $('#upBar').style.setProperty('--v', up + '%'); }, 220);
+
+  const otp = $$('#otp input'), box = $('#otp');
+  const check = () => box.classList.toggle('is-ok', otp.every((i) => i.value));
+  otp.forEach((inp, i) => {
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(-1); if (inp.value && otp[i + 1]) otp[i + 1].focus(); check(); });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !inp.value && otp[i - 1]) otp[i - 1].focus(); });
+    inp.addEventListener('paste', (e) => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (!t) return; e.preventDefault(); [...t].forEach((c, k) => { if (otp[k]) otp[k].value = c; }); otp[Math.min(t.length, 5)].focus(); check(); });
+  });
+
+  const tb = $('#tb'), bulk = $('#bulk'), all = $('#all');
+  const sync = () => { const boxes = $$('input', tb), n = boxes.filter((x) => x.checked).length;
+    $$('tr', tb).forEach((r) => r.classList.toggle('is-sel', r.querySelector('input').checked));
+    $('#bulkN').textContent = `${n} selected`; bulk.hidden = !n; all.checked = n === boxes.length; all.indeterminate = n > 0 && n < boxes.length; };
+  tb.addEventListener('change', sync); all.addEventListener('change', () => { $$('input', tb).forEach((x) => x.checked = all.checked); sync(); }); sync();
+
+  const sums = () => $$('[data-col]').forEach((c) => { const cards = $$('.kcard', c); c.querySelector('[data-sum]').textContent = `${cards.length} · $${cards.reduce((n, k) => n + +k.dataset.v, 0).toLocaleString()}`; });
+  sums(); let dragged;
+  $$('.kcard').forEach((c) => { c.addEventListener('dragstart', () => { dragged = c; c.classList.add('is-drag'); }); c.addEventListener('dragend', () => c.classList.remove('is-drag')); });
+  $$('[data-col]').forEach((col) => {
+    col.addEventListener('dragover', (e) => { e.preventDefault(); col.classList.add('is-over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('is-over'));
+    col.addEventListener('drop', (e) => { e.preventDefault(); col.classList.remove('is-over'); if (!dragged || dragged.parentElement === col) return; col.appendChild(dragged); sums(); toast('Moved to ' + col.querySelector('header').textContent.replace(/\d.*$/, '').trim(), dragged.querySelector('b').textContent); });
+  });
+
+  const cmp = $('#cmp'), send = $('#send');
+  cmp.addEventListener('input', () => { send.disabled = !cmp.value.trim(); });
+  $('#sugg').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; cmp.value = c.textContent; send.disabled = false; cmp.focus(); });
+  send.addEventListener('click', () => { toast('Sent to the assistant', cmp.value); cmp.value = ''; send.disabled = true; });
+
+  $('#bill').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && window.roll) roll($('#price'), b.dataset.p); });
+});
+</script>
+</body>
+</html>

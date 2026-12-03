@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss — turn meeting notes into tasks and follow-ups</title>
+<meta name="description" content="Moss turns meeting notes and client emails into clear tasks, ready-to-send follow-ups, and a plan for your day.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Halftone variant (references: lala, moss). A real photo rendered as coloured dots frames a centred serif. */
+  :root { --font-display: "Newsreader", Georgia, serif; --accent: #0e5c52; --accent-hover: #0b4d45; --fg: #24312d; }
+  :root[data-theme="dark"] { --accent: #3fb8a5; --accent-hover: #55c8b5; --accent-fg: #04201b; --fg: #eef3f1; }
+  :root[data-theme="dark"] .btn--accent, :root[data-theme="dark"] .arrowbox { color: #04201b; }
+  :root[data-theme="dark"] .notes mark { background: #f4d35e; color: #2a2418; }
+  .ht { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .ht__art { position: absolute; inset: 46% 0 0; z-index: -1; -webkit-mask: linear-gradient(180deg, transparent, #000 26%); mask: linear-gradient(180deg, transparent, #000 26%); }
+  .ht__art img, .ht__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ht .site-nav { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; }
+  .ht__body { display: grid; justify-items: center; text-align: center; padding: clamp(56px, 9vh, 104px) 20px 0; }
+  .tag { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--bg-3); color: var(--fg); font-size: 14px; margin-bottom: 26px; }
+  .ht h1 { font: 500 clamp(48px, 6vw, 96px)/.98 var(--font-display); letter-spacing: -0.035em; color: var(--fg); }
+  .ht .lead { max-width: 46ch; margin: 18px auto 0; }
+  .cells { margin-top: auto; display: grid; grid-template-columns: repeat(7, 1fr); background: rgba(240, 236, 210, .5); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-top: 1px solid rgba(255, 255, 255, .5); }
+  :root[data-theme="dark"] .cells { background: rgba(10, 20, 18, .55); border-color: rgba(255, 255, 255, .08); }
+  .cells span { display: grid; place-items: center; min-height: 100px; font: 600 19px/1 var(--font); letter-spacing: -0.03em; color: color-mix(in srgb, var(--fg) 75%, transparent); }
+  .cells span + span { border-left: 1px solid rgba(255, 255, 255, .5); }
+  :root[data-theme="dark"] .cells span + span { border-color: rgba(255, 255, 255, .08); }
+  /* notes → tasks */
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 48px; }
+  .notes { padding: 22px 24px; border-radius: 18px; background: #fbf9f2; color: #3b3528; font: 400 16px/1.75 var(--font-display); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -30px rgba(60, 50, 20, .35); transform: rotate(-1deg); }
+  :root[data-theme="dark"] .notes { background: #1c1b17; color: #ddd5c3; }
+  .notes mark { background: color-mix(in srgb, #f4d35e 55%, transparent); color: inherit; padding: 0 2px; border-radius: 3px; }
+  .arrowbox { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 10px 24px -10px var(--accent); }
+  .arrowbox duet-icon { width: 22px; height: 22px; }
+  .tasks { border-radius: 18px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -30px rgba(0, 0, 0, .3); overflow: hidden; }
+  .tasks h3 { padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .tasks li { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-size: 14px; }
+  .tasks li + li { box-shadow: inset 0 1px 0 var(--line); }
+  .tasks li small { margin-left: auto; color: var(--fg-3); font-size: 12.5px; white-space: nowrap; }
+  .mail { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: var(--bg-2); }
+  .mail__art { position: relative; min-height: 340px; }
+  .mail__art img, .mail__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mail__body { padding: 28px; display: grid; gap: 12px; align-content: start; font-size: 14.5px; line-height: 1.65; color: var(--fg-2); }
+  .mail__body header { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 500; }
+  .serif-h { font: 500 clamp(36px, 4vw, 56px)/1.02 var(--font-display); letter-spacing: -0.03em; }
+  .serif-h em { font-style: italic; font-weight: 400; color: var(--accent); }
+  @media (max-width: 899px) { .cells { grid-template-columns: repeat(3, 1fr); } .cells span:nth-child(n+7) { display: none; } .cells span { min-height: 64px; font-size: 16px; } .cells span + span { border-left: 0; } .flow, .mail { grid-template-columns: 1fr; } .arrowbox { justify-self: center; transform: rotate(90deg); } .ht__art { inset: 44% 0 0; } }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="ht">
+    <div class="ht__art" data-visual><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&q=80&auto=format" crossorigin="anonymous" alt="" data-treat="halftone" data-cell="5" data-focus-y=".55"></div>
+    <header class="site-nav"><div class="wrap site-nav__in">
+      <a class="brand" href="#" style="font:500 24px/1 var(--font-display);letter-spacing:-0.02em;gap:8px"><span style="width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--accent);display:inline-block" aria-hidden="true"></span>Moss</a>
+      <nav class="site-links" aria-label="Main" style="margin-inline:auto"><a href="#flow">How it works</a><a href="#follow">Follow-ups</a><a href="#">Pricing</a><a href="#">Blog</a></nav>
+      <div class="site-nav__end" style="margin-left:0"><a class="btn btn--pill" href="#" style="background:var(--bg-3)">Try Moss<duet-icon class="arrow" name="arrow-right"></duet-icon></a><button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+    </div></header>
+    <div class="ht__body">
+      <span class="tag">An assistant for the work after the meeting</span>
+      <h1 data-split>Less chasing.<br>More doing.</h1>
+      <p class="lead">Moss turns meeting notes and client emails into clear tasks, follow-ups ready to send, and a plan for your day.</p>
+      <div class="hero__actions" style="justify-content:center"><a class="btn btn--xl btn--accent shine" href="#" data-magnetic=".15">Try Moss free<duet-icon class="arrow" name="arrow-right"></duet-icon></a></div>
+    </div>
+    <div class="cells" aria-label="Works with"><span>Zoom</span><span>Google Meet</span><span>Teams</span><span>Gmail</span><span>Notion</span><span>Linear</span><span>Slack</span></div>
+  </section>
+
+  <section class="section wrap" id="flow" aria-labelledby="s1" data-reveal>
+    <div class="section__head" data-reveal-item><h2 class="serif-h" id="s1">From a messy call<br>to a <em>clean plan</em></h2><p>Paste notes, forward the email, or let Moss join the call. It pulls out who promised what, by when, and turns it into tasks in the tool you already use.</p></div>
+    <div class="flow">
+      <div class="notes" data-reveal-item>call w/ Northwind — tue<br>— they want the <mark>pilot extended to March</mark><br>— Jordan to send usage numbers??<br>— <mark>we owe them pricing for 40 seats by Fri</mark><br>— check if SSO is a blocker (<mark>ask Priya</mark>)</div>
+      <span class="arrowbox" aria-hidden="true" data-reveal-item><duet-icon name="arrow-right"></duet-icon></span>
+      <div class="tasks" data-reveal-item><h3><duet-icon name="checklist" style="color:var(--accent)"></duet-icon>3 tasks · added to Linear</h3><ul>
+        <li><span class="status status--todo"></span>Send 40-seat pricing to Northwind<small>Fri · you</small></li>
+        <li><span class="status status--todo"></span>Extend pilot to March 31<small>Today · you</small></li>
+        <li><span class="status status--todo"></span>Ask Priya if SSO blocks the deal<small>Wed · Priya</small></li></ul></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="follow" aria-labelledby="s2" data-reveal>
+    <div class="section__head" data-reveal-item><h2 class="serif-h" id="s2">Follow-ups that<br><em>sound like you</em></h2><p>Moss learns from what you've sent before, drafts the email, and leaves it in your outbox. You read it, tweak a word, send.</p></div>
+    <div class="mail" data-reveal-item>
+      <div class="mail__art"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&q=75&auto=format" crossorigin="anonymous" alt="" loading="lazy" data-treat="halftone" data-cell="6"></div>
+      <div class="mail__body"><header><span class="avatar avatar--lg" style="--av:#c8e6dc">JL</span>To Jordan Lee · Northwind<span class="badge" style="margin-left:auto">Draft</span></header>
+        <p>Hi Jordan — thanks for today. Two things from our side: we've extended your pilot to March 31, and I'll have pricing for 40 seats to you by Friday.</p><p>One question back: is SSO a must-have for the rollout? If so I'll loop in Priya.</p><p>Best,<br>Maya</p>
+        <div class="row" style="gap:8px"><button class="btn btn--accent btn--sm" type="button" data-toast="Sent to Jordan">Send</button><button class="btn btn--outline btn--sm" type="button">Edit</button></div></div>
+    </div>
+  </section>
+
+  <section class="final wrap" style="text-align:center" aria-labelledby="s3"><h2 class="serif-h" id="s3" data-reveal style="margin:0 auto;max-width:16ch">Your next meeting ends with a plan</h2><div class="hero__actions" style="justify-content:center"><a class="btn btn--xl btn--accent" href="#">Try Moss free<duet-icon class="arrow" name="arrow-right"></duet-icon></a></div></section>
+</main>
+<div class="sheet" id="sheet" hidden><a href="#flow">How it works</a><a href="#follow">Follow-ups</a><a href="#">Pricing</a><a class="btn btn--accent btn--lg btn--block" href="#" style="margin-top:6px">Try Moss</a></div>
+<footer class="footer"><div class="wrap row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><span style="font:500 20px var(--font-display);color:var(--fg)">Moss</span><span>Photos: Unsplash</span></div></footer>
+</body>
+</html>

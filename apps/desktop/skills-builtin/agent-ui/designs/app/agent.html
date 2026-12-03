@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assist · Halyard</title>
+<meta name="aui:kind" content="app">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<style>
+  .threads { display: grid; gap: 1px; }
+  .thread { display: grid; gap: 2px; padding: 8px 10px; border-radius: var(--r-sm); }
+  .thread b { font-weight: 500; font-size: 13px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .thread span { font-size: 12px; color: var(--fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .thread[aria-current="page"] { background: var(--active); }
+  @media (hover: hover) and (pointer: fine) { .thread:hover { background: var(--hover); } }
+  .convo { max-width: 720px; margin: 0 auto; padding: 32px 24px 200px; display: grid; gap: 24px; }
+  .msg-user { justify-self: end; max-width: 80%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--bg-3); font-size: 14px; line-height: 1.55; }
+  .msg-ai { display: grid; gap: 12px; font-size: 14px; line-height: 1.65; color: var(--fg-2); }
+  .msg-ai > header { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 500; font-size: 13px; }
+  .ai-mark { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #e05ea0)); color: #fff; }
+  .ai-mark duet-icon { width: 13px; height: 13px; }
+  .msg-ai b { color: var(--fg); font-weight: 500; }
+  .steps { border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .steps summary { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; font-size: 12.5px; color: var(--fg-3); cursor: pointer; list-style: none; }
+  .steps summary::-webkit-details-marker { display: none; }
+  .steps summary duet-icon { transition: transform var(--med) var(--ease); }
+  .steps[open] summary duet-icon.chev { transform: rotate(90deg); }
+  .step { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 12px; font-size: 12.5px; color: var(--fg-2); box-shadow: inset 0 1px 0 var(--line); }
+  .step .mono { color: var(--fg-3); font-size: 11.5px; }
+  .step time { margin-left: auto; color: var(--fg-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .step .ok { color: var(--green); }
+  .quote { padding: 10px 12px; border-radius: var(--r); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; color: var(--fg-2); }
+  .approve { border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line)), 0 0 0 4px var(--accent-soft); background: var(--bg-2); overflow: hidden; }
+  .approve__head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 13px; font-weight: 500; color: var(--fg); }
+  .approve__head duet-icon { color: var(--accent-text); }
+  .approve dl { display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; margin: 0; padding: 0 14px 14px; font-size: 13px; }
+  .approve dt { color: var(--fg-3); }
+  .approve dd { margin: 0; color: var(--fg); }
+  .approve__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-1); box-shadow: inset 0 1px 0 var(--line); font-size: 12px; color: var(--fg-3); }
+  .composer-wrap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 20px; background: linear-gradient(180deg, transparent, var(--bg) 40%); }
+  .composer { max-width: 720px; margin: 0 auto; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-2); }
+  :root[data-theme="dark"] .composer { background: var(--bg-3); }
+  .composer textarea { display: block; width: 100%; min-height: 52px; max-height: 200px; padding: 14px 16px 4px; border: 0; outline: 0; resize: none; background: none; font-size: 14px; line-height: 1.5; }
+  .composer textarea::placeholder { color: var(--fg-4); }
+  .composer__bar { display: flex; align-items: center; gap: 4px; padding: 6px 8px 8px; }
+  .send { width: 32px; height: 32px; flex: none; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--invert); color: var(--invert-fg); cursor: pointer; transition: transform 120ms var(--spring), opacity var(--fast); }
+  .send:disabled { opacity: .3; cursor: not-allowed; }
+  .send:active:not(:disabled) { transform: scale(.92); }
+  .main { position: relative; }
+  .typing::after { content: ""; display: inline-block; width: 7px; height: 14px; margin-left: 2px; vertical-align: -2px; background: var(--fg-3); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 899px) { .send { width: 44px; height: 44px; } .steps summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#composer">Skip to message box</a>
+<div class="app">
+  <aside class="sidebar" aria-label="Threads">
+    <div class="sidebar__top">
+      <a class="workspace" href="issues.html"><span aria-hidden="true" class="ws-mark">H</span><span class="truncate">Halyard Assist</span></a>
+      <button class="btn btn--outline btn--icon btn--sm" type="button" data-tip="New thread" data-kbd="N"><duet-icon name="edit"></duet-icon></button>
+    </div>
+    <div class="input-wrap" style="margin:2px 0 8px"><duet-icon name="search"></duet-icon><label class="sr" for="tq">Search threads</label><input class="input" id="tq" placeholder="Search threads" style="height:30px;background:transparent"></div>
+    <div class="nav-section" style="margin-top:4px">Needs you</div>
+    <nav class="threads">
+      <a class="thread" href="#" aria-current="page"><b>Late cancels at Crux Leeds</b><span>Waiting for your yes on 31 credits</span></a>
+    </nav>
+    <div class="nav-section">Today</div>
+    <nav class="threads">
+      <a class="thread" href="#"><b>Rebook Youth Squad on Dec 2</b><span>Done · 10 parents emailed</span></a>
+      <a class="thread" href="#"><b>Why did revenue dip on Sunday?</b><span>Bank holiday, 2 classes cancelled</span></a>
+    </nav>
+    <div class="nav-section">This week</div>
+    <nav class="threads">
+      <a class="thread" href="#"><b>Draft the January timetable</b><span>3 versions · kept v2</span></a>
+      <a class="thread" href="#"><b>Members who haven't booked in 30 days</b><span>48 people · list exported</span></a>
+      <a class="thread" href="#"><b>Reply to the Lena Shaw complaint</b><span>Sent Tuesday</span></a>
+    </nav>
+    <div class="sidebar__foot"><a class="nav-item" href="#"><duet-icon name="settings"></duet-icon>What Assist can do</a></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="btn btn--ghost btn--icon menu-toggle" type="button" data-nav-toggle aria-label="Open threads"><duet-icon name="sidebar"></duet-icon></button>
+      <h1 class="truncate" style="font-size:13px;font-weight:500">Late cancels at Crux Leeds</h1>
+      <span class="badge badge--yellow hide-sm"><span class="dot"></span>Waiting for approval</span>
+      <div class="row" style="margin-left:auto;gap:4px"><button class="btn btn--ghost btn--icon btn--sm" type="button" data-tip="Share thread"><duet-icon name="share"></duet-icon></button><button class="btn btn--ghost btn--icon btn--sm" type="button" data-theme-toggle data-tip="Switch theme"><duet-icon name="sun-moon"></duet-icon></button></div>
+    </header>
+    <div class="scroll">
+      <div class="convo">
+        <div class="msg-user">31 waitlist spots went unfilled last week because of the late-cancel bug. Can you make it right with the people who missed out?</div>
+
+        <article class="msg-ai">
+          <header><span class="ai-mark"><duet-icon name="ai-sparkles"></duet-icon></span>Assist</header>
+          <details class="steps" open>
+            <summary><duet-icon name="chevron-right" class="chev" style="width:14px;height:14px"></duet-icon>Worked for 41s · 4 steps</summary>
+            <div class="step"><duet-icon name="check" class="ok" style="width:14px;height:14px"></duet-icon>Found late cancels with an unreleased spot<span class="mono">bookings · Nov 18–24</span><time>6s</time></div>
+            <div class="step"><duet-icon name="check" class="ok" style="width:14px;height:14px"></duet-icon>Matched each spot to the first person waiting<span class="mono">31 members</span><time>12s</time></div>
+            <div class="step"><duet-icon name="check" class="ok" style="width:14px;height:14px"></duet-icon>Checked who already rebooked the same class<span class="mono">9 rebooked</span><time>15s</time></div>
+            <div class="step"><duet-icon name="check" class="ok" style="width:14px;height:14px"></duet-icon>Drafted the apology email</div>
+          </details>
+          <p>31 people were first in line for a spot that never opened. <b>9 of them</b> rebooked the same class later that week, so I'd only credit the other <b>22</b>. That's <b>22 class credits</b>, worth £264 at your drop-in price.</p>
+          <div class="quote">"Sorry — a bug stopped your waitlist spot for <i>Bouldering Basics on Nov 20</i> from reaching you. We've added a free class to your account. It doesn't expire."</div>
+
+          <section class="approve" aria-labelledby="ap-h">
+            <div class="approve__head" id="ap-h"><duet-icon name="shield-check"></duet-icon>Assist wants to give 22 class credits and send 22 emails</div>
+            <dl><dt>Who</dt><dd>22 members, listed in <a href="#" style="text-decoration:underline;text-underline-offset:3px">waitlist-misses.csv</a></dd><dt>Cost</dt><dd>£264 in credits, no card charges</dd><dt>Undo</dt><dd>Credits can be removed for 7 days. Emails can't be unsent.</dd></dl>
+            <div class="approve__foot"><span class="hide-sm">Nothing happens until you approve.</span><span class="row" style="margin-left:auto;gap:6px"><button class="btn btn--ghost btn--sm" type="button">Edit email</button><button class="btn btn--outline btn--sm" type="button" data-toast="Only credits given" data-toast-text="22 credits added, no emails sent">Credits only</button><button class="btn btn--accent btn--sm" type="button" id="approve">Approve all<span class="kbd" style="background:rgba(0,0,0,.22);box-shadow:none;color:#fff">⌘↵</span></button></span></div>
+          </section>
+        </article>
+        <article class="msg-ai" id="after" hidden>
+          <header><span class="ai-mark"><duet-icon name="ai-sparkles"></duet-icon></span>Assist</header>
+          <p class="typing" id="after-text"></p>
+        </article>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <form class="composer" onsubmit="return false">
+        <label class="sr" for="composer">Message Assist</label>
+        <textarea id="composer" rows="1" placeholder="Ask Assist to change something, or say what's next…"></textarea>
+        <div class="composer__bar">
+          <button class="btn btn--ghost btn--icon btn--sm" type="button" data-tip="Attach a file"><duet-icon name="attach"></duet-icon></button>
+          <button class="btn btn--ghost btn--sm" type="button" data-menu="m-scope"><duet-icon name="building"></duet-icon>Crux Leeds<duet-icon name="chevron-down" style="width:12px;height:12px"></duet-icon></button>
+          <div class="menu" id="m-scope" hidden><button class="menu__item" type="button">Crux Leeds<duet-icon name="check" style="margin-left:auto;color:var(--fg)"></duet-icon></button><button class="menu__item" type="button">All locations</button></div>
+          <span class="t-sm muted hide-sm" style="margin-left:auto;margin-right:6px">Assist asks before it spends money or emails anyone</span>
+          <button class="send" type="submit" aria-label="Send" disabled><duet-icon name="arrow-up"></duet-icon></button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<script>
+  const ta = document.getElementById('composer'), send = document.querySelector('.send');
+  ta.addEventListener('input', () => { send.disabled = !ta.value.trim(); ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+  const go = () => {
+    const card = document.querySelector('.approve'); if (!card || card.dataset.done) return; card.dataset.done = 1;
+    card.querySelector('.approve__foot').innerHTML = '<duet-icon name="check-circle" style="color:var(--green)"></duet-icon><span style="color:var(--fg-2)">Approved by you · just now</span><button class="btn btn--ghost btn--xs" type="button" style="margin-left:auto">Undo credits</button>';
+    document.querySelector('.topbar .badge').outerHTML = '<span class="badge badge--green hide-sm"><span class="dot"></span>Done</span>';
+    const after = document.getElementById('after'), t = document.getElementById('after-text'); after.hidden = false;
+    const words = 'Done. 22 credits are on their accounts and the emails went out at 14:06. I\'ll tell you if anyone replies, and HAL-214 is linked so this stops once the fix ships.'.split(' ');
+    let k = 0; const tick = () => { t.textContent = words.slice(0, ++k).join(' '); if (k < words.length) setTimeout(tick, 28); else t.classList.remove('typing'); }; tick();
+  };
+  document.getElementById('approve').addEventListener('click', go);
+  document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') go(); });
+</script>
+</body>
+</html>

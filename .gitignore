@@ -1,0 +1,13 @@
+node_modules/
+/apps/web/dist/
+/apps/desktop/release/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Local tooling and private planning notes
+.claude/
+/docs/
+*.tsbuildinfo

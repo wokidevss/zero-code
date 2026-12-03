@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-kit="flowstack">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowstack — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-nav { min-height: calc(var(--u) * 56); padding-block: 0; }
+.k-logo { --k-logo-size: calc(var(--u) * 18) !important; }
+.k-nav__link { font-size: calc(var(--u) * 11.5) !important; }
+.k-split { height: calc(var(--u) * 24); } .k-split__label { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 10); letter-spacing: .16em; } .k-split__arrow { width: calc(var(--u) * 24); } .k-split__arrow duet-icon { width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
+.k-hero { padding-top: calc(var(--u) * 64) !important; }
+.fs-eyebrow { margin: 0 0 calc(var(--u) * -6); font: 500 calc(var(--u) * 10.5)/1 var(--k-font-body); letter-spacing: .1em; text-transform: uppercase; color: #3f86e8; }
+.k-two > div:first-child { gap: calc(var(--u) * 14) !important; }
+.k-display { font-size: calc(var(--u) * 44); }
+.k-hero .k-sub { font-size: calc(var(--u) * 13.5) !important; max-width: calc(var(--u) * 430); line-height: 1.32; }
+.k-shot { padding: calc(var(--u) * 70) calc(var(--u) * 112) 0 !important; height: calc(var(--u) * 365); }
+.k-wrap:has(.k-shot) { margin-top: calc(var(--u) * 40) !important; }
+.fs-app { display: grid; grid-template-columns: calc(var(--u) * 104) 1fr; font: 400 calc(var(--u) * 7.5)/1.4 var(--k-font-body); color: #141414; height: 100%; border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0; }
+.fs-side { padding: calc(var(--u) * 12) calc(var(--u) * 8); border-right: 1px solid #eee; display: flex; flex-direction: column; gap: calc(var(--u) * 2); }
+.fs-brand { display: flex; align-items: center; gap: calc(var(--u) * 4); font-size: calc(var(--u) * 11); font-weight: 600; margin: 0 0 calc(var(--u) * 10) calc(var(--u) * 4); letter-spacing: -0.02em; }
+.fs-nav { display: flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 17); padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); color: #555; }
+.fs-nav duet-icon { width: calc(var(--u) * 8); height: calc(var(--u) * 8); } .fs-nav i { width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: calc(var(--u) * 2); }
+.fs-nav.is-on { background: #2f6cf6; color: #fff; }
+.fs-sec { display: flex; justify-content: space-between; margin: calc(var(--u) * 10) calc(var(--u) * 5) calc(var(--u) * 3); color: #999; font-size: calc(var(--u) * 6.5); } .fs-sec duet-icon { width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
+.fs-main { padding: calc(var(--u) * 8) calc(var(--u) * 12); display: flex; flex-direction: column; gap: calc(var(--u) * 9); overflow: hidden; }
+.fs-top { display: flex; align-items: center; gap: calc(var(--u) * 6); }
+.fs-search { flex: 1; display: flex; align-items: center; gap: calc(var(--u) * 5); height: calc(var(--u) * 18); padding: 0 calc(var(--u) * 7); border-radius: calc(var(--u) * 4); background: #eef3fd; color: #9aa; font-size: calc(var(--u) * 6.5); } .fs-search duet-icon { width: calc(var(--u) * 7); height: calc(var(--u) * 7); } .fs-search kbd { margin-left: auto; color: #26b562; font: inherit; }
+.fs-new { display: flex; align-items: center; gap: calc(var(--u) * 3); height: calc(var(--u) * 18); padding: 0 0 0 calc(var(--u) * 7); border-radius: calc(var(--u) * 4); background: #2f6cf6; color: #fff; font-size: calc(var(--u) * 6.5); } .fs-new duet-icon { width: calc(var(--u) * 7); height: calc(var(--u) * 7); } .fs-new i { display: grid; place-items: center; width: calc(var(--u) * 14); height: calc(var(--u) * 18); border-left: 1px solid rgba(255,255,255,.3); margin-left: calc(var(--u) * 4); }
+.fs-bell { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px #e5e5e5; } .fs-bell duet-icon { width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
+.fs-hi { display: flex; align-items: flex-end; gap: calc(var(--u) * 5); } .fs-hi > div { flex: 1; } .fs-hi small { color: #999; font-size: calc(var(--u) * 6); } .fs-hi h4 { margin: calc(var(--u) * 2) 0 0; font: 600 calc(var(--u) * 13)/1.1 var(--k-font-body); letter-spacing: -0.02em; }
+.fs-btn { display: inline-flex; align-items: center; gap: calc(var(--u) * 3); height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 6); border-radius: calc(var(--u) * 4); box-shadow: inset 0 0 0 1px #e5e5e5; font-size: calc(var(--u) * 6); } .fs-btn duet-icon { width: calc(var(--u) * 6); height: calc(var(--u) * 6); } .fs-btn--dark { background: #141824; color: #fff; box-shadow: none; }
+.fs-stats { display: inline-flex; align-self: flex-start; gap: calc(var(--u) * 12); padding: calc(var(--u) * 5) calc(var(--u) * 8); border-radius: calc(var(--u) * 4); box-shadow: inset 0 0 0 1px #eee; color: #999; font-size: calc(var(--u) * 6); } .fs-stats span { display: inline-flex; align-items: center; gap: calc(var(--u) * 3); } .fs-stats b { color: #141414; font-weight: 600; } .fs-stats duet-icon { width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
+.fs-card { border-radius: calc(var(--u) * 5); box-shadow: inset 0 0 0 1px #eee; overflow: hidden; }
+.fs-card__h { display: flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 7) calc(var(--u) * 8); font-size: calc(var(--u) * 7.5); } .fs-card__h duet-icon { width: calc(var(--u) * 7); height: calc(var(--u) * 7); } .fs-card__h b { flex: 1; font-weight: 600; }
+.fs-pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 3); height: calc(var(--u) * 12); padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 3); box-shadow: inset 0 0 0 1px #e5e5e5; font-size: calc(var(--u) * 6); } .fs-pill duet-icon { width: calc(var(--u) * 6); height: calc(var(--u) * 6); }
+.fs-row { display: grid; grid-template-columns: 1.6fr 1fr .7fr; align-items: center; padding: calc(var(--u) * 5) calc(var(--u) * 8); border-top: 1px solid #f0f0f0; font-size: calc(var(--u) * 7); } .fs-row em { float: right; margin-right: calc(var(--u) * 12); font-style: normal; color: #aaa; font-size: calc(var(--u) * 6); }
+.fs-row--h { color: #888; font-size: calc(var(--u) * 6); background: #fafafa; }
+.fs-st { display: inline-block; padding: calc(var(--u) * 2) calc(var(--u) * 4); border-radius: calc(var(--u) * 2); font-style: normal; font-size: calc(var(--u) * 5.5); font-weight: 600; } .fs-st--g { background: #e2f8e8; color: #1c8a43; } .fs-st--p { background: #f3e8fd; color: #8b3fd8; } .fs-st--b { background: #e5eefe; color: #2f6cf6; }
+.fs-two { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 8); }
+.fs-days { display: flex; justify-content: space-between; padding: 0 calc(var(--u) * 8) calc(var(--u) * 8); color: #999; font-size: calc(var(--u) * 6); } .fs-days .on { color: #2f6cf6; box-shadow: 0 calc(var(--u) * 2) 0 #b04fd8; }
+.fs-note { display: flex; align-items: center; gap: calc(var(--u) * 5); padding: 0 calc(var(--u) * 8) calc(var(--u) * 8); font-size: calc(var(--u) * 7); } .fs-note i { width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; box-shadow: inset 0 0 0 1px #ccc; }
+@media (max-width: 899px) { .k-shot { padding: calc(var(--u) * 30) 12px 0 !important; height: 320px; } .fs-app { grid-template-columns: 1fr; } .fs-side { display: none; } }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+<link rel="stylesheet" href="../../woki/woki-ui.css">
+<script src="../../woki/woki.js" defer></script>
+</head>
+<!-- Recipe: white, grotesk headline left with CTA aligned right on the subhead line, square uppercase split buttons, a dense product screen sitting on an orange scan-line field.
+     Measurements and notes: vault/references/landing-2026/flowstack/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header">
+  <nav class="k-nav k-nav--left k-wrap" style="max-width:none" aria-label="Main">
+    <a class="k-logo" href="#" style="--k-logo-size:calc(var(--u) * 19.4);font-weight:600;letter-spacing:-0.035em;--k-mark:#141414"><span class="k-mark k-mark--stripes" style="transform:skewX(-20deg)"></span>Flowstack</a>
+    <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#" style="color:#6c6c6c;font-size:calc(var(--u) * 11.8)">Features</a></li><li><a class="k-nav__link" href="#" style="color:#6c6c6c;font-size:calc(var(--u) * 11.8)">Product</a></li><li><a class="k-nav__link" href="#" style="color:#6c6c6c;font-size:calc(var(--u) * 11.8)">Partners</a></li><li><a class="k-nav__link" href="#" style="color:#6c6c6c;font-size:calc(var(--u) * 11.8)">Integrations</a></li></ul>
+    <div class="k-nav__actions"><a class="k-split" href="#"><span class="k-split__label">Sign in</span><span class="k-split__arrow"><duet-icon name="arrow-right"></duet-icon></span></a><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </nav>
+</header>
+<div class="k-sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo" style="font-weight:600">Flowstack</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Features</a><a href="#">Product</a><a href="#">Partners</a><a href="#">Integrations</a><a href="#">Sign in</a>
+  <a class="k-btn k-btn--caps k-btn--block" href="#">Request a demo</a>
+</div>
+<main id="main">
+  <section class="k-hero" style="padding-top:clamp(calc(var(--u) * 41.7),12vh,calc(var(--u) * 97.2))">
+    <div class="k-wrap" style="max-width:none">
+      <div class="k-two k-two--end" style="grid-template-columns:minmax(0,1.2fr) auto">
+        <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 19.4)">
+          <p class="fs-eyebrow k-rise">Trusted by 500+ teams</p>
+          <h1 class="k-display k-rise">We simplify tasks<br>for modern teams</h1>
+          <p class="k-sub k-rise" style="--i:1;max-width:48ch">Flowstack brings your projects, workflows, and team communication into one flexible workspace built for faster, smarter execution.</p>
+        </div>
+        <a class="k-split k-split--accent k-rise" style="--i:2" href="#"><span class="k-split__label">Request a demo</span><span class="k-split__arrow"><duet-icon name="arrow-right"></duet-icon></span></a>
+      </div>
+    </div>
+    <div class="k-wrap" style="max-width:none;margin-top:clamp(calc(var(--u) * 33.3),8vh,calc(var(--u) * 62.5))">
+      <div class="k-shot" data-visual><div class="k-bg k-bg--scan"></div>
+        <div class="k-shot__frame fs-app" data-mode="light">
+          <aside class="fs-side"><b class="fs-brand"><span class="k-mark k-mark--stripes" style="transform:skewX(-20deg);--k-mark:#141414;--s:calc(var(--u) * 14)"></span>Flowstack</b>
+            <span class="fs-nav"><duet-icon name="dashboard"></duet-icon>Dashboard</span><span class="fs-nav"><duet-icon name="calendar"></duet-icon>Projects</span><span class="fs-nav is-on"><duet-icon name="checkbox"></duet-icon>My Task</span><span class="fs-nav"><duet-icon name="chat"></duet-icon>Chats</span><span class="fs-nav"><duet-icon name="file-text"></duet-icon>Documents</span><span class="fs-nav"><duet-icon name="file"></duet-icon>Receipts</span>
+            <small class="fs-sec">Projects<duet-icon name="plus"></duet-icon></small><span class="fs-nav"><i style="background:#26b562"></i>Event Planning</span><span class="fs-nav"><i style="background:#2f6cf6"></i>Breakfast Plan</span></aside>
+          <div class="fs-main">
+            <div class="fs-top"><span class="fs-search"><duet-icon name="search"></duet-icon>Search or type a command<kbd>⌘ F</kbd></span><span class="fs-new"><duet-icon name="plus"></duet-icon>New Project<i><duet-icon name="chevron-down"></duet-icon></i></span><span class="fs-bell"><duet-icon name="bell"></duet-icon></span><span class="avatar" style="--s:calc(var(--u) * 18);--av:#f1c7a8">JR</span></div>
+            <div class="fs-hi"><div><small>Thursday, 20th February</small><h4>Good Evening! John,</h4></div><span class="fs-btn"><duet-icon name="share"></duet-icon>Share</span><span class="fs-btn fs-btn--dark"><duet-icon name="plus"></duet-icon>Add Task</span></div>
+            <div class="fs-stats"><span><duet-icon name="clock"></duet-icon><b>12hrs</b>Time Saved</span><span><duet-icon name="check-circle"></duet-icon><b>24</b>Projects Completed</span><span><duet-icon name="bookmark"></duet-icon><b>7</b>Projects In-progress</span></div>
+            <div class="fs-card"><div class="fs-card__h"><duet-icon name="list"></duet-icon><b>My Projects</b><span class="fs-pill">This Week<duet-icon name="chevron-down"></duet-icon></span><span class="muted">See All</span></div>
+              <div class="fs-row fs-row--h"><span>Task Name</span><span>Assign</span><span>Status</span></div>
+              <div class="fs-row"><span>Help D9 get more customers<em>7 · 2</em></span><span>Phoenix Winters</span><span><i class="fs-st fs-st--g">In Progress</i></span></div>
+              <div class="fs-row"><span>Plan a trip<em>10 · 3</em></span><span>Cohen Merritt</span><span><i class="fs-st fs-st--p">Pending</i></span></div>
+              <div class="fs-row"><span>Return a package<em>5 · 8</em></span><span>Lukas Juarez</span><span><i class="fs-st fs-st--b">Completed</i></span></div></div>
+            <div class="fs-two"><div class="fs-card"><div class="fs-card__h"><duet-icon name="calendar"></duet-icon><b>Schedule</b></div><div class="fs-days"><span>Mo</span><span>Tu</span><span class="on">We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div></div><div class="fs-card"><div class="fs-card__h"><duet-icon name="file-text"></duet-icon><b>Notes</b></div><div class="fs-note"><i></i>Figma design</div></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

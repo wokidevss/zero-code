@@ -1,0 +1,72 @@
+/* woki — macbook notch navigation. pure black like the real thing, grows into a panel. */
+.notch-wrap { position: fixed; top: 0; left: 50%; z-index: 95; transform: translateX(-50%); pointer-events: none; }
+.notch {
+  --w: 212px; --h: 34px; --r: 14px;
+  position: relative; width: var(--w); height: var(--h); pointer-events: auto;
+  background: #000; color: #f5f5f7; border-radius: 0 0 var(--r) var(--r);
+  box-shadow: 0 0 0 .5px rgb(255 255 255 / .04), 0 10px 30px -12px rgb(0 0 0 / .5);
+  transition: width .5s cubic-bezier(.32, 1.25, .5, 1), height .5s cubic-bezier(.32, 1.25, .5, 1), border-radius .5s cubic-bezier(.32, 1.25, .5, 1);
+  font-family: "Inter", system-ui, sans-serif; text-transform: lowercase; animation: notch-in .8s .1s cubic-bezier(.32, 1.25, .5, 1) both;
+}
+@keyframes notch-in { from { transform: translateY(-110%); } }
+/* the concave fillets where the notch meets the top edge */
+.ear { position: absolute; top: 0; width: 12px; height: 12px; pointer-events: none; }
+.ear.l { right: 100%; background: radial-gradient(circle at 0 100%, transparent 11.5px, #000 12px); }
+.ear.r { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 11.5px, #000 12px); }
+.notch.open { --w: min(540px, calc(100vw - 16px)); --h: 250px; --r: 30px; }
+
+.n-face { position: absolute; inset: 0 0 auto; height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.n-face:focus-visible { outline: 2px solid #0a84ff; outline-offset: -3px; border-radius: 0 0 14px 14px; }
+.n-left svg { display: block; width: 16px; height: 16px; color: #f5f5f7; }
+.n-cam { position: absolute; left: 50%; top: 11px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #2d3a5c 0 22%, #0b0b10 40%); box-shadow: 0 0 0 1.5px #151519; transition: opacity .2s; }
+.n-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; max-width: 68px; font-size: 12px; color: #a1a1a6; }
+.n-where { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n-live { width: 6px; height: 6px; border-radius: 50%; background: #30d158; box-shadow: 0 0 8px #30d158; }
+.notch.open .n-cam { opacity: 0; }
+
+.n-panel { position: absolute; inset: 34px 0 0; padding: 4px 16px 14px; opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none; transition: opacity .18s, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.notch.open .n-panel { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+.n-top { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 10px; font-size: 13px; }
+.n-top b { font-weight: 600; } .n-top span { color: #8e8e93; font-variant-numeric: tabular-nums; }
+.n-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.n-app { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px 8px; border-radius: 16px; color: #d1d1d6; text-decoration: none; font-size: 12px; transition: background-color .15s, color .15s, transform .15s; }
+.n-app:hover, .n-app:focus-visible { background: #1c1c1e; color: #fff; outline: none; }
+.n-app:active { transform: scale(.95); }
+.n-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(180deg, #2c2c2e, #1c1c1e); box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 .5px rgb(255 255 255 / .06); font-size: 20px; color: #fff; transition: background .2s; }
+.n-app.on .n-ico { background: linear-gradient(180deg, #f5f5f7, #d1d1d6); color: #000; }
+.n-app.on { color: #fff; }
+.n-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1c1c1e; }
+.n-chip { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 999px; background: #1c1c1e; color: #d1d1d6; font: inherit; font-size: 12.5px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; white-space: nowrap; }
+.n-chip:hover, .n-chip:focus-visible { background: #2c2c2e; color: #fff; outline: none; }
+.n-chip i { font-size: 15px; }
+.n-chip img { border-radius: 3px; }
+.n-chip kbd { font-family: inherit; font-size: 11px; color: #8e8e93; }
+
+@media (max-width: 560px) {
+  .notch.open { --h: 318px; }
+  .n-grid { grid-template-columns: repeat(3, 1fr); }
+  .n-row { flex-wrap: wrap; } .n-chip { flex: 1 1 45%; min-height: 44px; }
+  .n-chip kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .notch, .n-panel { transition: none; animation: none; } }
+/* the old sidebar is gone */
+.tabs-toggle, .tabbar, .tabs-scrim { display: none !important; }
+
+/* v2: native cursor, no status dot, rainbow scroll progress, mac typography */
+.notch { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; }
+.has-cursor .notch-wrap, .has-cursor .notch-wrap * { cursor: default; }
+.has-cursor .notch-wrap a, .has-cursor .notch-wrap button { cursor: pointer; }
+.n-right { max-width: none; }
+.n-pct { min-width: 34px; text-align: right; font-size: 12px; font-weight: 500; color: #f5f5f7; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.n-left svg { width: 15px; height: 15px; }
+.n-prog { position: absolute; left: 16px; right: 16px; bottom: 0; height: 2.5px; border-radius: 3px; background: rgb(255 255 255 / .1); overflow: hidden; transition: opacity .2s; }
+.n-prog i, .n-bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: inherit; background: linear-gradient(90deg, #ff5f57, #febc2e, #28c840, #3aa0ff, #a259ff, #ff5f8a); background-size: 340px 100%; box-shadow: 0 0 8px rgb(162 89 255 / .6); }
+.notch.open .n-prog { opacity: 0; }
+.n-top { gap: 10px; }
+.n-top .n-where { flex: 1; color: #8e8e93; font-weight: 400; }
+.n-bar { height: 4px; margin: 0 4px 12px; border-radius: 4px; background: #1c1c1e; overflow: hidden; }
+.n-bar i { background-size: 500px 100%; }
+.n-ico { border-radius: 12px; }
+.n-app.on .n-ico { background: #fff; }
+
+.notch-wrap { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }

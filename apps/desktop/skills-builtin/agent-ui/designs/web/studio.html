@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-direction="flowpilot">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowPilot — run your creative business from one place</title>
+<meta name="description" content="Projects, clients, cash flow and automations for small studios, with an assistant that builds your operations.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Direction — FlowPilot: organised, warm, capable / never: enterprise.
+     The page is drawn as a frame of hairline cells (like a studio's planning wall), Inter 400 display,
+     charcoal pill buttons, teal for money, painted landscapes inside cells.
+     Signature: the product pieces in the cells actually work — change a status, lift a folder, ask the pilot. */
+  :root[data-direction="flowpilot"] {
+    --weight-display: 400; --track-display: -0.03em;
+    --line: rgba(20, 20, 20, .09); --line-2: rgba(20, 20, 20, .14);
+    --invert: #2a2a2a; --accent: #0f6b62; --accent-hover: #137a70;
+    --r-sm: 8px; --r: 10px; --r-lg: 12px; --r-xl: 14px;
+  }
+  :root[data-direction="flowpilot"][data-theme="dark"] { --accent: #3fb3a5; --invert: #ececec; }
+  .fp { max-width: 1360px; margin: 0 auto; padding: 0 clamp(12px, 4vw, 60px); }
+  .fp-nav { display: flex; align-items: center; gap: 24px; height: 58px; margin-top: 22px; padding: 0 12px 0 24px; box-shadow: inset 0 0 0 1px var(--line); }
+  .fp-nav .brand { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .fp-nav .site-links { margin-inline: auto; gap: 14px; } .fp-nav .site-links a { color: var(--fg-3); font-size: 14px; }
+  .fp-nav .site-nav__end { margin-left: 0; }
+  .fp-frame { margin-top: 24px; box-shadow: inset 0 0 0 1px var(--line); }
+  .fp-hero { display: grid; grid-template-columns: minmax(0, 440px) 1fr; min-height: 576px; }
+  .fp-copy { display: grid; align-content: center; gap: 0; padding: 40px 36px; }
+  .fp-chip { justify-self: start; height: 32px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, #3f86e8 35%, var(--line-2)), 0 0 0 3px color-mix(in srgb, #3f86e8 8%, transparent); font-size: 13px; color: var(--fg-2); }
+  .fp-h1 { margin-top: 26px; font: var(--weight-display) clamp(40px, 3.4vw, 46px)/1.12 var(--font-display); letter-spacing: var(--track-display); }
+  .fp-copy p { margin-top: 18px; color: var(--fg-3); font-size: 15px; line-height: 1.55; max-width: 40ch; }
+  .fp-copy .row { margin-top: 30px; }
+  .fp-paint { position: relative; overflow: hidden; isolation: isolate; padding: 60px 26px 0 40px; }
+  .fp-paint > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .fp-app { display: grid; grid-template-columns: 120px 1fr 150px; height: 100%; min-height: 520px; border-radius: 8px 8px 0 0; background: var(--bg-2); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 50px -20px rgba(0,0,0,.3); font-size: 8.5px; overflow: hidden; }
+  :root[data-theme="dark"] .fp-app { background: #141414; }
+  .fp-side { padding: 10px 7px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; color: var(--fg-2); }
+  .fp-side b { display: flex; align-items: center; gap: 5px; margin: 0 0 10px 3px; font-weight: 600; }
+  .fp-side b i { width: 12px; height: 12px; border-radius: 3px; background: var(--fg); }
+  .fp-side span { display: flex; align-items: center; gap: 5px; height: 18px; padding: 0 5px; border-radius: 4px; }
+  .fp-side span::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--c, var(--bg-4)); }
+  .fp-side span.on { background: var(--bg-3); }
+  .fp-side small { margin: 10px 5px 3px; color: var(--fg-4); }
+  .fp-main { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .fp-crumb { color: var(--fg-3); } .fp-crumb b { color: var(--fg); font-weight: 500; }
+  .fp-cards { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 6px; }
+  .fp-k { padding: 8px; border-radius: 5px; color: #fff; display: grid; gap: 3px; }
+  .fp-k small { opacity: .75; } .fp-k b { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .fp-k .seg-mini { display: flex; justify-content: space-between; margin-top: 4px; padding: 3px 4px; border-radius: 3px; background: rgba(0,0,0,.18); font-size: 7px; opacity: .85; }
+  .fp-trend { padding: 8px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg-3); }
+  .fp-trend svg { width: 100%; height: 34px; margin-top: 2px; }
+  .fp-tbl { border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .fp-tbl header { display: flex; align-items: center; gap: 6px; padding: 7px 8px; } .fp-tbl header b { font-weight: 500; } .fp-tbl header em { font-style: normal; color: #178048; }
+  .fp-r { display: grid; grid-template-columns: 1.3fr 1.3fr .8fr .6fr .6fr .5fr .7fr; gap: 6px; align-items: center; padding: 4px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
+  .fp-r.h { color: var(--fg-4); font-size: 7.5px; }
+  .fp-r .who { display: flex; align-items: center; gap: 5px; overflow: hidden; } .fp-r .who i { width: 13px; height: 13px; border-radius: 50%; background: var(--c); color: #fff; font: 600 5.5px/13px var(--font); text-align: center; font-style: normal; flex: none; }
+  .fp-r small { display: block; color: var(--fg-4); font-size: 7px; } .fp-r .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .st { justify-self: start; padding: 1px 5px; border-radius: 8px; font-size: 7px; font-weight: 500; }
+  .st--a { background: #e2f6ec; color: #136b3f; } .st--c { background: #e3f3e6; color: #3d8a4d; } .st--t { background: #fde4e4; color: #c0392b; } .st--p { background: #fdf0d9; color: #8a5200; } .st--r { background: #ece6fd; color: #6b45d9; } .st--x { background: var(--bg-3); color: var(--fg-3); }
+  .fp-ai { border-left: 1px solid var(--line); padding: 10px 8px; display: flex; flex-direction: column; gap: 8px; color: var(--fg-2); }
+  .fp-ai p { line-height: 1.45; } .fp-ai .me { align-self: end; max-width: 90%; padding: 5px 7px; border-radius: 6px; background: var(--bg-3); }
+  .fp-ai .box { margin-top: auto; min-height: 44px; padding: 6px; border-radius: 6px; box-shadow: 0 0 0 1px #a6c8ff, 0 0 0 3px rgba(120, 170, 255, .18); color: var(--fg-4); }
+  .fp-tools { display: grid; grid-template-columns: minmax(0, 440px) repeat(4, 1fr) auto; box-shadow: inset 0 1px 0 var(--line); }
+  .fp-tools > * { min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: inset 1px 0 0 var(--line); color: var(--fg-2); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+  .fp-tools > :first-child { justify-content: flex-start; padding-left: 36px; box-shadow: none; color: var(--fg-3); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+  .fp-tools > :last-child { padding: 0 36px; font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  .fp-tools duet-icon { width: 18px; height: 18px; }
+  /* section 2 */
+  .fp-band { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-top: clamp(64px, 9vw, 120px); padding: 48px 36px; box-shadow: inset 0 0 0 1px var(--line); background: radial-gradient(circle, color-mix(in srgb, var(--fg) 10%, transparent) .6px, transparent 1.1px) right / 4px 4px no-repeat, var(--bg); background-size: 4px 4px; background-repeat: repeat; -webkit-mask: none; }
+  .fp-band h2 { font: var(--weight-display) clamp(32px, 3.4vw, 46px)/1.1 var(--font-display); letter-spacing: var(--track-display); }
+  .fp-band p { margin-top: 14px; color: var(--fg-3); max-width: 34ch; }
+  .fp-deck { position: relative; width: 300px; height: 150px; }
+  .fp-deck span { position: absolute; width: 170px; height: 100px; padding: 12px 14px; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 500; box-shadow: 0 16px 30px -12px rgba(0,0,0,.4); transition: transform 360ms var(--spring); }
+  .fp-deck span small { position: absolute; left: 14px; bottom: 10px; font-size: 10px; opacity: .8; font-weight: 400; }
+  .fp-deck span:nth-child(1) { left: 0; top: 30px; background: #2f7a68; transform: rotate(-12deg); }
+  .fp-deck span:nth-child(2) { left: 60px; top: 14px; background: #6b2f55; transform: rotate(-8deg); }
+  .fp-deck span:nth-child(3) { left: 120px; top: 0; background: #3c3f7a; transform: rotate(14deg); }
+  .fp-deck:hover span:nth-child(1) { transform: rotate(-16deg) translate(-12px, 6px); } .fp-deck:hover span:nth-child(3) { transform: rotate(18deg) translate(12px, -4px); }
+  .fp-cells { display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: inset 0 0 0 1px var(--line); margin-top: -1px; }
+  .fp-cell { padding: 36px; box-shadow: inset -1px 0 0 var(--line); }
+  .fp-cell:last-child { box-shadow: none; }
+  .fp-pic { position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; display: grid; place-items: center; }
+  .fp-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .fp-cell h3 { margin-top: 30px; font-size: 14px; font-weight: 600; } .fp-cell p { margin-top: 12px; color: var(--fg-3); font-size: 13.5px; line-height: 1.6; max-width: 38ch; }
+  .fp-status { position: absolute; left: 9%; top: 13%; width: 82%; display: grid; gap: 8px; }
+  .fp-status .card1 { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 8px; background: #fff; color: #222; font-size: 13px; }
+  .fp-status .card1 small { display: block; color: #636363; font-size: 12px; margin-top: 2px; }
+  .fp-pill { padding: 4px 9px; border-radius: 9px; font-size: 12px; font-weight: 500; border: 0; cursor: pointer; }
+  .fp-opts { justify-self: end; width: 58%; padding: 8px; border-radius: 8px; background: #fff; display: grid; gap: 4px; box-shadow: 0 16px 30px -12px rgba(0,0,0,.35); }
+  .fp-opts button { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #222; font-size: 13px; cursor: pointer; text-align: left; }
+  .fp-opts button:hover { background: #f1f1f4; }
+  .fp-opts button .fp-pill { pointer-events: none; }
+  .fp-folder { position: relative; width: 62%; height: 46%; transform: rotate(4deg); transition: transform 420ms var(--spring); }
+  .fp-folder i { position: absolute; inset: 0; border-radius: 10px; background: #fff; box-shadow: 0 10px 20px -10px rgba(0,0,0,.3); transition: transform 420ms var(--spring); }
+  .fp-folder i:nth-child(1) { transform: translate(0, -12px) rotate(-2deg); } .fp-folder i:nth-child(2) { transform: translate(6px, -6px); background: #f3f3f3; }
+  .fp-folder b { position: absolute; inset: 18% 0 0; padding: 16px; border-radius: 10px; background: color-mix(in srgb, #2f7a68 88%, transparent); backdrop-filter: blur(6px); color: #fff; font-weight: 500; font-size: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 20px 30px -14px rgba(0,0,0,.5); }
+  .fp-folder b span { display: flex; justify-content: space-between; align-items: center; font-weight: 400; font-size: 13px; }
+  .fp-folder b em { font-style: normal; padding: 3px 9px; border-radius: 9px; background: rgba(255,255,255,.2); font-size: 12px; }
+  .fp-pic:hover .fp-folder { transform: rotate(-3deg) translateY(-6px); } .fp-pic:hover .fp-folder i:nth-child(1) { transform: translate(-6px, -30px) rotate(-6deg); } .fp-pic:hover .fp-folder i:nth-child(2) { transform: translate(10px, -20px) rotate(3deg); }
+  .fp-pilot { position: absolute; inset: 16% 7% auto; display: grid; gap: 10px; font-size: 13px; }
+  .fp-pilot .q { justify-self: end; max-width: 80%; padding: 10px 14px; border-radius: 8px; background: #1b1b1b; color: #fff; }
+  .fp-pilot .a { justify-self: start; max-width: 86%; padding: 10px 14px; border-radius: 8px; background: #fff; color: #222; display: grid; gap: 8px; }
+  .fp-pilot .a span { display: flex; gap: 6px; } .fp-pilot .a span i { font-style: normal; padding: 3px 9px; border-radius: 6px; background: #f1f1f1; }
+  .fp-pilot .bar { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+  .fp-pilot .bar i { font-style: normal; padding: 6px 10px; border-radius: 7px; background: #fff; color: #222; }
+  .fp-pilot .bar b { width: 40px; height: 40px; margin-left: auto; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(150,190,255,.6); color: #111; }
+  .fp-spaces { padding: clamp(64px, 9vw, 110px) 0 32px; text-align: center; }
+  .fp-spaces h2 { margin-top: 18px; font: var(--weight-display) clamp(32px, 3.4vw, 46px)/1.1 var(--font-display); letter-spacing: var(--track-display); }
+  .fp-spaces p { margin: 14px auto 0; color: var(--fg-3); max-width: 46ch; }
+  .fp-two { display: grid; grid-template-columns: 1fr 1fr; box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 80px; }
+  .fp-two > div { padding: 36px; display: grid; gap: 12px; align-content: start; } .fp-two > div + div { box-shadow: inset 1px 0 0 var(--line); }
+  .fp-two h3 { font-size: 15px; font-weight: 600; } .fp-two p { color: var(--fg-3); max-width: 44ch; }
+  .fp-two ul { display: grid; gap: 8px; margin-top: 6px; font-size: 13.5px; color: var(--fg-2); } .fp-two li { display: flex; gap: 8px; align-items: center; } .fp-two li duet-icon { color: var(--accent); width: 15px; height: 15px; }
+  @media (max-width: 1100px) { .fp-app { grid-template-columns: 110px 1fr; } .fp-ai { display: none; } }
+  @media (max-width: 899px) {
+    .fp-nav { margin-top: 12px; padding: 0 8px 0 16px; } .fp-nav .site-nav__end .btn:not(.site-menu):not(.btn--primary) { display: none; }
+    .fp-hero { grid-template-columns: 1fr; } .fp-copy { padding: 36px 20px; }
+    .fp-paint { padding: 28px 12px 0; } .fp-app { grid-template-columns: 1fr; min-height: 420px; } .fp-side { display: none; }
+    .fp-cards { grid-template-columns: 1fr 1fr; } .fp-trend { display: none; }
+    .fp-r { grid-template-columns: 1.4fr .8fr .7fr; } .fp-r > :nth-child(2), .fp-r > :nth-child(5), .fp-r > :nth-child(6), .fp-r > :nth-child(7) { display: none; }
+    .fp-tools { grid-template-columns: 1fr 1fr; } .fp-tools > :first-child { grid-column: 1 / -1; padding-left: 20px; } .fp-tools > :nth-child(n+4):not(:last-child) { display: none; }
+    .fp-band { grid-template-columns: 1fr; padding: 36px 20px; } .fp-pill, .fp-opts button { min-height: 44px; } .fp-deck { justify-self: center; }
+    .fp-cells, .fp-two { grid-template-columns: 1fr; } .fp-cell { padding: 24px 20px; box-shadow: inset 0 -1px 0 var(--line); } .fp-two > div + div { box-shadow: inset 0 1px 0 var(--line); }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<div class="fp">
+  <header class="fp-nav">
+    <a class="brand" href="#">FlowPilot</a>
+    <nav class="site-links" aria-label="Main"><a href="#product">Product</a><a href="#pilot">Flowpilot AI</a><a href="#">Automations</a><a href="#">How it works</a></nav>
+    <div class="site-nav__end"><a class="btn btn--ghost" href="#">Try the demo</a><a class="btn btn--primary btn--pill" href="#">Sign in</a><button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </header>
+  <div class="sheet" id="sheet" hidden><a href="#product">Product</a><a href="#pilot">Flowpilot AI</a><a href="#">Automations</a><a href="#">Try the demo</a><a class="btn btn--primary btn--lg btn--block btn--pill" href="#" style="margin-top:6px">Sign in</a></div>
+
+  <main id="main">
+    <div class="fp-frame">
+      <section class="fp-hero">
+        <div class="fp-copy">
+          <span class="fp-chip">All in one tool</span>
+          <h1 class="fp-h1" data-split>Run your creative business from one place.</h1>
+          <p>Projects, clients, cash flow and automations live together. Flowpilot AI builds your operations and answers anything about your business.</p>
+          <div class="row"><a class="btn btn--primary btn--pill btn--lg" href="#" data-magnetic>Get started</a><a class="btn btn--outline btn--pill btn--lg" href="#">Try the demo</a></div>
+        </div>
+        <div class="fp-paint" id="product">
+          <img data-asset="flowpilot-painting" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80&auto=format" alt="" style="filter:saturate(.75) contrast(.9) brightness(1.1) sepia(.12)">
+          <div class="fp-app" role="img" aria-label="FlowPilot dashboard: $62,400 revenue, 5 active clients, client activity table and the Flowpilot assistant">
+            <aside class="fp-side"><b><i></i>FlowPilot</b><span class="on" style="--c:#3f86e8">Dashboard</span><span style="--c:#e8a03f">Revenue Calendar</span><span>Services</span><span>Assets</span><span style="--c:#d36ad3">Client List</span><span>Fulfillment</span><span style="--c:#7a5af0">Automation</span><span style="--c:#e8a03f">Legal Documents</span><small>Projects</small><span style="--c:#2b6ad8">All projects</span><span>Premium landing page</span><span>Webflow build</span><span>Brand identity system</span></aside>
+            <div class="fp-main">
+              <div class="fp-crumb">Dashboard / <b>Overview</b></div>
+              <div class="fp-cards"><div class="fp-k" style="background:#0f6b62"><small>Revenue</small><b>$<span data-count="62400">62,400</span></b><small>Booked all time</small><div class="seg-mini"><span>Day</span><span>Week</span><span>Month</span><span>Year</span><span>All</span></div></div><div class="fp-k" style="background:#2b4a6b"><small>Active clients</small><b>5</b><small>With work to do or in progress</small><div class="seg-mini"><span>Recurring revenue</span><span>$900/mo</span></div></div><div class="fp-trend">Trend<svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C15 10 25 10 35 20 S55 30 65 22 S85 8 95 14 S110 8 120 4" fill="none" stroke="#3fb3a5" stroke-width="1.5"/></svg><span style="color:#178048">+86%</span> increase this month</div></div>
+              <div class="fp-tbl"><header><b>Client activity</b><em>(+20)</em></header>
+                <div class="fp-r h"><span>Client</span><span>Project</span><span>Client stage</span><span class="n">Value</span><span class="n">Paid</span><span>Due</span><span>Status</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#0f6b62">SW</i><span>Sam Wilder<small>Orbit Fitness</small></span></span><span>Premium landing page<small>Web design</small></span><span class="st st--a">Active job</span><span class="n">$3,800</span><span class="n">$0</span><span>Dec 15</span><span class="st st--t">To do</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#2b6ad8">LO</i><span>Lena Ortiz<small>Hearth Coffee</small></span></span><span>Menu and packaging<small>Graphic design</small></span><span class="st st--a">Active job</span><span class="n">$1,600</span><span class="n">$0</span><span>—</span><span class="st st--t">To do</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#1c8fa8">JP</i><span>Jordan Pike<small>Acorn Corp</small></span></span><span>Brand identity system<small>Branding</small></span><span class="st st--a">Active job</span><span class="n">$6,800</span><span class="n">$3,400</span><span>Dec 3</span><span class="st st--p">In progress</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#7a5af0">MC</i><span>Maya Chen<small>Northbeam Studio</small></span></span><span>Website care plan<small>Retainer</small></span><span class="st st--c">Completed</span><span class="n">$900</span><span class="n">$900</span><span>—</span><span class="st st--c">Completed</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#8b3fd8">TB</i><span>Tom Becker<small>Tray Inc</small></span></span><span>Webflow build<small>No-code build</small></span><span class="st st--a">Active job</span><span class="n">$5,200</span><span class="n">$0</span><span>Nov 28</span><span class="st st--r">Review</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#b0700f">PR</i><span>Priya Raman<small>Stellar</small></span></span><span>Premium landing page<small>Web design</small></span><span class="st st--a">Active job</span><span class="n">$4,200</span><span class="n">$0</span><span style="color:#c0392b">Nov 23</span><span class="st st--p">In progress</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#17804b">KS</i><span>Kara Singh<small>Kinfolk Dental</small></span></span><span>Website care plan<small>Retainer</small></span><span class="st st--c">Completed</span><span class="n">$600</span><span class="n">$1,200</span><span>—</span><span class="st st--x">Paused</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#1c8fa8">DP</i><span>Dev Patel<small>Fable &amp; Co</small></span></span><span>Premium landing page<small>Web design</small></span><span class="st st--c">Completed</span><span class="n">$3,400</span><span class="n">$3,400</span><span>—</span><span class="st st--c">Completed</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#0f6b62">SW</i><span>Sam Wilder<small>Orbit Fitness</small></span></span><span>Brand identity system<small>Branding</small></span><span class="st st--a">Active job</span><span class="n">$4,900</span><span class="n">$4,900</span><span>—</span><span class="st st--c">Completed</span></div>
+                <div class="fp-r"><span class="who"><i style="--c:#d0387a">NK</i><span>Noah Kim<small>Lumen Labs</small></span></span><span>Product UI sprint<small>Product design</small></span><span class="st st--a">Active job</span><span class="n">$4,600</span><span class="n">$0</span><span>—</span><span class="st st--x">Paused</span></div>
+              </div>
+            </div>
+            <aside class="fp-ai"><small style="color:var(--fg-4)">Client thank-you</small><p>▾ Hey Dan. Can I help you set up your automation?</p><p class="me">Use the “Payment → thank-you email” template.</p><p>▾ Loaded “Payment → thank-you email”. Tell me anything you'd like to change.</p><div class="box">What can I help you with?</div></aside>
+          </div>
+        </div>
+      </section>
+      <div class="fp-tools"><span>Connects with the tools you use</span><span><duet-icon name="credit-card"></duet-icon>Payments</span><span><duet-icon name="mail"></duet-icon>Mail</span><span><duet-icon name="file-text"></duet-icon>Docs</span><span><duet-icon name="chat"></duet-icon>Chat</span><span>50+ more tools</span></div>
+    </div>
+
+    <section class="fp-band" data-reveal>
+      <div><h2>Manage multiple projects with ease</h2><p>Three pieces of the real FlowPilot interface, as they behave when you touch them.</p></div>
+      <div class="fp-deck" aria-hidden="true"><span>Clients<small>10 active</small></span><span>Finance<small>3 accounts</small></span><span>Projects<small>4 active · In progress</small></span></div>
+    </section>
+    <div class="fp-cells">
+      <div class="fp-cell" data-reveal>
+        <div class="fp-pic"><img data-asset="flowpilot-cell-snow" src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?w=900&q=80&auto=format" alt="">
+          <div class="fp-status"><div class="card1"><div>Brand refresh<small>Maya Chen</small></div><button class="fp-pill" id="stBtn" type="button" style="background:#fdf0d9;color:#8a5200" aria-haspopup="true">In progress ▾</button></div>
+            <div class="fp-opts" id="stOpts" role="menu"><button type="button" role="menuitem" data-s="To do|#f1f1f4|#555"><span class="fp-pill" style="background:#f1f1f4;color:#555">To do</span></button><button type="button" role="menuitem" data-s="In progress|#fdf0d9|#8a5200"><span class="fp-pill" style="background:#fdf0d9;color:#8a5200">In progress</span><span>✓</span></button><button type="button" role="menuitem" data-s="Review|#ece6fd|#6b45d9"><span class="fp-pill" style="background:#ece6fd;color:#6b45d9">Review</span></button><button type="button" role="menuitem" data-s="Completed|#e2f6ec|#136b3f"><span class="fp-pill" style="background:#e2f6ec;color:#136b3f">Completed</span></button><button type="button" role="menuitem" data-s="Paused|#f1f1f4|#5c5c5c"><span class="fp-pill" style="background:#f1f1f4;color:#5c5c5c">Paused</span></button></div></div></div>
+        <h3>Change a status in place.</h3><p>Move a project from To do to Review without leaving the table. The client stage follows.</p>
+      </div>
+      <div class="fp-cell" data-reveal>
+        <div class="fp-pic"><img data-asset="flowpilot-cell-rock" src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=900&q=80&auto=format" alt="" style="filter:brightness(.7)"><div class="fp-folder"><i></i><i></i><b>Brand refresh<span>Maya Chen<em>In progress</em></span></b></div></div>
+        <h3>Folders that lift on hover.</h3><p>Each job is a glass folder. The front tilts and the papers rise when you point at it.</p>
+      </div>
+      <div class="fp-cell" id="pilot" data-reveal>
+        <div class="fp-pic"><img data-asset="flowpilot-cell-ice" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=900&q=80&auto=format" alt="" style="filter:brightness(.75)">
+          <div class="fp-pilot"><div class="q">Build an onboarding flow for new clients</div><div class="a">Done. Connect Stripe and Gmail to turn it on.<span><i>Connect payments</i><i>Connect mail</i></span></div><div class="bar"><i>Templates</i><i>Connections</i><i>Test run</i><b><duet-icon name="ai-sparkles"></duet-icon></b></div></div></div>
+        <h3>Flowpilot, one tap away.</h3><p>Templates, connections and test runs sit beside the chat button on every page.</p>
+      </div>
+    </div>
+
+    <section class="fp-spaces" data-reveal><span class="fp-chip" style="box-shadow:inset 0 0 0 1px var(--line-2)">Spaces</span><h2>All the tools you need</h2><p>Everything a studio runs on, built to share the same data. Three more spaces are on the way.</p></section>
+    <div class="fp-two" data-reveal>
+      <div><duet-icon name="folder" style="width:36px;height:36px;color:var(--accent)"></duet-icon><h3>Project and client management</h3><p>Every client, project, file and invoice in one record, so the next step is always on screen.</p><ul><li><duet-icon name="check"></duet-icon>Client stages that follow the work</li><li><duet-icon name="check"></duet-icon>Invoices linked to milestones</li><li><duet-icon name="check"></duet-icon>Shared files and approvals</li></ul></div>
+      <div><duet-icon name="ai-sparkles" style="width:36px;height:36px;color:var(--accent)"></duet-icon><h3>Flowpilot AI</h3><p>Ask about your business in plain words, or have it set up the automations you keep meaning to build.</p><ul><li><duet-icon name="check"></duet-icon>“Who hasn't paid in 30 days?”</li><li><duet-icon name="check"></duet-icon>Builds flows from templates, asks before sending</li><li><duet-icon name="check"></duet-icon>Test runs before anything goes live</li></ul></div>
+    </div>
+  </main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('stBtn'), opts = document.getElementById('stOpts');
+  opts.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const [t, bg, fg] = b.dataset.s.split('|');
+    btn.textContent = t + ' ▾'; btn.style.background = bg; btn.style.color = fg;
+    opts.querySelectorAll('button').forEach((x) => { const tick = x.querySelector('span + span'); if (tick) tick.remove(); });
+    b.insertAdjacentHTML('beforeend', '<span>✓</span>'); toast('Brand refresh moved to ' + t, 'Client stage updated');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale — an AI teammate that works the night shift</title>
+<meta name="description" content="Vale clears your inbox, updates the CRM and preps your meetings overnight, then waits for your yes on anything that matters.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Art-led variant (reference: vault/references/landing-2026/vale). Real photo, serif display, warm paper below. */
+  :root { --font-display: "Instrument Serif", Georgia, serif; --accent: #b4532a; --paper: #f6f3ec; }
+  :root[data-theme="dark"] { --paper: #12110f; }
+  body { background: var(--paper); }
+  .serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+  /* hero */
+  .art { position: relative; isolation: isolate; min-height: 100svh; color: #fff; overflow: hidden; }
+  .art__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.04); }
+  .art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(28, 46, 84, .58) 0%, rgba(28, 46, 84, .18) 42%, rgba(20, 22, 18, 0) 62%, var(--paper) 100%); }
+  .art .site-nav { background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; position: absolute; inset: 0 0 auto; }
+  .art .brand, .art .site-links a { color: #fff; }
+  .art .site-links a { color: rgba(255, 255, 255, .86); }
+  .art .brand__mark { background: #fff; }
+  .art .brand__mark::after { background: rgba(28, 46, 84, .9); }
+  .art__body { display: grid; justify-items: center; text-align: center; padding: clamp(120px, 19vh, 200px) 20px 0; }
+  .art h1 { font: 400 clamp(52px, 7.2vw, 112px)/.95 var(--font-display); letter-spacing: -0.03em; max-width: 13ch; text-shadow: 0 2px 30px rgba(20, 30, 60, .35); }
+  .art .lead { color: rgba(255, 255, 255, .92); max-width: 52ch; margin-top: 22px; text-shadow: 0 1px 14px rgba(20, 30, 60, .4); }
+  .newline { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 26px; color: #fff; font-size: 14.5px; text-shadow: 0 1px 10px rgba(20, 30, 60, .4); }
+  .newline b { font-weight: 500; color: #ffd9bd; }
+  .newline i { width: 1px; height: 14px; background: rgba(255, 255, 255, .45); }
+  .btn--peach { background: linear-gradient(180deg, #ffe9d4, #ffcda4); color: #3a2414; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 0 1px rgba(255, 190, 140, .6), 0 12px 34px -10px rgba(255, 170, 110, .9); }
+  .btn--glass { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  @media (hover: hover) and (pointer: fine) { .btn--peach:hover { background: linear-gradient(180deg, #fff0e2, #ffd5b2); } .btn--glass:hover { background: rgba(255, 255, 255, .22); } }
+  /* the glass app window */
+  .win { width: min(1160px, calc(100% - 32px)); margin: clamp(56px, 9vh, 96px) auto 0; border-radius: 22px; overflow: hidden; color: #fff; text-align: left; background: rgba(46, 48, 38, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 50px 120px -40px rgba(10, 14, 20, .6); backdrop-filter: blur(26px) saturate(1.25); -webkit-backdrop-filter: blur(26px) saturate(1.25); }
+  .win__bar { display: flex; align-items: center; gap: 18px; height: 56px; padding: 0 18px; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 14px; }
+  .win__dots { display: flex; gap: 7px; } .win__dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .32); }
+  .win__bar b { font-weight: 500; font-size: 15px; } .win__bar > span:not(.avatar) { color: rgba(255, 255, 255, .78); }
+  .win__cols { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+  .win__list { padding: 12px; border-right: 1px solid rgba(255, 255, 255, .14); }
+  .task { display: flex; align-items: center; gap: 14px; padding: 11px 12px; border-radius: 12px; font-size: 14px; }
+  .task.is-on { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+  .task .ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(255, 255, 255, .12); }
+  .task .ic duet-icon { width: 18px; height: 18px; }
+  .task b { display: block; font-weight: 500; } .task small { display: block; color: rgba(255, 255, 255, .72); font-size: 12.5px; margin-top: 2px; }
+  .task .st { margin-left: auto; color: #c8efb0; } .task.is-on small, .task.is-on .st { color: #ffd9bd; }
+  .win__detail { padding: 22px 26px; display: grid; gap: 14px; align-content: start; font-size: 14.5px; line-height: 1.6; color: rgba(255, 255, 255, .92); }
+  .src { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); font-size: 12.5px; }
+  .src duet-icon { width: 14px; height: 14px; }
+  .btn--win { --h: 36px; background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+  .btn--win-p { background: #fff; color: #1c1c1c; }
+  /* paper sections */
+  .paper { color: var(--fg); }
+  .chapter { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: clamp(96px, 16vh, 180px); }
+  .chapter h2 { font: 400 clamp(40px, 4.6vw, 68px)/1 var(--font-display); letter-spacing: -0.025em; }
+  .chapter h2 em { color: var(--accent); }
+  .chapter p { margin-top: 18px; color: var(--fg-3); font-size: 16px; line-height: 1.65; max-width: 44ch; }
+  .tl { display: grid; gap: 0; padding: 8px; border-radius: 20px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgba(60, 40, 20, .35); }
+  .tl li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; }
+  .tl li + li { box-shadow: inset 0 1px 0 var(--line); }
+  .tl time { font: 500 13px/1 var(--font-mono); color: var(--fg-3); font-variant-numeric: tabular-nums; }
+  .tl b { font-weight: 500; font-size: 14px; } .tl small { display: block; color: var(--fg-3); font-size: 12.5px; }
+  .ask { padding: 18px; border-radius: 20px; background: var(--bg-2); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, var(--line)), 0 0 0 6px color-mix(in srgb, var(--accent) 8%, transparent), 0 30px 60px -36px rgba(60, 40, 20, .35); display: grid; gap: 14px; font-size: 14px; }
+  .ask header { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+  .ask dl { display: grid; grid-template-columns: 84px 1fr; gap: 8px 12px; margin: 0; }
+  .ask dt { color: var(--fg-3); } .ask dd { margin: 0; }
+  .works { display: flex; gap: 56px; align-items: center; color: var(--fg-3); font: 400 28px/1 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .duo .plan { border-radius: 20px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line); }
+  .duo .plan h3 { font-family: var(--font); font-weight: 500; letter-spacing: -0.01em; }
+  .duo .plan__price b { font-family: var(--font-display); font-weight: 400; font-size: 56px; letter-spacing: -0.03em; }
+  .end { position: relative; isolation: isolate; margin-top: clamp(96px, 16vh, 180px); padding: clamp(120px, 20vh, 220px) 20px; text-align: center; color: #fff; overflow: hidden; }
+  .end img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .end::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--paper), rgba(30, 30, 40, .25) 30%, rgba(30, 30, 40, .45)); }
+  .end h2 { font: 400 clamp(44px, 6vw, 92px)/.98 var(--font-display); letter-spacing: -0.03em; max-width: 14ch; margin: 0 auto; text-shadow: 0 2px 24px rgba(0, 0, 0, .3); }
+  @media (max-width: 899px) {
+    .win__cols, .chapter, .duo { grid-template-columns: 1fr; }
+    .win__detail, .win__bar span:not(:first-of-type) { display: none; }
+    .win__list { border-right: 0; }
+    .art .site-nav__end .btn--ghost { display: none; }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="art">
+    <img class="art__img" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=2400&q=80&auto=format" alt="" fetchpriority="high">
+    <header class="site-nav"><div class="wrap site-nav__in">
+      <a class="brand" href="#" style="font:400 30px/1 var(--font-display);letter-spacing:-0.02em">Vale</a>
+      <nav class="site-links" aria-label="Main" style="margin-inline:auto"><a href="#night">Product</a><a href="#ask">How it works</a><a href="#">Security</a><a href="#pricing">Pricing</a></nav>
+      <div class="site-nav__end" style="margin-left:0"><a class="btn btn--ghost btn--sm" href="#" style="color:#fff">Log in</a><a class="btn btn--sm" href="#" style="background:#fff;color:#1c1c1c">Try Vale</a><button class="btn btn--glass btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+    </div></header>
+    <div class="art__body">
+      <a class="newline" href="#night"><b>New</b><i></i>Vale now works the night shift<duet-icon class="arrow" name="arrow-right" style="width:14px;height:14px"></duet-icon></a>
+      <h1 data-split>Wake up to work that's already done</h1>
+      <p class="lead">Vale is an AI teammate that clears your inbox, updates the CRM and preps every meeting overnight, then waits for your yes on anything that matters.</p>
+      <div class="hero__actions" style="justify-content:center"><a class="btn btn--xl btn--peach" href="#" data-magnetic=".15">Start with Vale</a><a class="btn btn--xl btn--glass" href="#night">See a night's work</a></div>
+    </div>
+    <div class="win" data-tilt="2" data-visual>
+      <div class="win__bar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Morning brief</b><span>Tuesday · 6 tasks done while you were away</span><span class="avatar avatar--lg" style="--av:#e7c6f5;margin-left:auto">HA</span></div>
+      <div class="win__cols">
+        <ul class="win__list">
+          <li class="task"><span class="ic"><duet-icon name="mail"></duet-icon></span><span><b>Answered 14 routine emails</b><small>Inbox · 2:14 AM</small></span><duet-icon class="st" name="check"></duet-icon></li>
+          <li class="task"><span class="ic"><duet-icon name="users"></duet-icon></span><span><b>Qualified 3 inbound leads</b><small>CRM · 3:05 AM</small></span><duet-icon class="st" name="check"></duet-icon></li>
+          <li class="task"><span class="ic"><duet-icon name="file-text"></duet-icon></span><span><b>Prepped your 10am with Northwind</b><small>Docs · 5:40 AM</small></span><duet-icon class="st" name="check"></duet-icon></li>
+          <li class="task is-on"><span class="ic"><duet-icon name="edit"></duet-icon></span><span><b>Drafted renewal reply to Jordan</b><small>Needs your yes</small></span><duet-icon class="st" name="clock"></duet-icon></li>
+        </ul>
+        <div class="win__detail">
+          <div class="row" style="gap:12px"><span class="avatar avatar--lg" style="--av:#ffd2b0">JL</span><div><b style="font-weight:500">Reply to Jordan Lee, Northwind</b><div style="color:rgba(255,255,255,.72);font-size:13px">Re: Renewal terms for next year</div></div></div>
+          <p>Thanks for the updated terms. We're happy to renew at the 12-seat tier. Could we move the start date to April 1 so it lines up with our budget cycle?</p>
+          <div class="row" style="flex-wrap:wrap;gap:8px"><span class="src"><duet-icon name="file"></duet-icon>Contract v3.pdf</span><span class="src"><duet-icon name="chat"></duet-icon>Call notes, Mar 4</span></div>
+          <div class="row" style="gap:8px"><button class="btn btn--win btn--win-p" type="button" data-toast="Reply sent" data-toast-text="Jordan Lee · Northwind">Send reply</button><button class="btn btn--win" type="button">Edit</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper wrap" aria-label="Works with" style="padding-top:72px">
+    <p class="muted" style="text-align:center;font-size:13px;margin-bottom:18px">Works inside the tools you already use</p>
+    <div class="marquee" style="--dur:36s"><div class="marquee__track works"><span>Gmail</span><span>Outlook</span><span>HubSpot</span><span>Salesforce</span><span>Google Calendar</span><span>Notion</span><span>Slack</span><span>Zoom</span></div></div>
+  </section>
+
+  <section class="paper wrap chapter" id="night" aria-labelledby="c1" data-reveal>
+    <div data-reveal-item><h2 class="serif" id="c1">Last night, <em>while you slept</em></h2><p>Vale starts when you log off. Every task it finishes lands in the morning brief with what it did, where, and the time, so you can check its work in a minute over coffee.</p></div>
+    <ol class="tl" data-reveal-item>
+      <li><time>11:42</time><span><b>Sorted 61 new emails</b><small>9 need you · 38 archived · 14 answered</small></span><span class="badge badge--green"><span class="dot"></span>Done</span></li>
+      <li><time>02:14</time><span><b>Answered routine questions</b><small>Pricing, invoices, meeting links</small></span><span class="badge badge--green"><span class="dot"></span>Done</span></li>
+      <li><time>03:05</time><span><b>Updated 3 deals in HubSpot</b><small>From last week's call notes</small></span><span class="badge badge--green"><span class="dot"></span>Done</span></li>
+      <li><time>05:40</time><span><b>Wrote a one-page brief for Northwind</b><small>Their usage, open tickets, renewal date</small></span><span class="badge badge--green"><span class="dot"></span>Done</span></li>
+      <li><time>06:58</time><span><b>Drafted a reply to Jordan</b><small>Asks to move the start date</small></span><span class="badge badge--orange"><span class="dot"></span>Your yes</span></li>
+    </ol>
+  </section>
+
+  <section class="paper wrap chapter" id="ask" aria-labelledby="c2" data-reveal>
+    <div class="ask" data-reveal-item style="order:2">
+      <header><duet-icon name="shield-check" style="color:var(--accent)"></duet-icon>Vale wants to send this reply to Jordan Lee</header>
+      <dl><dt>Why</dt><dd>Renewal terms changed; contract v3 allows a start-date move</dd><dt>Risk</dt><dd>Moves £4,800 of revenue from March to April</dd><dt>Undo</dt><dd>Emails can't be unsent</dd></dl>
+      <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn--outline btn--sm" type="button">Edit first</button><button class="btn btn--accent btn--sm" type="button" data-toast="Sent" data-toast-text="Vale logged it on the Northwind deal">Send it</button></div>
+    </div>
+    <div data-reveal-item><h2 class="serif" id="c2">It waits for <em>your yes</em></h2><p>Anything that sends, spends or changes a customer's record shows you what, why, and whether it can be undone. Routine replies you've approved before go out on their own.</p></div>
+  </section>
+
+  <section class="paper wrap" id="pricing" aria-labelledby="c3" style="padding-top:clamp(96px,16vh,180px)" data-reveal>
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:end" data-reveal-item><h2 class="serif" id="c3" style="font-size:clamp(40px,4.6vw,68px);line-height:1">Simple pricing</h2><div class="seg" role="group" aria-label="Billing" id="bill"><button type="button" aria-pressed="true" data-value="month">Monthly</button><button type="button" aria-pressed="false" data-value="year">Yearly · save 20%</button></div></div>
+    <div class="duo">
+      <article class="plan" data-spotlight data-reveal-item><h3 class="h-sm">Solo</h3><p class="muted">One inbox, one calendar, one CRM.</p><div class="plan__price"><b data-roll data-m="$30" data-y="$24">$30</b><span>per month</span></div><a class="btn btn--outline btn--lg btn--block" href="#">Start free for 14 days</a></article>
+      <article class="plan beam" data-spotlight data-reveal-item><h3 class="h-sm">Team</h3><p class="muted">Shared inboxes and approval rules for your team.</p><div class="plan__price"><b data-roll data-m="$45" data-y="$36">$45</b><span>per seat / month</span></div><a class="btn btn--primary btn--lg btn--block shine" href="#">Start free for 14 days<duet-icon class="arrow" name="arrow-right"></duet-icon></a></article>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="c4">
+    <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=2400&q=80&auto=format" alt="" loading="lazy">
+    <h2 id="c4" data-reveal>Hand Vale tonight's inbox</h2>
+    <div class="hero__actions" style="justify-content:center"><a class="btn btn--xl btn--peach" href="#">Start with Vale</a></div>
+  </section>
+</main>
+<div class="sheet" id="sheet" hidden><a href="#night">Product</a><a href="#ask">How it works</a><a href="#pricing">Pricing</a><a href="#">Log in</a><a class="btn btn--primary btn--lg btn--block" href="#" style="margin-top:6px">Try Vale</a></div>
+<footer class="footer paper" style="border:0"><div class="wrap row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><span class="serif" style="font-size:24px;color:var(--fg)">Vale</span><span>Photos: Unsplash</span></div></footer>
+<script>
+  document.getElementById('bill').addEventListener('change', (e) => { const y = e.detail === 'year'; document.querySelectorAll('[data-m]').forEach((b) => roll(b, y ? b.dataset.y : b.dataset.m)); });
+</script>
+</body>
+</html>

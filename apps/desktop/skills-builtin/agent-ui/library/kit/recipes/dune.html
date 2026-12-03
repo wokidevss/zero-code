@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-kit="dune">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+@media (min-width: 900px) { .k-hero--panels { padding: calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 22) !important; gap: calc(var(--u) * 26) !important; grid-template-columns: calc(var(--u) * 352) 1fr !important; } }
+.k-nav--card { padding: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 12); border-radius: calc(var(--u) * 9); }
+.k-nav--card .k-logo { --k-logo-size: calc(var(--u) * 16) !important; }
+.k-nav--card .k-nav__link { font-size: calc(var(--u) * 11); height: calc(var(--u) * 26); padding: 0 calc(var(--u) * 9); }
+.k-nav--card .k-btn--sm { --h: calc(var(--u) * 27); font-size: calc(var(--u) * 11); padding: 0 calc(var(--u) * 10); gap: calc(var(--u) * 5); }
+.k-nav--card .k-btn--sm img { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
+.k-display { font-size: calc(var(--u) * 46); }
+.k-hero .k-sub { font-size: calc(var(--u) * 14) !important; line-height: 1.45; max-width: 40ch; }
+.k-hero .k-btn--lg { --h: calc(var(--u) * 38); font-size: calc(var(--u) * 12); padding: 0 calc(var(--u) * 17); gap: calc(var(--u) * 7); }
+.k-hero .k-btn--lg img { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+.k-panel[data-visual] { min-height: 0 !important; border-radius: calc(var(--u) * 9); }
+.k-panel[data-visual] > div { width: min(100%, calc(var(--u) * 430)) !important; }
+.k-prompt--glass { padding: calc(var(--u) * 16) calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 16); border-radius: calc(var(--u) * 9); font-size: calc(var(--u) * 12); }
+.k-prompt--glass textarea { min-height: calc(var(--u) * 46); }
+.k-prompt--glass .k-chip { height: calc(var(--u) * 26); font-size: calc(var(--u) * 10.5); padding: 0 calc(var(--u) * 9); gap: calc(var(--u) * 5); }
+.k-prompt--glass .k-chip duet-icon { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+.k-prompt--glass .k-prompt__send { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.k-suggest { gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 12); }
+.k-suggest .k-chip { height: calc(var(--u) * 22); font-size: calc(var(--u) * 9.5); padding: 0 calc(var(--u) * 9); }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: dotted page; left: a white nav card and a bottom-anchored light grotesk headline; right: a tall panel of indigo light-streaks with a glass prompt box and suggestion chips — the product is the hero.
+     Measurements and notes: vault/references/landing-2026/dune/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="k-hero k-hero--panels" style="grid-template-columns:minmax(0,.66fr) minmax(0,1fr);gap:clamp(calc(var(--u) * 13.9),3vw,calc(var(--u) * 36.1));padding:clamp(calc(var(--u) * 8.3),1.6vw,calc(var(--u) * 19.4))">
+    <div class="k-bg k-bg--dotgrid" style="--k-dot:rgba(0,0,0,.13);--k-dot-gap:calc(var(--u) * 16.7)"></div>
+    <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 22.2);padding-bottom:clamp(calc(var(--u) * 8.3),3vw,calc(var(--u) * 27.8))">
+      <header class="k-header"><nav class="k-nav k-nav--card" aria-label="Main" style="width:100%;justify-content:space-between">
+        <a class="k-logo" href="#" style="--k-logo-size:calc(var(--u) * 18.1);font-weight:400;--k-mark:#151522"><span class="k-mark k-mark--tile"></span>Dune</a>
+        <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#">Features</a></li><li><a class="k-nav__link" href="#">Pricing</a></li><li><a class="k-nav__link" href="#">Blog</a></li></ul>
+        <div class="k-nav__actions" style="margin-left:0"><a class="k-btn k-btn--soft k-btn--round k-btn--sm" href="#"><img src="https://cdn.simpleicons.org/apple/151522" alt="" width="18" height="18">Download</a><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+      </nav></header>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:calc(var(--u) * 18.1)">
+        <h1 class="k-display k-rise">Bring your cool ideas to life</h1>
+        <p class="k-sub k-rise" style="--i:1;max-width:40ch;font-size:clamp(calc(var(--u) * 12.5),1.6vw,calc(var(--u) * 16.7))">Turn your ideas into beautiful, ready-to-launch websites. Dune handles the design, content, and publishing.</p>
+        <div class="k-actions k-rise" style="--i:2"><a class="k-btn k-btn--pill k-btn--lg" href="#"><img src="https://cdn.simpleicons.org/apple/white" alt="" width="18" height="18">Download for Mac</a></div>
+      </div>
+    </div>
+    <div class="k-panel" data-visual style="min-height:calc(var(--u) * 430.6);display:grid;place-items:center;padding:calc(var(--u) * 16.7)">
+      <canvas data-k-bg="waves" style="position:absolute;inset:0" data-illustration aria-hidden="true"></canvas>
+      <div style="position:relative;width:min(100%,calc(var(--u) * 500))">
+        <form class="k-prompt k-prompt--glass k-glass" data-allow="backdrop" style="--k-glass-card:rgba(80,110,220,.35)" onsubmit="return false">
+          <label class="k-sr" for="dp">Describe your site</label>
+          <textarea id="dp" rows="2">A booking site for my yoga studio with class schedules and online payments</textarea>
+          <div class="k-prompt__row"><button class="k-chip" type="button"><duet-icon name="attach"></duet-icon>Attach</button><button class="k-chip" type="button"><duet-icon name="palette"></duet-icon>Style</button><button class="k-prompt__send" aria-label="Generate"><duet-icon name="arrow-up"></duet-icon></button></div>
+        </form>
+        <div class="k-suggest"><button class="k-chip" type="button">Portfolio for a photographer</button><button class="k-chip" type="button">Launch page for my SaaS</button><button class="k-chip" type="button">Menu site for a café</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="k-sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo"><span class="k-mark k-mark--tile"></span>Dune</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a>
+  <a class="k-btn k-btn--pill k-btn--block" href="#">Download for Mac</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-kit="aevra">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevra — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-nav { min-height: calc(var(--u) * 46); padding-block: 0; }
+.k-logo { --k-logo-size: calc(var(--u) * 16) !important; }
+.k-nav__link { font-size: calc(var(--u) * 11) !important; height: calc(var(--u) * 26); padding: 0 calc(var(--u) * 11); }
+.k-nav .k-btn--sm { --h: calc(var(--u) * 26); font-size: calc(var(--u) * 11); padding: 0 calc(var(--u) * 12); }
+@media (min-width: 900px) { .k-hero--panels { grid-template-columns: calc(var(--u) * 305) 1fr !important; gap: calc(var(--u) * 30) !important; padding: calc(var(--u) * 26) calc(var(--u) * 28) calc(var(--u) * 28) !important; min-height: 0 !important; height: calc(100svh - calc(var(--u) * 46)); } }
+.k-hero--panels > div:first-child { padding-top: 0 !important; gap: calc(var(--u) * 14) !important; }
+.k-ann--rect { align-self: flex-start; font-size: calc(var(--u) * 10.5); padding: calc(var(--u) * 5) calc(var(--u) * 6); border-radius: calc(var(--u) * 5); }
+.k-display { font-size: calc(var(--u) * 52); line-height: .93; max-width: calc(var(--u) * 272); letter-spacing: -0.035em; text-wrap: wrap; }
+.k-hero .k-sub { font-size: calc(var(--u) * 12); line-height: 1.45; color: #666; }
+.k-hero .k-btn { --h: calc(var(--u) * 28); font-size: calc(var(--u) * 11); padding: 0 calc(var(--u) * 11); }
+.k-panel { border-radius: calc(var(--u) * 16); }
+@media (max-width: 899px) { .k-hero--panels { grid-template-columns: 1fr !important; height: auto; } }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: research-lab split: huge condensed serif stacked on the left, subhead and two buttons anchored to the bottom, a tall rounded card of soft violet bars on the right.
+     Measurements and notes: vault/references/landing-2026/aevra/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header">
+  <nav class="k-nav k-nav--left k-wrap" style="max-width:none" aria-label="Main">
+    <a class="k-logo" href="#" style="--k-logo-size:calc(var(--u) * 17.4);font-weight:600;--k-mark:#1b2230"><span class="k-mark k-mark--star"></span>Aevra</a>
+    <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#" style="color:#222">Vision</a></li><li><a class="k-nav__link" href="#" style="color:#222">Research</a></li><li><a class="k-nav__link" href="#" style="color:#222">Innovation</a></li><li><a class="k-nav__link" href="#" style="color:#222">Insights</a></li><li><a class="k-nav__link" href="#" style="color:#222">About</a></li></ul>
+    <div class="k-nav__actions"><a class="k-btn k-btn--outline k-btn--pill k-btn--sm" href="#">Our research</a><a class="k-btn k-btn--ink k-btn--pill k-btn--sm" href="#">Get in touch</a><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </nav>
+</header>
+<div class="k-sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo"><span class="k-mark k-mark--star"></span>Aevra</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Vision</a><a href="#">Research</a><a href="#">Innovation</a><a href="#">Insights</a><a href="#">About</a>
+  <a class="k-btn k-btn--ink k-btn--pill k-btn--block" href="#">Get in touch</a>
+</div>
+<main id="main">
+  <section class="k-hero k-hero--panels k-hero--wide-right" style="min-height:calc(100svh - calc(var(--u) * 52.8));padding:calc(var(--u) * 13.9) var(--k-gutter) calc(var(--u) * 27.8);gap:clamp(calc(var(--u) * 16.7),4vw,calc(var(--u) * 44.4));grid-template-columns:minmax(0,.62fr) minmax(0,1fr)">
+    <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 19.4);padding-top:calc(var(--u) * 16.7)">
+      <span class="k-ann k-ann--rect k-rise">Advancing human-centered AI</span>
+      <h1 class="k-display k-rise" style="--i:1">Giving agents the intelligence to understand the human world.</h1>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:calc(var(--u) * 20.8)">
+        <p class="k-sub k-rise" style="--i:2;max-width:40ch">We're exploring how AI can understand human language, reason through complex problems, and work alongside people.</p>
+        <div class="k-actions k-rise" style="--i:3"><a class="k-btn k-btn--ink k-btn--pill" href="#">Explore our research</a><a class="k-btn k-btn--outline k-btn--pill" href="#">Our Approach</a></div>
+      </div>
+    </div>
+    <div class="k-panel" data-visual style="min-height:calc(var(--u) * 361.1)"><canvas data-k-bg="bars" data-bars="12" style="position:absolute;inset:0" data-illustration aria-hidden="true"></canvas><div class="k-bg k-bg--grain" style="--k-grain:.18"></div></div>
+  </section>
+</main>
+</body>
+</html>

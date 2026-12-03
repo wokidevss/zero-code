@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issues · Halyard</title>
+<meta name="aui:kind" content="app">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<style>
+  /* detail panel */
+  .detail { padding: 20px 24px 40px; display: grid; gap: 20px; align-content: start; }
+  .detail__id { display: flex; align-items: center; gap: 8px; color: var(--fg-3); font-size: 12.5px; }
+  .detail h2 { font: 510 20px/1.3 var(--font-display); letter-spacing: -0.018em; }
+  .detail p { color: var(--fg-2); font-size: 13.5px; line-height: 1.65; }
+  .props { display: grid; grid-template-columns: 92px 1fr; gap: 4px 8px; align-items: center; font-size: 13px; }
+  .props dt { color: var(--fg-3); }
+  .props dd { margin: 0; }
+  .props .btn { justify-content: flex-start; padding: 0 6px; margin-left: -6px; color: var(--fg); font-weight: 450; }
+  .activity { display: grid; gap: 14px; }
+  .act { display: flex; gap: 10px; font-size: 12.5px; color: var(--fg-3); line-height: 18px; }
+  .act b { color: var(--fg-2); font-weight: 500; }
+  .act--comment { padding: 10px 12px; border-radius: var(--r); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--line); color: var(--fg-2); flex-direction: column; gap: 6px; }
+  .act--comment header { display: flex; align-items: center; gap: 8px; color: var(--fg-3); }
+  .act--comment header b { color: var(--fg); }
+  .comment-box { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 12px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--fg-3); font-size: 13px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to issues</a>
+<div class="app">
+  <aside class="sidebar" aria-label="Workspace">
+    <div class="sidebar__top">
+      <button class="workspace" type="button" data-menu="m-ws"><span aria-hidden="true" class="ws-mark">H</span><span class="truncate">Halyard</span><duet-icon name="chevron-down" style="width:14px;height:14px;color:var(--fg-3)"></duet-icon></button>
+      <button class="btn btn--ghost btn--icon btn--sm" type="button" data-cmdk data-tip="Search" data-kbd="⌘K"><duet-icon name="search"></duet-icon></button>
+      <button class="btn btn--outline btn--icon btn--sm" type="button" data-tip="New issue" data-kbd="C" data-toast="Draft saved" data-toast-text="HAL-215 is waiting in your drafts"><duet-icon name="edit"></duet-icon></button>
+    </div>
+    <div class="menu" id="m-ws" hidden>
+      <div class="menu__label">Workspaces</div>
+      <button class="menu__item" type="button"><span aria-hidden="true" class="ws-mark" style="width:16px;height:16px;font-size:9px;border-radius:4px">H</span>Halyard<duet-icon name="check" style="margin-left:auto;color:var(--fg)"></duet-icon></button>
+      <button class="menu__item" type="button"><span aria-hidden="true" class="ws-mark" style="width:16px;height:16px;font-size:9px;border-radius:4px;background:var(--green)">B</span>Boulder Co-op</button>
+      <div class="menu__sep"></div>
+      <button class="menu__item" type="button"><duet-icon name="settings"></duet-icon>Workspace settings</button>
+      <button class="menu__item" type="button"><duet-icon name="users"></duet-icon>Invite people</button>
+      <div class="menu__sep"></div>
+      <button class="menu__item" type="button" data-theme-toggle><duet-icon name="moon"></duet-icon>Switch theme<span class="kbd">⇧T</span></button>
+    </div>
+
+    <a class="nav-item" href="#"><duet-icon name="inbox"></duet-icon>Inbox<span class="count">3</span></a>
+    <a class="nav-item" href="#"><duet-icon name="target-arrow"></duet-icon>My issues</a>
+
+    <div class="nav-section">Workspace</div>
+    <a class="nav-item" href="#"><duet-icon name="cube"></duet-icon>Projects</a>
+    <a class="nav-item" href="#"><duet-icon name="layers"></duet-icon>Views</a>
+
+    <div class="nav-section">Your teams</div>
+    <a class="nav-item" href="#"><span aria-hidden="true" class="team-mark" style="--c:#5e6ad2">W</span>Web</a>
+    <a class="nav-item nav-sub" href="#" aria-current="page"><duet-icon name="checkbox"></duet-icon>Issues</a>
+    <a class="nav-item nav-sub" href="#"><duet-icon name="arrow-reload"></duet-icon>Cycles</a>
+    <a class="nav-item nav-sub" href="#"><duet-icon name="cube"></duet-icon>Projects</a>
+    <a class="nav-item" href="#"><span aria-hidden="true" class="team-mark" style="--c:#26a35b">M</span>Mobile</a>
+    <a class="nav-item" href="#"><span aria-hidden="true" class="team-mark" style="--c:#e0721f">P</span>Payments</a>
+
+    <div class="sidebar__foot">
+      <a class="nav-item" href="#"><duet-icon name="user-plus"></duet-icon>Invite people</a>
+      <a class="nav-item" href="#"><duet-icon name="help"></duet-icon>Help and shortcuts</a>
+    </div>
+  </aside>
+
+  <main class="main" id="list">
+    <header class="topbar">
+      <button class="btn btn--ghost btn--icon menu-toggle" type="button" data-nav-toggle aria-label="Open navigation"><duet-icon name="sidebar"></duet-icon></button>
+      <nav class="crumbs" aria-label="Breadcrumb"><span aria-hidden="true" class="team-mark" style="--c:#5e6ad2">W</span><span>Web</span><duet-icon name="chevron-right"></duet-icon><b>Issues</b></nav>
+      <div class="tabs hide-sm" role="tablist" style="margin-left:12px">
+        <button role="tab" aria-selected="true">All issues</button>
+        <button role="tab" aria-selected="false">Active</button>
+        <button role="tab" aria-selected="false">Backlog</button>
+      </div>
+      <div class="row" style="margin-left:auto;gap:4px">
+        <button class="btn btn--ghost btn--icon btn--sm" type="button" data-tip="Notifications"><duet-icon name="bell"></duet-icon></button>
+        <span class="avatars hide-sm" aria-label="4 people viewing"><span class="avatar avatar--md" style="--av:#f8c7a6">MR</span><span class="avatar avatar--md" style="--av:#b6e3c8">JT</span><span class="avatar avatar--md" style="--av:#c9c5f7">AK</span></span>
+      </div>
+    </header>
+    <div class="toolbar">
+      <button class="btn btn--ghost btn--sm" type="button" data-menu="m-filter"><duet-icon name="filter"></duet-icon>Filter</button>
+      <div class="menu" id="m-filter" hidden>
+        <button class="menu__item" type="button"><duet-icon name="circle"></duet-icon>Status<span class="kbd">S</span></button>
+        <button class="menu__item" type="button"><duet-icon name="user"></duet-icon>Assignee<span class="kbd">A</span></button>
+        <button class="menu__item" type="button"><duet-icon name="flag"></duet-icon>Priority<span class="kbd">P</span></button>
+        <button class="menu__item" type="button"><duet-icon name="tag"></duet-icon>Labels<span class="kbd">L</span></button>
+        <button class="menu__item" type="button"><duet-icon name="cube"></duet-icon>Project</button>
+      </div>
+      <span class="label-chip hide-sm"><span class="dot" style="--c:var(--yellow)"></span>Cycle 24 · ends Fri</span>
+      <div class="row" style="margin-left:auto;gap:6px">
+        <div class="seg hide-sm" role="group" aria-label="Layout"><button type="button" aria-pressed="true" aria-label="List"><duet-icon name="list"></duet-icon></button><button type="button" aria-pressed="false" aria-label="Board"><duet-icon name="columns"></duet-icon></button></div>
+        <button class="btn btn--outline btn--sm" type="button" data-menu="m-display"><duet-icon name="settings-sliders"></duet-icon>Display</button>
+        <div class="menu" id="m-display" hidden>
+          <div class="menu__label">Grouping</div>
+          <button class="menu__item" type="button">Status<duet-icon name="check" style="margin-left:auto;color:var(--fg)"></duet-icon></button>
+          <button class="menu__item" type="button">Assignee</button>
+          <button class="menu__item" type="button">Project</button>
+          <div class="menu__sep"></div>
+          <div class="menu__label">Ordering</div>
+          <button class="menu__item" type="button">Priority<duet-icon name="check" style="margin-left:auto;color:var(--fg)"></duet-icon></button>
+          <button class="menu__item" type="button">Last updated</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="scroll">
+        <div class="list" data-keys role="listbox" aria-label="Issues">
+          <div class="list-group"><span class="status status--started"></span>In Progress<span class="count">3</span><button class="btn btn--ghost btn--icon btn--xs" type="button" data-tip="Add issue to In Progress"><duet-icon name="plus"></duet-icon></button></div>
+          <div class="list-row" role="option" aria-selected="true"><span class="prio prio--urgent" aria-label="Urgent">!</span><span class="id">HAL-214</span><span class="status status--started"></span><span class="title">Waitlist spots aren't released when a booking is cancelled inside 2 hours</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--red)"></span>Bug</span><span class="hide-sm tnum">Nov 26</span><span class="avatar avatar--md" style="--av:#f8c7a6">MR</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--high" aria-label="High"><i></i><i></i><i></i></span><span class="id">HAL-209</span><span class="status status--started"></span><span class="title">Payout report counts same-day refunds twice</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--red)"></span>Bug</span><span class="label-chip hide-sm"><span class="dot" style="--c:var(--orange)"></span>Payments</span><span class="hide-sm tnum">Nov 24</span><span class="avatar avatar--md" style="--av:#b6e3c8">JT</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--med" aria-label="Medium"><i></i><i></i><i></i></span><span class="id">HAL-211</span><span class="status status--started"></span><span class="title">Show remaining day passes on the check-in screen</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--purple)"></span>Feature</span><span class="hide-sm tnum">Nov 25</span><span class="avatar avatar--md" style="--av:#c9c5f7">AK</span></span></div>
+
+          <div class="list-group"><span class="status status--review"></span>In Review<span class="count">2</span><button class="btn btn--ghost btn--icon btn--xs" type="button" data-tip="Add issue to In Review"><duet-icon name="plus"></duet-icon></button></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--high" aria-label="High"><i></i><i></i><i></i></span><span class="id">HAL-207</span><span class="status status--review"></span><span class="title">Instructors can't edit a recurring class after its first session</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--red)"></span>Bug</span><span class="hide-sm tnum">Nov 22</span><span class="avatar avatar--md" style="--av:#f8c7a6">MR</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--low" aria-label="Low"><i></i><i></i><i></i></span><span class="id">HAL-190</span><span class="status status--review"></span><span class="title">Rename "Sessions" to "Classes" everywhere members see it</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--blue)"></span>Copy</span><span class="hide-sm tnum">Nov 18</span><span class="avatar avatar--md" style="--av:#f5d68a">LS</span></span></div>
+
+          <div class="list-group"><span class="status status--todo"></span>Todo<span class="count">4</span><button class="btn btn--ghost btn--icon btn--xs" type="button" data-tip="Add issue to Todo"><duet-icon name="plus"></duet-icon></button></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--high" aria-label="High"><i></i><i></i><i></i></span><span class="id">HAL-198</span><span class="status status--todo"></span><span class="title">Calendar jumps back to today after closing a booking sheet</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--green)"></span>iOS</span><span class="hide-sm tnum">Nov 20</span><span class="avatar avatar--md" style="--av:#b6e3c8">JT</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--med" aria-label="Medium"><i></i><i></i><i></i></span><span class="id">HAL-196</span><span class="status status--todo"></span><span class="title">Members export is missing the emergency contact column</span><span class="meta"><span class="hide-sm tnum">Nov 19</span><span class="avatar avatar--md" style="--av:#c9c5f7">AK</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--med" aria-label="Medium"><i></i><i></i><i></i></span><span class="id">HAL-205</span><span class="status status--todo"></span><span class="title">Add a "bring my own shoes" toggle to the booking form</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--purple)"></span>Feature</span><span class="hide-sm tnum">Nov 21</span><span class="avatar avatar--md" style="--av:#f5d68a">LS</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--none" aria-label="No priority"><i></i><i></i><i></i></span><span class="id">HAL-212</span><span class="status status--todo"></span><span class="title">Gym owners want a weekly email of no-shows</span><span class="meta"><span class="hide-sm tnum">Nov 25</span><span class="avatar avatar--md" style="--av:var(--bg-4);color:var(--fg-3)" aria-label="Unassigned">–</span></span></div>
+
+          <div class="list-group"><span class="status status--backlog"></span>Backlog<span class="count">3</span><button class="btn btn--ghost btn--icon btn--xs" type="button" data-tip="Add issue to Backlog"><duet-icon name="plus"></duet-icon></button></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--low" aria-label="Low"><i></i><i></i><i></i></span><span class="id">HAL-176</span><span class="status status--backlog"></span><span class="title">Let members freeze a membership for up to 60 days</span><span class="meta"><span class="label-chip hide-sm"><span class="dot" style="--c:var(--purple)"></span>Feature</span><span class="hide-sm tnum">Nov 9</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--none" aria-label="No priority"><i></i><i></i><i></i></span><span class="id">HAL-171</span><span class="status status--backlog"></span><span class="title">Dark mode for the front-desk tablet app</span><span class="meta"><span class="hide-sm tnum">Nov 6</span></span></div>
+          <div class="list-row" role="option" aria-selected="false"><span class="prio prio--none" aria-label="No priority"><i></i><i></i><i></i></span><span class="id">HAL-164</span><span class="status status--canceled"></span><span class="title" style="color:var(--fg-3)">Import class schedules from Mindbody</span><span class="meta"><span class="hide-sm tnum">Oct 30</span></span></div>
+        </div>
+      </div>
+
+      <aside aria-label="Issue details">
+        <article class="detail">
+          <div class="detail__id"><span class="prio prio--urgent" aria-label="Urgent">!</span>HAL-214<span style="margin-left:auto" class="row"><button class="btn btn--ghost btn--icon btn--xs" type="button" data-tip="Copy link" data-toast="Link copied" data-toast-text="halyard.stint.app/HAL-214"><duet-icon name="link"></duet-icon></button><button class="btn btn--ghost btn--icon btn--xs" type="button" data-tip="Close" data-kbd="Esc"><duet-icon name="close"></duet-icon></button></span></div>
+          <h2>Waitlist spots aren't released when a booking is cancelled inside 2 hours</h2>
+          <p>If a member cancels less than two hours before class, the spot stays held. The next person on the waitlist never gets the push, so the class runs one short. Happened 31 times at Crux Leeds last week.</p>
+          <dl class="props">
+            <dt>Status</dt><dd><button class="btn btn--ghost btn--sm" type="button"><span class="status status--started"></span>In Progress</button></dd>
+            <dt>Priority</dt><dd><button class="btn btn--ghost btn--sm" type="button"><span class="prio prio--urgent">!</span>Urgent</button></dd>
+            <dt>Assignee</dt><dd><button class="btn btn--ghost btn--sm" type="button"><span class="avatar" style="--av:#f8c7a6">MR</span>Maya Reyes</button></dd>
+            <dt>Labels</dt><dd><span class="label-chip"><span class="dot" style="--c:var(--red)"></span>Bug</span></dd>
+            <dt>Cycle</dt><dd><button class="btn btn--ghost btn--sm" type="button"><duet-icon name="arrow-reload"></duet-icon>Cycle 24</button></dd>
+            <dt>Project</dt><dd><button class="btn btn--ghost btn--sm" type="button"><duet-icon name="cube"></duet-icon>Waitlists v2</button></dd>
+          </dl>
+          <hr class="divider">
+          <section class="activity" aria-label="Activity">
+            <div class="act"><span class="avatar avatar--sm" style="--av:#c9c5f7">AK</span><span><b>Arjun Kale</b> created the issue from a support ticket · 3d</span></div>
+            <div class="act"><span class="avatar avatar--sm" style="--av:#f8c7a6">MR</span><span><b>Maya Reyes</b> moved it to In Progress · 1d</span></div>
+            <div class="act act--comment"><header><span class="avatar avatar--sm" style="--av:#f8c7a6">MR</span><b>Maya Reyes</b>· 4h</header><p style="font-size:13px;line-height:1.55">The release job skips bookings with <span class="mono">late_cancel=true</span>. Fix is in review, adding a test for the 2-hour edge.</p></div>
+            <div class="comment-box">Leave a comment…<button class="btn btn--ghost btn--icon btn--xs" type="button" style="margin-left:auto" data-tip="Attach a file"><duet-icon name="attach"></duet-icon></button></div>
+          </section>
+        </article>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<dialog class="cmdk" aria-label="Command menu">
+  <label class="cmdk__input"><duet-icon name="search" style="color:var(--fg-3)"></duet-icon><span class="sr">Type a command or search</span><input type="text" placeholder="Type a command or search…"></label>
+  <div class="cmdk__list">
+    <div class="menu__label">Issues</div>
+    <button class="menu__item" type="button" data-toast="Created HAL-215"><duet-icon name="plus"></duet-icon>Create new issue<span class="kbd">C</span></button>
+    <button class="menu__item" type="button"><duet-icon name="user"></duet-icon>Assign to…<span class="kbd">A</span></button>
+    <button class="menu__item" type="button"><duet-icon name="circle"></duet-icon>Change status…<span class="kbd">S</span></button>
+    <button class="menu__item" type="button"><duet-icon name="flag"></duet-icon>Set priority…<span class="kbd">P</span></button>
+    <div class="menu__label">Navigation</div>
+    <button class="menu__item" type="button"><duet-icon name="inbox"></duet-icon>Go to inbox<span class="kbd">G I</span></button>
+    <button class="menu__item" type="button"><duet-icon name="arrow-reload"></duet-icon>Go to current cycle<span class="kbd">G C</span></button>
+    <button class="menu__item" type="button" data-theme-toggle><duet-icon name="moon"></duet-icon>Switch theme</button>
+  </div>
+  <div class="cmdk__foot"><span class="row" style="gap:6px"><span class="kbd">↑</span><span class="kbd">↓</span>to move</span><span class="row" style="gap:6px"><span class="kbd">↵</span>to run</span><span class="row" style="gap:6px;margin-left:auto"><span class="kbd">Esc</span>to close</span></div>
+</dialog>
+</body>
+</html>

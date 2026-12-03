@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-kit="ailix">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ailix — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-bg--glow { background: radial-gradient(80% 56% at 50% 0%, #ffe9c8 0, #ffb39a 12%, #ff7aa8 26%, #e04fd2 40%, #a334d6 54%, #5a168a 68%, transparent 84%), linear-gradient(180deg, #1a0726 0%, #2a0a3c 55%, #160520 100%); }
+.k-nav--split { padding-top: calc(var(--u) * 8) !important; gap: calc(var(--u) * 7); }
+.k-nav--split .k-split-box { width: calc(var(--u) * 245); height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 14); }
+.k-nav--split .k-split-box .k-logo { --k-logo-size: calc(var(--u) * 18) !important; }
+.k-nav--split .k-split-box button { font-size: calc(var(--u) * 12); height: calc(var(--u) * 30); gap: calc(var(--u) * 6); }
+.k-nav--split .k-split-box button duet-icon { width: calc(var(--u) * 13) !important; height: calc(var(--u) * 13) !important; }
+.k-nav--split .k-btn { height: calc(var(--u) * 36) !important; padding: 0 calc(var(--u) * 26) !important; font-size: calc(var(--u) * 12) !important; }
+.k-display { font-size: calc(var(--u) * 48); color: #ece6ef; letter-spacing: -0.045em; }
+.k-hero--bottom .k-hero__body { padding-bottom: calc(var(--u) * 26); padding-inline: calc(var(--u) * 25) !important; }
+.k-hero .k-btn--lg { --h: calc(var(--u) * 36); font-size: calc(var(--u) * 12.5); padding: 0 calc(var(--u) * 20); }
+.k-hero__row > div:first-child { gap: calc(var(--u) * 26) !important; }
+.k-stats { gap: calc(var(--u) * 30); }
+.k-stat b { font-size: calc(var(--u) * 34); letter-spacing: -0.045em; }
+.k-stat span { margin-top: calc(var(--u) * 10); font-size: calc(var(--u) * 10.5); text-align: center; }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: purple night with a field of glowing characters falling from the top, split nav box + white CTA box, oversized grotesk headline bottom-left, proof numbers bottom-right.
+     Measurements and notes: vault/references/landing-2026/ailix/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header k-header--abs">
+  <nav class="k-nav k-nav--split k-wrap" aria-label="Main" style="padding-top:calc(var(--u) * 13.9)">
+    <div class="k-split-box" data-allow="backdrop"><a class="k-logo" href="#" style="--k-logo-ink:#fff;--k-logo-size:calc(var(--u) * 20.8);font-weight:300;letter-spacing:.02em">Ʌilix</a><button type="button" data-k-menu="sheet" aria-label="Open menu">Menu<duet-icon name="menu" style="width:calc(var(--u) * 15.3);height:calc(var(--u) * 15.3)"></duet-icon></button></div>
+    <a class="k-btn k-btn--square" href="#" data-k-keep>Get Started<duet-icon class="k-arrow" name="arrow-right"></duet-icon></a>
+  </nav>
+</header>
+<div class="k-sheet k-sheet--dark" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo">Ʌilix</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Product</a><a href="#">Solutions</a><a href="#">Customers</a><a href="#">Pricing</a><a href="#">Company</a>
+  <a class="k-btn k-btn--square k-btn--block" style="background:#141414;color:#fff" href="#">Request a demo</a>
+</div>
+<main id="main">
+  <section class="k-hero k-hero--bottom k-hero--screen">
+    <div class="k-hero__bg" data-visual><div class="k-bg k-bg--glow"></div><canvas data-k-bg="ascii" data-size="12" style="position:absolute;inset:0;height:62%" data-illustration aria-hidden="true"></canvas></div>
+    <div class="k-hero__body k-wrap" style="max-width:none">
+      <div class="k-hero__row">
+        <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 27.8)">
+          <h1 class="k-display k-rise">We build AI ops<br>for modern teams</h1>
+          <div class="k-actions k-rise" style="--i:1"><a class="k-btn k-btn--square k-btn--lg" href="#" style="background:linear-gradient(90deg,#2a2a30,#4a4650);color:#fff">Request a demo<duet-icon class="k-arrow" name="arrow-right"></duet-icon></a></div>
+        </div>
+        <!-- Proof numbers: replace with your real numbers or delete this block. Never invent them. -->
+        <div class="k-stats k-rise" style="--i:2;--k-stat-ink:#e9e3ee"><div class="k-stat"><b>120K+</b><span>Tokens Saved</span></div><div class="k-stat"><b>98%</b><span>Faster Response</span></div><div class="k-stat"><b>500+</b><span>Ailix Users</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

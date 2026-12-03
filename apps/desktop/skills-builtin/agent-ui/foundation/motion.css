@@ -1,0 +1,67 @@
+/* motion.css — the expressive layer on top of core.css. Pair with motion.js.
+   Every effect keeps content readable if JS or the animation never runs. */
+
+/* ---------- reveal on scroll: blur + rise, never from opacity 0 ---------- */
+.rv-wait { transform: translateY(18px); filter: blur(6px); }
+.rv-in { transform: none; filter: none; transition: transform 800ms var(--ease), filter 700ms var(--ease); transition-delay: calc(var(--rv-i, 0) * 70ms); }
+
+/* ---------- split headline: words rise in on load ---------- */
+.split-w { display: inline-block; white-space: pre; }
+.split-ready .split-w { transform: translateY(.35em); filter: blur(4px); }
+.split-go .split-w { transform: none; filter: none; transition: transform 900ms cubic-bezier(.2, .9, .2, 1), filter 800ms var(--ease); transition-delay: calc(var(--w) * 45ms); }
+
+/* ---------- rolling digits (prices, stats) ---------- */
+.roll { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.roll__c { display: inline-block; position: relative; height: 1.15em; line-height: 1.15em; overflow: hidden; vertical-align: bottom; }
+.roll__col { display: flex; flex-direction: column; transition: transform 900ms cubic-bezier(.2, 1.1, .3, 1); transition-delay: calc(var(--d, 0) * 50ms); }
+.roll__col span { height: 1.15em; }
+.roll__s { display: inline-block; transition: opacity 300ms var(--ease); }
+
+/* ---------- marquee ---------- */
+.marquee { position: relative; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee__track { display: flex; width: max-content; gap: var(--gap, 56px); animation: marquee var(--dur, 40s) linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - var(--gap, 56px) / 2)); } }
+
+/* ---------- spotlight: a soft light that follows the cursor ---------- */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, -40%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none; }
+[data-spotlight]:hover::before { opacity: 1; }
+
+/* ---------- border beam: a light travelling round the edge (featured plan, hero render) ---------- */
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.beam { position: relative; }
+.beam::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--beam), transparent 0 70%, color-mix(in srgb, var(--accent) 80%, #fff) 82%, transparent 92%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: beam 5s linear infinite; pointer-events: none; }
+@keyframes beam { to { --beam: 360deg; } }
+
+/* ---------- shine sweep on primary CTAs ---------- */
+.shine { position: relative; overflow: hidden; }
+.shine::before { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-18deg); animation: shine 4.5s var(--ease) infinite; pointer-events: none; }
+@keyframes shine { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+
+/* ---------- tilt + magnetic are transform-driven by motion.js ---------- */
+[data-tilt] { transform-style: preserve-3d; transition: transform 500ms var(--ease); will-change: transform; }
+[data-magnetic] { transition: transform 400ms var(--spring); }
+
+/* ---------- typing caret ---------- */
+.caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.18em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ---------- canvas/WebGL backgrounds (motion.js draws them) ---------- */
+.bg-layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-layer > canvas, .bg-layer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain, .12); mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.dots-bg { background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 13%, transparent) 1px, transparent 1.4px); background-size: 22px 22px; }
+.grid-bg { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask: radial-gradient(70% 60% at 50% 20%, #000, transparent 75%); mask: radial-gradient(70% 60% at 50% 20%, #000, transparent 75%); }
+.fade-out-b { -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+
+/* ---------- interactive bars (charts grow in) ---------- */
+.grow-y { transform-origin: bottom; }
+.rv-wait .grow-y, .grow-y.rv-wait { transform: scaleY(.04); filter: none; }
+.rv-in .grow-y, .grow-y.rv-in { transform: none; transition: transform 900ms cubic-bezier(.2, .9, .2, 1); transition-delay: calc(var(--i, 0) * 35ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-wait, .split-ready .split-w { transform: none !important; filter: none !important; }
+  .marquee__track, .beam::after, .shine::before, .caret { animation: none !important; }
+  [data-tilt], [data-magnetic] { transform: none !important; }
+}

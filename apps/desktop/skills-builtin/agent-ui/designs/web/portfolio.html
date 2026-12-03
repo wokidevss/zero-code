@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya Reyes</title>
+<meta name="description" content="Product engineer in Leeds. I build booking software for climbing gyms.">
+<meta name="aui:kind" content="page">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* the woki rule: one column, one size (17px), weight and colour do the hierarchy */
+  body { font-size: 16px; }
+  .col { max-width: 640px; margin: 0 auto; padding: clamp(64px, 14vh, 140px) 24px 96px; font-size: 16.5px; line-height: 1.65; letter-spacing: -0.011em; }
+  .col h1 { font-size: 16.5px; font-weight: 500; }
+  .col p { color: var(--fg-3); }
+  .col p + p { margin-top: 14px; }
+  .col p a { color: var(--fg); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color var(--fast) var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .col p a:hover { text-decoration-color: var(--fg); } }
+  .col p a .mk { display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; border-radius: 4px; background: var(--c); }
+  .acts { display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap; }
+  .sec { margin-top: 64px; }
+  .sec h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--fg-3); }
+  .sec h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .r { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 0 -12px; padding: 10px 12px; border-radius: 12px; transition: background-color var(--fast) var(--ease); }
+  @media (hover: hover) and (pointer: fine) { a.r:hover { background: var(--hover); } a.r:hover .go { opacity: 1; transform: translate(0, 0); } }
+  .r .tile { width: 44px; height: 44px; border-radius: 11px; background: var(--c, var(--bg-3)); display: grid; place-items: center; color: #fff; font: 600 15px/1 var(--font); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .r .tile duet-icon { width: 20px; height: 20px; }
+  .r .tile--soft { background: var(--bg-3); color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .r b { display: block; font-weight: 500; color: var(--fg); font-size: 15.5px; line-height: 1.35; }
+  .r small { display: block; color: var(--fg-3); font-size: 14px; line-height: 1.45; }
+  .r time, .r .yr { color: var(--fg-3); font: 400 13px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .r .go { width: 16px; height: 16px; color: var(--fg-3); opacity: 0; transform: translate(-3px, 3px); transition: opacity var(--fast) var(--ease), transform var(--med) var(--spring); }
+  .sig { margin-top: 56px; font: 400 52px/1 "Mrs Saint Delafield", cursive; color: var(--fg); transform: rotate(-4deg); transform-origin: left; }
+  /* hover preview: a live, scaled screen of the project follows the cursor */
+  .peek { position: fixed; z-index: 50; left: 0; top: 0; width: 340px; height: 212px; border-radius: 14px; overflow: hidden; pointer-events: none; background: var(--bg-1); box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -20px rgba(0, 0, 0, .35); opacity: 0; transform: translate(var(--px), var(--py)) scale(.92) rotate(-2deg); transition: opacity 160ms var(--ease), transform 380ms var(--spring); }
+  .peek.is-on { opacity: 1; transform: translate(var(--px), var(--py)) scale(1) rotate(-2deg); }
+  .peek iframe { width: 1440px; height: 900px; border: 0; transform: scale(.2361); transform-origin: 0 0; }
+  .peek img { width: 100%; height: 100%; object-fit: cover; }
+  .now-row { display: flex; gap: 12px; align-items: center; color: var(--fg-2); font-size: 15px; }
+  .now-row .tile { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--bg-3); color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .now-row duet-icon { width: 16px; height: 16px; }
+  .sign { margin-top: 64px; display: flex; justify-content: space-between; align-items: center; color: var(--fg-3); font-size: 13px; }
+  @media (max-width: 600px) { .r { grid-template-columns: 40px minmax(0, 1fr); } .r time, .r .yr, .r .go { display: none; } .r .tile { width: 40px; height: 40px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="col" id="main">
+  <h1>Maya Reyes</h1>
+  <p style="margin-top:14px" data-split>Product engineer in Leeds. I build the boring, load-bearing parts of software: bookings, payments, the jobs that run at 3am.</p>
+  <p>Right now that's <a href="landing.html"><span class="mk" style="--c:var(--fg)"></span>Halyard</a>, booking software for climbing gyms. Before that I spent four years on checkout at <a href="#"><span class="mk" style="--c:#c4541c"></span>Ticketsmith</a>.</p>
+  <div class="acts"><a class="btn btn--primary btn--sm" href="mailto:maya@example.com"><duet-icon name="mail"></duet-icon>Email me</a><a class="btn btn--outline btn--sm" href="#">Read my notes</a><button class="btn btn--ghost btn--icon btn--sm" type="button" data-theme-toggle data-tip="Switch theme"><duet-icon name="sun-moon"></duet-icon></button></div>
+
+  <section class="sec" aria-labelledby="h-now">
+    <h2 id="h-now">Now</h2>
+    <p class="now-row"><span class="tile"><duet-icon name="rocket"></duet-icon></span>Shipping waitlists v2</p><p class="now-row" style="margin-top:8px"><span class="tile"><duet-icon name="target-arrow"></duet-icon></span>Projecting a 7a at The Depot, Thursdays</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-work" data-reveal>
+    <h2 id="h-work">Work</h2>
+    <a class="r" href="landing.html" data-peek="../app/dashboard.html" data-reveal-item><span class="tile" style="--c:#1b1b1f">H</span><span><b>Halyard</b><small>Bookings, waitlists and payouts for 30 gyms. Founding engineer.</small></span><span class="yr">2024–</span></a>
+    <a class="r" href="#" data-peek-img="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700&q=70&auto=format" data-reveal-item><span class="tile" style="--c:#c4541c">T</span><span><b>Ticketsmith checkout</b><small>Rebuilt seat holds so sell-outs stopped double-booking.</small></span><span class="yr">2020–24</span></a>
+    <a class="r" href="#" data-reveal-item><span class="tile tile--soft"><duet-icon name="code"></duet-icon></span><span><b>tidy-ical</b><small>A small library that fixes broken calendar files. 2k stars.</small></span><span class="yr">2022</span></a>
+  </section>
+
+  <section class="sec" aria-labelledby="h-notes" data-reveal>
+    <h2 id="h-notes">Notes</h2>
+    <a class="r" href="#" data-reveal-item><span class="tile tile--soft"><duet-icon name="note"></duet-icon></span><span><b>The 2-hour bug</b><small>How one boolean left 31 climbing classes short.</small></span><time>Nov 26</time></a>
+    <a class="r" href="#" data-reveal-item><span class="tile tile--soft"><duet-icon name="note"></duet-icon></span><span><b>Waitlists are queues with feelings</b><small>Fairness rules we tried and the one we kept.</small></span><time>Oct 02</time></a>
+    <a class="r" href="#" data-reveal-item><span class="tile tile--soft"><duet-icon name="note"></duet-icon></span><span><b>Let the agent ask first</b><small>Why Assist can draft anything but spend nothing.</small></span><time>Aug 19</time></a>
+  </section>
+
+  <section class="sec" aria-labelledby="h-elsewhere">
+    <h2 id="h-elsewhere">Elsewhere</h2>
+    <a class="r" href="#"><span class="tile tile--soft"><duet-icon name="code"></duet-icon></span><span><b>GitHub</b><small>@mayareyes</small></span><duet-icon class="go" name="arrow-up-right"></duet-icon></a>
+    <a class="r" href="mailto:maya@example.com"><span class="tile tile--soft"><duet-icon name="mail"></duet-icon></span><span><b>Email</b><small>Replies within a day</small></span><duet-icon class="go" name="arrow-up-right"></duet-icon></a>
+  </section>
+
+  <p class="sig" aria-label="Signed, Maya">Maya</p>
+  <div class="sign"><span>Leeds, UK</span><span class="tnum" id="clock"></span></div>
+</main>
+<script>
+  const c = document.getElementById('clock');
+  const t = () => { c.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }).format(new Date()) + ' local'; };
+  t(); setInterval(t, 30000);
+  // hover preview that follows the cursor (pointer devices only)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const peek = document.createElement('div'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true'); document.body.appendChild(peek);
+    let cur = null;
+    document.querySelectorAll('[data-peek], [data-peek-img]').forEach((row) => {
+      row.addEventListener('pointerenter', () => {
+        if (cur !== row) { peek.innerHTML = row.dataset.peek ? `<iframe src="${row.dataset.peek}" scrolling="no" tabindex="-1"></iframe>` : `<img src="${row.dataset.peekImg}" alt="">`; cur = row; }
+        peek.classList.add('is-on');
+      });
+      row.addEventListener('pointermove', (e) => { peek.style.setProperty('--px', (e.clientX + 24) + 'px'); peek.style.setProperty('--py', (e.clientY - 106) + 'px'); });
+      row.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
+    });
+  }
+</script>
+</body>
+</html>

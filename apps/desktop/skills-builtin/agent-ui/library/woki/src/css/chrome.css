@@ -1,0 +1,75 @@
+/* woki — chrome-style tab sidebar, custom cursor, ticker, page transitions */
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .25s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+.top-col { padding-bottom: 0; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+.ghost-sm { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--w-text); text-decoration: none; box-shadow: inset 0 0 0 1px var(--w-line); font-size: 15px; transition: box-shadow .15s; }
+.ghost-sm i { font-size: 15px; }
+@media (hover: hover) and (pointer: fine) { .ghost-sm:hover { box-shadow: inset 0 0 0 1px var(--w-faint); } }
+a.pill-sm { text-decoration: none; }
+.markets { margin-top: 88px; }
+.ticker { min-height: 76px; border-radius: 12px; box-shadow: 0 0 0 1px var(--w-line); overflow: hidden; background: var(--w-tile); }
+.note.fine { margin: 8px 0 0; font-size: 13px; }
+
+/* ---------- tab sidebar ---------- */
+.tabs-toggle { position: fixed; left: 14px; top: 14px; z-index: 70; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--w-tile); color: var(--w-text); box-shadow: 0 0 0 1px var(--w-line), 0 4px 14px -6px rgb(0 0 0 / .18); cursor: pointer; transition: transform .2s, opacity .2s; }
+.tabs-toggle i { font-size: 19px; }
+.tabs-toggle:active { transform: scale(.94); }
+.tabs-open .tabs-toggle { opacity: 0; pointer-events: none; }
+.tabs-scrim { position: fixed; inset: 0; z-index: 75; background: rgb(0 0 0 / .18); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.tabs-open .tabs-scrim { opacity: 1; pointer-events: auto; }
+.tabbar {
+  position: fixed; left: 10px; top: 10px; bottom: 10px; z-index: 80; width: 272px; display: flex; flex-direction: column;
+  border-radius: 16px; background: var(--w-bg); box-shadow: 0 0 0 1px var(--w-tile-line), 0 24px 60px -18px rgb(0 0 0 / .35);
+  transform: translateX(calc(-100% - 20px)); transition: transform .45s cubic-bezier(.3, 1.25, .5, 1); visibility: hidden;
+}
+.tabs-open .tabbar { transform: none; visibility: visible; }
+.tb-head { display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 14px; }
+.tb-head b { flex: 1; font-weight: 500; }
+.tb-x { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--w-muted); cursor: pointer; }
+.tb-x:hover { background: var(--w-hover); color: var(--w-text); }
+.tb-pins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 10px 10px; }
+.tb-pin { display: grid; place-items: center; height: 44px; border-radius: 12px; background: var(--w-hover); color: var(--w-text); text-decoration: none; transition: transform .15s; }
+.tb-pin:active { transform: scale(.94); }
+.tb-pin img { width: 18px; height: 18px; border-radius: 4px; }
+.tb-pin i { font-size: 18px; }
+.tb-label { padding: 8px 16px 4px; font-size: 13px; color: var(--w-muted); }
+.tb-list { list-style: none; margin: 0; padding: 0 8px; overflow: auto; flex: 1; position: relative; }
+.tb-tab { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--w-text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; text-decoration: none; transition: background-color .15s; }
+.tb-tab i { font-size: 16px; color: var(--w-muted); width: 18px; }
+.tb-tab:hover { background: var(--w-hover); }
+.tb-tab.on { background: var(--w-tile); box-shadow: 0 0 0 1px var(--w-tile-line), 0 1px 3px rgb(0 0 0 / .06); }
+.tb-tab.on i { color: var(--w-text); }
+.tb-tab span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-tab kbd { font-family: inherit; font-size: 12px; color: var(--w-faint); }
+.tb-foot { padding: 10px 14px 14px; font-size: 13px; color: var(--w-muted); border-top: 1px solid var(--w-line); }
+.tb-foot kbd { font-family: inherit; padding: 1px 6px; border-radius: 5px; box-shadow: 0 0 0 1px var(--w-tile-line); }
+
+/* ---------- custom cursor ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [role="option"], .has-cursor label { cursor: none; }
+  .has-cursor .mac, .has-cursor .mac *, .has-cursor iframe, .has-cursor input, .has-cursor textarea { cursor: auto; }
+  .cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 999px; opacity: 0; transition: opacity .2s; }
+  .has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; }
+  .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--w-text); }
+  .cur-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 0 1.5px var(--w-text); opacity: 0; transition: width .25s cubic-bezier(.2,.8,.2,1), height .25s cubic-bezier(.2,.8,.2,1), margin .25s cubic-bezier(.2,.8,.2,1), background-color .25s, opacity .2s; }
+  .has-cursor .cur-ring { opacity: .35; }
+  .cur-hover .cur-ring { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: color-mix(in srgb, var(--w-text) 8%, transparent); opacity: .6; }
+  .cur-down .cur-ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .cur-hidden .cur-dot, .cur-hidden .cur-ring { opacity: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .tabbar { transition: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+@media (max-width: 640px) { .tabs-toggle { left: 10px; top: 10px; } }
+
+/* soft reveal */
+.rv { opacity: 0; transform: translateY(14px); filter: blur(3px); transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1), filter .7s; transition-delay: var(--rd, 0ms); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; } }
+
+/* embedded widgets: match the iframe colour scheme so dark mode stays transparent, not white */
+#ticker iframe, .stk-chart iframe { color-scheme: light; }

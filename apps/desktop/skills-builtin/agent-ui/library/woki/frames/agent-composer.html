@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>agent composer · woki components</title>
+<!-- agent composer: never a blank wait. a status line names the step until the first words arrive, the reply streams,
+     and send becomes stop while it runs. plain html/css/js, no dependencies. light + dark via [data-mode]. by woki — free to use. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap" />
+<style>
+  :root { --bg:#fcfcfc; --card:#fff; --text:#1f1f1f; --muted:#6f6f6f; --line:#ececec; --soft:#f4f4f4; --font:"Inter",system-ui,sans-serif; }
+  [data-mode="dark"] { --bg:#0e0e0f; --card:#161618; --text:#ededed; --muted:#9b9b9b; --line:#2a2a2d; --soft:#1e1e21; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--text); font:15px/1.55 var(--font); -webkit-font-smoothing:antialiased; }
+  .chat { width:min(440px,100%); display:flex; flex-direction:column; gap:12px; }
+  .msgs { display:flex; flex-direction:column; gap:10px; min-height:150px; justify-content:flex-end; }
+  .me { align-self:flex-end; max-width:85%; padding:8px 12px; border-radius:16px 16px 4px 16px; background:var(--text); color:var(--card); }
+  .bot { align-self:flex-start; max-width:92%; }
+  .status { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+  .status i { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.25; } }
+  .reply { margin:4px 0 0; }
+  .reply .caret { display:inline-block; width:7px; height:1em; margin-left:2px; vertical-align:-2px; border-radius:1px; background:var(--text); animation:blink .9s steps(1) infinite; }
+  .src { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .src a { font-size:12.5px; padding:3px 8px; border-radius:999px; background:var(--soft); color:var(--muted); text-decoration:none; }
+  .src a:hover { color:var(--text); }
+  form { display:flex; align-items:flex-end; gap:8px; padding:8px 8px 8px 14px; border-radius:20px; background:var(--card); box-shadow:0 0 0 1px var(--line), 0 8px 24px -14px rgb(0 0 0 / .2); }
+  form:focus-within { box-shadow:0 0 0 1.5px var(--text), 0 8px 24px -14px rgb(0 0 0 / .2); }
+  textarea { flex:1; min-height:24px; max-height:120px; padding:8px 0; border:0; outline:none; resize:none; background:none; color:var(--text); font:inherit; }
+  textarea::placeholder { color:var(--muted); }
+  .send { flex:none; width:44px; height:44px; border:0; border-radius:50%; display:grid; place-items:center; background:var(--text); color:var(--card); cursor:pointer; transition:transform .12s, opacity .2s; }
+  .send:disabled { opacity:.25; cursor:default; }
+  .send:active:not(:disabled) { transform:scale(.92); }
+  .send:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+  .send svg { width:16px; height:16px; }
+  .send .stop { display:none; }
+  .chat.busy .send .go { display:none; }
+  .chat.busy .send .stop { display:block; }
+  @media (prefers-reduced-motion: reduce) { .status i, .reply .caret { animation:none; } }
+</style>
+</head>
+<body>
+  <div class="chat">
+    <div class="msgs" aria-live="polite"></div>
+    <form>
+      <label class="sr" for="q" style="position:absolute;left:-9999px">message the agent</label>
+      <textarea id="q" rows="1" placeholder="ask about your store…">which products had the most refunds this month?</textarea>
+      <button class="send" type="submit" aria-label="send">
+        <svg data-illustration class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3m0 0L3.5 7.5M8 3l4.5 4.5"/></svg>
+        <svg data-illustration class="stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </div>
+<script>
+(() => {
+  const chat = document.querySelector('.chat'), msgs = document.querySelector('.msgs'), form = document.querySelector('form'), q = document.getElementById('q'), send = document.querySelector('.send');
+  const ANSWER = "the linen overshirt had 9 refunds, more than any other product. 7 of them mention sizing, so the size chart is the likely cause, not the fabric.";
+  const STATUS = ['reading 1,204 orders from november', 'grouping refunds by product', 'checking refund notes'];
+  let busy = false, stopFlag = false;
+  const grow = () => { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; send.disabled = !q.value.trim() && !busy; };
+  q.addEventListener('input', grow);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy) { stopFlag = true; return; }
+    const text = q.value.trim(); if (!text) return;
+    busy = true; stopFlag = false; chat.classList.add('busy'); send.setAttribute('aria-label', 'stop'); send.disabled = false;
+    const me = document.createElement('div'); me.className = 'me'; me.textContent = text; msgs.appendChild(me);
+    q.value = ''; grow();
+    const bot = document.createElement('div'); bot.className = 'bot';
+    bot.innerHTML = '<div class="status"><i></i><span></span></div><p class="reply" hidden></p>';
+    msgs.appendChild(bot);
+    const st = bot.querySelector('.status span'), reply = bot.querySelector('.reply');
+    for (const s of STATUS) { if (stopFlag) break; st.textContent = s; await wait(700); }
+    bot.querySelector('.status').remove(); reply.hidden = false;
+    const words = ANSWER.split(' '); let out = '';
+    for (const w of words) { if (stopFlag) break; out += (out ? ' ' : '') + w; reply.innerHTML = esc(out) + '<span class="caret" aria-hidden="true"></span>'; await wait(45 + Math.random() * 50); }
+    reply.textContent = out + (stopFlag ? ' (stopped)' : '');
+    if (!stopFlag) { const src = document.createElement('div'); src.className = 'src'; src.innerHTML = '<a href="#">orders · nov</a><a href="#">refund notes</a>'; bot.appendChild(src); }
+    busy = false; chat.classList.remove('busy'); send.setAttribute('aria-label', 'send'); q.value = 'which products had the most refunds this month?'; grow();
+    while (msgs.children.length > 4) msgs.firstElementChild.remove();
+  });
+  const wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  grow();
+  const mode = new URLSearchParams(location.search).get('mode'); if (mode) document.documentElement.dataset.mode = mode;
+  addEventListener('message', (e) => { if (e.data && e.data.woki === 'mode') document.documentElement.dataset.mode = e.data.mode; });
+})();
+</script>
+</body>
+</html>

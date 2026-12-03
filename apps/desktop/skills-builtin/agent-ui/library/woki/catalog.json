@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "button",
+    "group": "actions",
+    "name": "button",
+    "description": "six variants, two sizes, icon buttons and a loading state. press feedback on every one.",
+    "frame": null,
+    "useFor": "primary/secondary actions, destructive confirms"
+  },
+  {
+    "id": "badge",
+    "group": "display",
+    "name": "badge",
+    "description": "small labels for status and counts. status colours keep their meaning.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "input",
+    "group": "forms",
+    "name": "input",
+    "description": "labelled fields with helper text and an error state that says how to fix it.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "textarea",
+    "group": "forms",
+    "name": "textarea",
+    "description": "multi-line input with a live character count.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "select",
+    "group": "forms",
+    "name": "select",
+    "description": "a native select styled to match. keyboard and screen readers work for free.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "checkbox",
+    "group": "forms",
+    "name": "checkbox + radio",
+    "description": "custom marks on real inputs, with 44px hit areas.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "switch",
+    "group": "forms",
+    "name": "switch",
+    "description": "a settings list where the whole row toggles. the thumb stretches as you press, an icon inside says on or off, and disabled rows say why.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "slider",
+    "group": "forms",
+    "name": "slider",
+    "description": "a value bubble that follows the thumb, a fill that meets it exactly, ticks, and a two-thumb range. native inputs underneath, so keys and screen readers just work.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "otp",
+    "group": "forms",
+    "name": "one-time code",
+    "description": "six boxes that auto-advance, accept paste and go green when complete.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "tabs",
+    "group": "navigation",
+    "name": "tabs",
+    "description": "one sliding indicator, arrow-key navigation, panels that fade in.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "accordion",
+    "group": "navigation",
+    "name": "accordion",
+    "description": "native details elements, so it works without javascript.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "menu",
+    "group": "overlays",
+    "name": "dropdown menu",
+    "description": "opens on click, closes on escape or outside click, arrow keys move between items.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "dialog",
+    "group": "overlays",
+    "name": "dialog",
+    "description": "a native dialog: focus moves in, escape closes, the page behind is inert.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "tooltip",
+    "group": "overlays",
+    "name": "tooltip",
+    "description": "names icon-only buttons. shows on hover after a short delay, and on keyboard focus.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "toast",
+    "group": "feedback",
+    "name": "toast",
+    "description": "non-blocking confirmations that slide in, stack and offer undo.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "progress",
+    "group": "feedback",
+    "name": "progress + skeleton",
+    "description": "a determinate bar for known work, and skeletons shaped like the content that is coming.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "card",
+    "group": "display",
+    "name": "card",
+    "description": "a grouped surface with a header, content and actions in a tinted footer.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "kbd",
+    "group": "display",
+    "name": "kbd",
+    "description": "keyboard shortcuts that look like keys.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "agent-run",
+    "group": "ai",
+    "name": "agent run",
+    "description": "a live checklist instead of a spinner. each step names the action, item and limits.",
+    "frame": "frames/agent-run.html",
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "approval-card",
+    "group": "ai",
+    "name": "approval card",
+    "description": "the plan and the reason before an agent acts. hold to confirm, then undo.",
+    "frame": "frames/approval-card.html",
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "autonomy-dial",
+    "group": "ai",
+    "name": "autonomy dial",
+    "description": "how much an agent may do, set per kind of task.",
+    "frame": "frames/autonomy-dial.html",
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "agent-composer",
+    "group": "ai",
+    "name": "agent composer",
+    "description": "a named status until the first words arrive, then a streamed reply with sources.",
+    "frame": "frames/agent-composer.html",
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "toast-stack",
+    "group": "feedback",
+    "name": "toast stack",
+    "description": "toasts that pile up, fan out on hover and pause while you read.",
+    "frame": "frames/toast-stack.html",
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "hold-to-delete",
+    "group": "actions",
+    "name": "hold to delete",
+    "description": "a destructive button you can't trigger by accident.",
+    "frame": "frames/hold-to-delete.html",
+    "useFor": "primary/secondary actions, destructive confirms"
+  },
+  {
+    "id": "segmented",
+    "group": "navigation",
+    "name": "segmented control",
+    "description": "pick one of a few views. the thumb slides and squashes a little, like it has weight.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "tag-input",
+    "group": "forms",
+    "name": "tag input",
+    "description": "type and press enter or comma to add. backspace on an empty field pulls the last tag back.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "dropzone",
+    "group": "forms",
+    "name": "file dropzone",
+    "description": "drag files in or browse. each file gets its own progress, and finished ones settle with a tick.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "rating",
+    "group": "forms",
+    "name": "rating",
+    "description": "hover to preview, click to set. stars pop in order, and the label says what the number means.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "date-picker",
+    "group": "forms",
+    "name": "date picker",
+    "description": "a month grid with a sliding month change. today is marked, the choice springs in, arrow keys move by day.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "stepper",
+    "group": "navigation",
+    "name": "stepper",
+    "description": "progress through a flow. the line fills, finished steps draw a tick, and back always works.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "pagination",
+    "group": "navigation",
+    "name": "pagination",
+    "description": "numbered pages with a sliding marker and arrow buttons that switch off at the ends.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "command",
+    "group": "overlays",
+    "name": "command palette",
+    "description": "type to filter, arrows to move, enter to run. the highlight glides between rows.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "hover-card",
+    "group": "overlays",
+    "name": "hover card",
+    "description": "a profile preview on hover or focus. it waits a beat so it never flickers past.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "copy-button",
+    "group": "actions",
+    "name": "copy button",
+    "description": "the icon morphs into a tick when it copies, then quietly changes back.",
+    "frame": null,
+    "useFor": "primary/secondary actions, destructive confirms"
+  },
+  {
+    "id": "like",
+    "group": "actions",
+    "name": "like button",
+    "description": "a heart that bursts, and a count that rolls to its new number instead of jumping.",
+    "frame": null,
+    "useFor": "primary/secondary actions, destructive confirms"
+  },
+  {
+    "id": "pricing",
+    "group": "display",
+    "name": "pricing toggle",
+    "description": "switch billing and the price rolls digit by digit. the saving is stated, not hidden.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "number-ticker",
+    "group": "display",
+    "name": "number ticker",
+    "description": "big numbers that roll into place column by column. tabular digits, so nothing shifts.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "avatar-stack",
+    "group": "display",
+    "name": "avatar stack",
+    "description": "overlapping faces that fan out on hover so each name is reachable.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "magnetic",
+    "group": "motion",
+    "name": "magnetic buttons",
+    "description": "buttons with real spring physics. they lean toward your cursor, the label moves further than the shape, a soft light follows inside, and they wobble home when you leave.",
+    "frame": null,
+    "useFor": "text and number reveals, marquees, magnetic hover — one per page"
+  },
+  {
+    "id": "spotlight",
+    "group": "motion",
+    "name": "spotlight cards",
+    "description": "a soft light follows the cursor across the borders of a whole grid at once.",
+    "frame": null,
+    "useFor": "text and number reveals, marquees, magnetic hover — one per page"
+  },
+  {
+    "id": "text-reveal",
+    "group": "motion",
+    "name": "text reveal",
+    "description": "words that blur into place one at a time, and a shimmer for things still in progress.",
+    "frame": null,
+    "useFor": "text and number reveals, marquees, magnetic hover — one per page"
+  },
+  {
+    "id": "dock",
+    "group": "motion",
+    "name": "dock",
+    "description": "icons swell as the cursor passes, with a cosine falloff so neighbours make room smoothly.",
+    "frame": null,
+    "useFor": "text and number reveals, marquees, magnetic hover — one per page"
+  },
+  {
+    "id": "ai-stream",
+    "group": "ai",
+    "name": "streaming reply",
+    "description": "a shimmer while it thinks, a collapsible note of what it considered, then the answer streams with a caret.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "model-picker",
+    "group": "ai",
+    "name": "model picker",
+    "description": "choose speed or depth. each option shows what it is good at and what it costs you in time.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "context-meter",
+    "group": "ai",
+    "name": "context meter",
+    "description": "how much of the context window is used, and by what. turns amber before it runs out, with a way to compact.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "prompt-chips",
+    "group": "ai",
+    "name": "prompt suggestions",
+    "description": "starter prompts that type themselves into the composer, so people learn what to ask.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "voice",
+    "group": "ai",
+    "name": "voice input",
+    "description": "tap to dictate. the waveform follows your voice, a timer runs, and words land as they are heard.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "tool-call",
+    "group": "ai",
+    "name": "tool call",
+    "description": "what the agent called, with what, and what came back. collapsed by default, honest about failure.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "diff-review",
+    "group": "ai",
+    "name": "diff review",
+    "description": "a suggested change shown as a diff. accept or reject the hunk, and see it settle either way.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "response-actions",
+    "group": "ai",
+    "name": "response actions",
+    "description": "copy, retry and rate an answer. a thumbs-down asks why in one tap, then says thanks and gets out of the way.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "citations",
+    "group": "ai",
+    "name": "citations",
+    "description": "numbered sources inline. hover or focus a number to see where the claim came from.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "password",
+    "group": "forms",
+    "name": "password strength",
+    "description": "a meter that fills as you type, rules that tick off one by one, and a show button that does not move your cursor.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "shine-button",
+    "group": "buttons",
+    "name": "shimmer border",
+    "description": "a thin light that circles the edge forever. calm enough for a primary call to action.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "keycap",
+    "group": "buttons",
+    "name": "keycaps",
+    "description": "keys with real travel. press them, or press the same keys on your keyboard and watch them go down.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "morph-submit",
+    "group": "buttons",
+    "name": "morphing submit",
+    "description": "the button becomes the spinner, then the tick. one shape, three states, no layout jump.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "ripple",
+    "group": "buttons",
+    "name": "ripple",
+    "description": "ink that spreads from exactly where you pressed. works with keyboard presses too, from the centre.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "theme-toggle",
+    "group": "buttons",
+    "name": "theme toggle",
+    "description": "the sun folds into a moon. rays tuck away, a bite appears, it all rotates in one move.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "aurora",
+    "group": "effects",
+    "name": "aurora",
+    "description": "slow, blurred colour that drifts behind a headline. pure css, and it stops for reduced motion.",
+    "frame": null,
+    "useFor": "backgrounds, borders and glows — one per page"
+  },
+  {
+    "id": "gradient-text",
+    "group": "effects",
+    "name": "gradient text",
+    "description": "a headline with colour that slowly flows through it. readable at every frame.",
+    "frame": null,
+    "useFor": "backgrounds, borders and glows — one per page"
+  },
+  {
+    "id": "typewriter",
+    "group": "effects",
+    "name": "typewriter",
+    "description": "one phrase, rotating endings. types, waits, deletes faster than it typed, like a person.",
+    "frame": null,
+    "useFor": "backgrounds, borders and glows — one per page"
+  },
+  {
+    "id": "marquee",
+    "group": "effects",
+    "name": "marquee",
+    "description": "two rows drifting in opposite directions, faded at the edges. hover to pause and read.",
+    "frame": null,
+    "useFor": "backgrounds, borders and glows — one per page"
+  },
+  {
+    "id": "scramble",
+    "group": "effects",
+    "name": "scramble text",
+    "description": "letters decode into place from noise. hover a word, or replay the whole line.",
+    "frame": null,
+    "useFor": "backgrounds, borders and glows — one per page"
+  },
+  {
+    "id": "border-beam",
+    "group": "effects",
+    "name": "border beam",
+    "description": "a beam of light that travels the border of a card, for the one thing on the page that is live.",
+    "frame": null,
+    "useFor": "backgrounds, borders and glows — one per page"
+  },
+  {
+    "id": "heatmap",
+    "group": "data",
+    "name": "activity heatmap",
+    "description": "twenty weeks of posting at a glance. hover any day for the exact count.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "kpi",
+    "group": "data",
+    "name": "kpi cards",
+    "description": "a number, its change and a sparkline that draws itself in. green and red always come with an arrow.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "countdown",
+    "group": "data",
+    "name": "launch countdown",
+    "description": "days, hours, minutes and seconds on tiles. digits roll instead of snapping.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "sortable",
+    "group": "display",
+    "name": "sortable list",
+    "description": "drag the handle to reorder. everything else slides out of the way. space then arrows on a keyboard.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "swipe-actions",
+    "group": "display",
+    "name": "swipe actions",
+    "description": "swipe a row left to archive or right to pin, like mail on a phone. buttons do the same for mouse and keys.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "ai-selection",
+    "group": "ai",
+    "name": "rewrite selection",
+    "description": "select any words and a small toolbar offers to rewrite just those. the new text streams in place.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "ai-ghost",
+    "group": "ai",
+    "name": "ghost autocomplete",
+    "description": "suggestions appear as grey text after your cursor. tab takes it, keep typing to ignore it.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "ai-answer",
+    "group": "ai",
+    "name": "answer with sources",
+    "description": "sources load first as cards, then the answer streams with numbered references and follow-up questions.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "ai-images",
+    "group": "ai",
+    "name": "image generation",
+    "description": "four images that resolve from noise at their own pace. pick one and it lifts out of the grid.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "voice-orb",
+    "group": "ai",
+    "name": "voice orb",
+    "description": "a living orb for voice mode. it breathes when idle, leans in while listening and pulses as it speaks.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "ai-memory",
+    "group": "ai",
+    "name": "memory",
+    "description": "what the assistant remembers, in plain words. forget any of it with one tap, or turn memory off.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "prompt-template",
+    "group": "ai",
+    "name": "prompt template",
+    "description": "a reusable prompt with fill-in pills. edit a pill and the final prompt updates underneath.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "swipe-deck",
+    "group": "ai",
+    "name": "swipe to approve",
+    "description": "ai drafts as a deck. swipe right to schedule, left to skip. the buttons do the same, and it tells you what happened.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "file-tree",
+    "group": "data",
+    "name": "file explorer",
+    "description": "an editor-style tree with indent guides, file-type badges, git status, a filter that opens folders to show matches, and a path you can read.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "morph-card",
+    "group": "display",
+    "name": "expanding card",
+    "description": "tap a card and it grows into the full story from exactly where it was. escape or the close button sends it home.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "notifications",
+    "group": "overlays",
+    "name": "inbox",
+    "description": "a proper notification centre. tabs with counts, grouped by day, unread marked with a bar, actions right on the item, and a calm empty state.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "color-picker",
+    "group": "forms",
+    "name": "colour picker",
+    "description": "a real picker: drag the saturation square, slide the hue, type a hex, or sample any colour on screen where the browser allows it.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "agent-graph",
+    "group": "ai",
+    "name": "agent graph",
+    "description": "one planner hands work to three agents, then a reviewer checks it. lines light up as work flows. tap any node to read its live log.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "slide-confirm",
+    "group": "buttons",
+    "name": "slide to confirm",
+    "description": "drag to commit. the label is wiped away as you pass it, the end has a little give, and it snaps home if you let go early. enter or arrow keys work too.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "confetti",
+    "group": "buttons",
+    "name": "confetti",
+    "description": "canvas confetti with real physics: gravity, air drag, flutter and three shapes. one burst from the button, or cannons from both corners.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "split-button",
+    "group": "buttons",
+    "name": "split button",
+    "description": "one main action with its alternatives a click away. pick another and it becomes the main action, label morphing in.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "download",
+    "group": "buttons",
+    "name": "download",
+    "description": "the button fills as the file arrives, then settles on a tick. a round icon version shows the same progress as a ring.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "reactions",
+    "group": "buttons",
+    "name": "reactions",
+    "description": "reaction chips with counts that roll. the picker springs open, each option lifts as you pass it, and yours is outlined.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "toolbar",
+    "group": "buttons",
+    "name": "format toolbar",
+    "description": "toggle buttons that remember their state, an alignment group with a sliding marker, and shortcuts shown in tooltips.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "dynamic-island",
+    "group": "overlays",
+    "name": "dynamic island",
+    "description": "a black pill that morphs to fit what is happening: a timer, an upload, an incoming message. springs between every shape.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "bottom-sheet",
+    "group": "overlays",
+    "name": "bottom sheet",
+    "description": "a sheet that follows your finger. it snaps to half or full height, flicks away when you throw it down, and the backdrop dims as it rises.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "context-menu",
+    "group": "overlays",
+    "name": "context menu",
+    "description": "right-click, long-press or press the menu key. it opens at the pointer, stays on screen, and has a submenu that waits for you.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "tab-bar",
+    "group": "navigation",
+    "name": "mobile tab bar",
+    "description": "a phone tab bar where the active tab fills its icon, grows a label and bounces once. the create button sits proud of the bar.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "sidebar",
+    "group": "navigation",
+    "name": "collapsible sidebar",
+    "description": "an app sidebar that folds to icons. labels fade before the width moves, tooltips appear only when folded, and the active marker slides.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "toc",
+    "group": "navigation",
+    "name": "table of contents",
+    "description": "a contents list that follows your reading. the marker glides to the section in view and the line fills as you go.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "combobox",
+    "group": "forms",
+    "name": "combobox",
+    "description": "a searchable select. matches are highlighted, arrows move, enter picks, and if nothing fits you can create it.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "wheel-picker",
+    "group": "forms",
+    "name": "wheel picker",
+    "description": "scroll wheels like a phone time picker. rows curve away in 3d, snap to the band, and the chosen time reads out below.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "stepper-input",
+    "group": "forms",
+    "name": "number stepper",
+    "description": "minus and plus around a rolling number. hold to speed up, limits shake instead of failing silently, and you can type too.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "inline-edit",
+    "group": "forms",
+    "name": "inline edit",
+    "description": "text that becomes a field in place. enter saves with a tick, escape puts it back, an empty title refuses politely.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "signature",
+    "group": "forms",
+    "name": "signature pad",
+    "description": "draw with mouse, pen or finger. strokes are smoothed and thin out when you move fast, like ink. undo and clear included.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "bar-chart",
+    "group": "data",
+    "name": "bar chart",
+    "description": "bars that grow in order, a tooltip that follows, and a metric switch that morphs every bar to its new height.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "donut",
+    "group": "data",
+    "name": "donut chart",
+    "description": "segments sweep in, hovering one lifts it and the centre tells you its share. the legend works the same way.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "data-table",
+    "group": "data",
+    "name": "data table",
+    "description": "sortable columns, row selection with a real indeterminate state, and a bulk bar that rises when you pick something.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "kanban",
+    "group": "data",
+    "name": "kanban board",
+    "description": "drag cards between columns. a gap opens where the card will land, counts update, and the card tilts while it is in your hand.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "leaderboard",
+    "group": "display",
+    "name": "leaderboard",
+    "description": "a podium for the top three, bars that show the gap to first, a period switch that reshuffles everyone, and your own row pinned so you always know where you stand.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "carousel",
+    "group": "display",
+    "name": "cover carousel",
+    "description": "a 3d carousel with story-style progress bars. it plays on its own, pauses while you look, follows your drag with momentum, and side cards are one tap away.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "activity",
+    "group": "display",
+    "name": "activity feed",
+    "description": "a timeline of what happened, with icons on a thread. new items slide in at the top and older ones load below.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "empty-state",
+    "group": "feedback",
+    "name": "empty state",
+    "description": "an empty screen that still helps: a small illustration that floats, one sentence on what goes here, and the next step.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "alerts",
+    "group": "feedback",
+    "name": "alerts",
+    "description": "inline messages for each kind of news. icons carry the meaning with the colour, actions sit right there, and dismissing collapses the space.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "ai-thread",
+    "group": "ai",
+    "name": "chat thread",
+    "description": "a full conversation: grouped bubbles, a file card, a typing indicator that breathes, and replies that arrive in order.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "ai-permission",
+    "group": "ai",
+    "name": "permission request",
+    "description": "before an agent does something that matters, it asks. what, where, how reversible, and three honest choices. allowing starts an undo window.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "model-compare",
+    "group": "ai",
+    "name": "compare answers",
+    "description": "two answers side by side, streamed at once. vote first, then the models are revealed, so the choice stays honest.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "track-changes",
+    "group": "ai",
+    "name": "suggested edits",
+    "description": "ai edits shown as tracked changes in your text. hover one to accept or reject it, or take them all at once.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "icon-morph",
+    "group": "buttons",
+    "name": "morphing icons",
+    "description": "icons that change shape instead of swapping: play folds into pause, the menu crosses into a close, a bookmark fills, sound waves fade into a cross.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "expand-search",
+    "group": "buttons",
+    "name": "expanding search",
+    "description": "an icon that opens into a search field, with recent searches underneath. press slash anywhere to open it, escape to fold it away.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "speed-dial",
+    "group": "buttons",
+    "name": "speed dial",
+    "description": "a floating button that fans its actions up in a staggered arc, with labels sliding in beside them. the plus turns into a close.",
+    "frame": null,
+    "useFor": "hero CTAs and signature buttons"
+  },
+  {
+    "id": "hover-nav",
+    "group": "navigation",
+    "name": "hover highlight",
+    "description": "a soft highlight that glides between links as you move across them, separate from the underline that marks where you are.",
+    "frame": null,
+    "useFor": "headers, docks, tab bars, sidebars, table of contents"
+  },
+  {
+    "id": "date-range",
+    "group": "forms",
+    "name": "date range",
+    "description": "presets on the left, a calendar that previews the range as you hover, and a footer that says exactly how many days you picked.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "assignee",
+    "group": "forms",
+    "name": "assignee picker",
+    "description": "pick people from a searchable list. faces fly into the stack on the button, and you can see who is on it at a glance.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "mentions",
+    "group": "forms",
+    "name": "mentions",
+    "description": "type @ and a list of people appears at your cursor. arrow keys pick, enter drops in a pill that deletes as one piece.",
+    "frame": null,
+    "useFor": "sign-up, waitlist, settings, filters"
+  },
+  {
+    "id": "mood",
+    "group": "feedback",
+    "name": "mood slider",
+    "description": "a face that frowns or smiles as you slide, with a colour that warms up. one gesture, and the answer is obvious.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "checklist",
+    "group": "feedback",
+    "name": "onboarding checklist",
+    "description": "getting started, done properly. a ring fills as you finish, each step opens to explain itself, and finishing everything gets a small celebration.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "uploads",
+    "group": "feedback",
+    "name": "upload manager",
+    "description": "a docked panel for several uploads at once. overall progress in the header, pause or cancel each file, and it shrinks to a pill when you want it out of the way.",
+    "frame": null,
+    "useFor": "toasts, alerts, notifications, progress"
+  },
+  {
+    "id": "bento",
+    "group": "display",
+    "name": "bento grid",
+    "description": "a feature grid where every tile does a little something on hover, so the page shows rather than tells.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "rings",
+    "group": "data",
+    "name": "activity rings",
+    "description": "three goals as nested rings that sweep closed. go past 100% and the ring keeps going round, a shade brighter.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "schedule",
+    "group": "data",
+    "name": "week schedule",
+    "description": "a week of posts on a time grid with a live now line. hover a post for details, click an empty slot to drop in a new one.",
+    "frame": null,
+    "useFor": "charts, tables, KPIs, heatmaps, leaderboards — product demos in a landing page"
+  },
+  {
+    "id": "code-block",
+    "group": "display",
+    "name": "code block",
+    "description": "tabs that slide, line numbers, highlighted lines that matter, and a copy button that confirms itself.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "terminal",
+    "group": "display",
+    "name": "terminal",
+    "description": "a terminal that types the command, shows a spinner while it works, and prints the result line by line. replays when you ask.",
+    "frame": null,
+    "useFor": "cards, avatars, carousels, pricing, empty states"
+  },
+  {
+    "id": "lightbox",
+    "group": "overlays",
+    "name": "lightbox",
+    "description": "thumbnails that open into a full view from exactly where they sit. arrows, swipe and keys to move, escape to fly back.",
+    "frame": null,
+    "useFor": "menus, sheets, dialogs, command palettes"
+  },
+  {
+    "id": "tone",
+    "group": "ai",
+    "name": "tone rewrite",
+    "description": "slide between formal and casual and the text rewrites itself. length chips do the same for how much it says.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "reasoning",
+    "group": "ai",
+    "name": "reasoning trace",
+    "description": "what the model did on the way to an answer: thoughts, searches, sources read and the decision, unfolding step by step, then folding away.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "plan-editor",
+    "group": "ai",
+    "name": "editable plan",
+    "description": "the agent shows its plan before it starts. drag to reorder, edit any step, remove or add one, then run it and watch each step tick off.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  },
+  {
+    "id": "captions",
+    "group": "ai",
+    "name": "live captions",
+    "description": "captions that light up word by word with the speaker named, and a transcript beside it that keeps the current line in view.",
+    "frame": null,
+    "useFor": "agent and chat product demos: streams, tool calls, approvals, model pickers"
+  }
+]

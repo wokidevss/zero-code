@@ -1,0 +1,67 @@
+/* Woki components inside Zero: woki-ui.css as is, with its tokens pointed at Zero's theme (all themes, light and
+   dark), plus the few woki components that ship as standalone frames (hold to delete). */
+:root:root, :root:root[data-theme] {
+  --ui-bg: var(--panel); --ui-fg: var(--ink); --ui-muted: var(--ink-3); --ui-line: var(--line-2); --ui-soft: var(--hover);
+  --ui-ring: var(--ink); --ui-accent: var(--ink); --ui-accent-fg: var(--bg); --ui-blue: var(--ac); --ui-r: 10px;
+}
+/* Zero's accent is blue, not woki's green. */
+.ui-sw[aria-checked="true"] { background: var(--ac); }
+.ui-sw-th .on { stroke: var(--ac); }
+.ui-sw { --w: 40px; height: 24px; }
+.ui-sw-th { width: 20px; height: 20px; }
+.ui-sw[aria-checked="true"] .ui-sw-th { transform: translateX(16px); }
+.ui-sw:active:not(:disabled) .ui-sw-th { width: 25px; }
+.ui-sw[aria-checked="true"]:active:not(:disabled) .ui-sw-th { transform: translateX(11px); }
+.ui-sw-th svg { width: 11px; height: 11px; }
+
+/* Ripple: ink spreads from where you pressed on Zero's buttons too. */
+.ui-ripple, .ob-next, .bh-new, .mk-name button { position: relative; overflow: hidden; isolation: isolate; }
+
+/* Hold to delete (woki frame component). */
+.ui-hold { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: color-mix(in oklab, var(--del) 12%, var(--panel)); color: var(--del); font: inherit; font-size: 0.82rem; font-weight: 550; cursor: pointer; user-select: none; touch-action: manipulation; transition: transform .15s cubic-bezier(.2,.8,.2,1); }
+.ui-hold::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--del); clip-path: inset(0 100% 0 0); transition: clip-path .3s cubic-bezier(.2,.8,.2,1); }
+.ui-hold.holding { transform: scale(.97); color: #fff; }
+.ui-hold.holding::before { clip-path: inset(0 0 0 0); transition: clip-path var(--hold, 1.2s) linear; }
+.ui-hold.done { color: #fff; } .ui-hold.done::before { clip-path: inset(0 0 0 0); }
+.ui-hold:focus-visible { outline: 2px solid var(--del); outline-offset: 3px; }
+.ui-hold-hint { font-size: 0.74rem; color: var(--ink-3); min-height: 1.2em; }
+@media (prefers-reduced-motion: reduce) { .ui-hold.holding::before { transition: clip-path var(--hold, 1.2s) steps(4); } }
+
+/* Expanding search in the sidebar: the circle opens to the sidebar's width. */
+.side .ui-xs { height: auto; align-items: stretch; margin: 2px 0 6px; z-index: 40; }
+.side .ui-xs-b { width: 36px; height: 36px; border-radius: 18px; }
+.side .ui-xs-i { width: 36px; height: 36px; font-size: 16px; color: var(--ink-2); }
+.side .ui-xs.open .ui-xs-b { width: 100%; }
+.side .ui-xs-r { position: absolute; top: 42px; left: 0; width: 100%; box-sizing: border-box; max-height: 400px; overflow: auto; margin: 0; }
+.side .ui-xs-r button { align-items: flex-start; padding: 7px 10px; min-height: 0; }
+.ui-xs-r .xs-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ui-xs-r .xs-tx b { font-weight: 550; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-xs-r .xs-tx em { font-style: normal; font-size: 12.5px; color: var(--ui-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ui-xs-r mark { background: color-mix(in oklab, var(--ac) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.ui-xs-r button.on { background: var(--ui-soft); }
+.ui-xs-r time { font-size: 11.5px; color: var(--ui-muted); margin-top: 2px; }
+.ui-xs-row { display: flex; align-items: center; gap: 8px; }
+.ui-xs-row .xs-l { font-size: 0.9rem; color: var(--ink-3); transition: opacity .2s; white-space: nowrap; }
+.ui-xs.open + .xs-l, .ui-xs.open ~ .xs-l { opacity: 0; }
+
+/* Swipe rows in sidebars (woki swipe actions). */
+.side .ui-swl { max-width: none; gap: 1px; }
+.side .ui-swl li { border-radius: 10px; }
+.side .ui-swl-row { padding: 0; background: var(--side, var(--bg)); box-shadow: none; cursor: default; }
+.side .ui-swl-row > button { flex: 1; min-width: 0; }
+.side .ui-swl-bg { font-size: 12px; padding: 0 12px; }
+.side .ui-swl li.pinned .ui-swl-row { box-shadow: inset 2px 0 0 var(--ac); }
+
+/* Copy that morphs into a tick. */
+.ui-cpy { position: relative; }
+.ui-cpy > span { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .2s, transform .35s var(--ui-spring), filter .2s; }
+.ui-cpy .b { opacity: 0; transform: scale(.4); filter: blur(4px); color: #1f9d55; }
+.ui-cpy.done .a { opacity: 0; transform: scale(.4); filter: blur(4px); } .ui-cpy.done .b { opacity: 1; transform: none; filter: none; }
+.side .ui-xs-row { width: auto; max-width: 100%; align-self: stretch; box-sizing: border-box; position: relative; }
+.side .ui-xs { min-width: 0; position: static; }
+.side .ui-xs-b { max-width: 100%; box-sizing: border-box; }
+.side .ui-xs-r { right: 0; top: 44px; }
+.side .xs-l { flex: 1; text-align: left; font-size: 0.9rem; color: var(--ink-3); padding: 0 2px; }
+.side .xs-l:hover { color: var(--ink-2); }
+.side .ui-xs-row { min-width: 0; } .side .ui-xs-b input { width: 0; min-width: 0; } .side .ui-xs-b { min-width: 0; }

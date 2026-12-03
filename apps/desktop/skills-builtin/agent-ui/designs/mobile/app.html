@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halyard member app — iOS</title>
+<meta name="aui:kind" content="app">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  :root { --accent: #5b5bd6; }
+  body { background: var(--bg-1); }
+  .intro { max-width: 1240px; margin: 0 auto; padding: 56px 24px 0; display: flex; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .intro h1 { font: 510 28px/1.1 var(--font-display); letter-spacing: -0.025em; }
+  .intro p { margin-top: 8px; color: var(--fg-3); font-size: 14px; max-width: 60ch; }
+  .phones { padding-top: 40px; gap: 40px; }
+  /* home */
+  .hello { padding: 6px 20px 0; display: flex; align-items: center; gap: 12px; }
+  .hello small { display: block; color: var(--fg-3); font-size: 14px; letter-spacing: -0.01em; }
+  .hello b { font: 700 28px/1.1 var(--font); letter-spacing: -0.035em; }
+  .next { position: relative; margin: 16px 16px 0; height: 220px; border-radius: 22px; overflow: hidden; color: #fff; isolation: isolate; }
+  .next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .next::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .05), rgba(10, 10, 30, .78)); }
+  .next__in { position: absolute; inset: auto 18px 16px; display: grid; gap: 4px; }
+  .next__in small { font-size: 13px; opacity: .9; letter-spacing: -0.01em; }
+  .next__in b { font: 700 24px/1.1 var(--font); letter-spacing: -0.035em; }
+  .next__chip { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(0, 0, 0, .3); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13px; font-weight: 600; }
+  .next__chip duet-icon { width: 14px; height: 14px; }
+  .duo2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 16px 0; }
+  .mini { padding: 14px; border-radius: 18px; background: var(--pcard); display: grid; gap: 8px; align-content: start; }
+  .mini small { color: var(--fg-3); font-size: 13px; letter-spacing: -0.01em; }
+  .ring { --v: 40%; width: 64px; height: 64px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) var(--v), color-mix(in srgb, var(--fg) 10%, transparent) 0); }
+  .ring::before { content: ""; grid-area: 1 / 1; width: 50px; height: 50px; border-radius: 50%; background: var(--pcard); }
+  .ring b { grid-area: 1 / 1; position: relative; font: 700 20px/1 var(--font); letter-spacing: -0.03em; }
+  .streak { display: flex; gap: 4px; align-items: flex-end; height: 64px; }
+  .streak i { flex: 1; border-radius: 4px; background: color-mix(in srgb, var(--accent) 22%, transparent); height: var(--h); }
+  .streak i.on { background: var(--accent); }
+  /* classes */
+  .days { display: flex; gap: 6px; padding: 4px 16px 14px; overflow-x: auto; scrollbar-width: none; }
+  .day { display: grid; justify-items: center; gap: 2px; width: 48px; min-height: 60px; flex: none; padding: 8px 0; border: 0; border-radius: 14px; background: none; color: var(--fg-3); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+  .day small { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+  .day b { font-size: 19px; font-weight: 650; color: var(--fg); letter-spacing: -0.02em; transition: color 200ms var(--ease); }
+  .day[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .day[aria-pressed="true"] b { color: #fff; }
+  .cls { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; margin: 0 16px 8px; padding: 12px 14px 12px 12px; border-radius: 18px; background: var(--pcard); transition: transform 160ms var(--spring); }
+  .cls:active { transform: scale(.98); }
+  .cls .thumb { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; align-content: center; color: #fff; font: 700 15px/1.1 var(--font); letter-spacing: -0.02em; text-align: center; background: var(--c); }
+  .cls .thumb span { display: block; font-size: 11px; font-weight: 500; }
+  .cls b { display: block; font-size: 16px; font-weight: 650; letter-spacing: -0.025em; }
+  .cls small { display: block; margin-top: 2px; font-size: 13px; color: var(--fg-3); letter-spacing: -0.01em; }
+  .spots { font-size: 13px; font-weight: 600; color: var(--fg-3); text-align: right; }
+  .spots--low { color: var(--orange); }
+  .booked { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 9px; background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 85%, var(--fg)); font-size: 13px; font-weight: 650; }
+  .booked duet-icon { width: 14px; height: 14px; }
+  .list-swap { transition: opacity 180ms var(--ease), transform 260ms var(--ease); }
+  .list-swap.out { opacity: .2; transform: translateX(-8px); }
+  /* detail */
+  .det-hero { position: relative; height: 300px; margin-top: -54px; isolation: isolate; color: #fff; }
+  .det-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .det-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 30%, rgba(8, 8, 20, .82)); }
+  .det-hero .ios-nav { position: absolute; top: 54px; left: 0; right: 0; }
+  .det-hero .round { width: 44px; height: 44px; border-radius: 50%; background: rgba(0, 0, 0, .28); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .det-hero__t { position: absolute; left: 20px; right: 20px; bottom: 18px; }
+  .det-hero__t small { font-size: 14px; }
+  .det-hero__t h2 { font: 700 30px/1.08 var(--font); letter-spacing: -0.04em; margin-top: 4px; }
+  .facts3 { display: grid; grid-template-columns: repeat(3, 1fr); margin: 14px 16px 0; border-radius: 16px; background: var(--pcard); }
+  .facts3 div { padding: 12px 10px; text-align: center; }
+  .facts3 div + div { box-shadow: inset .5px 0 0 color-mix(in srgb, var(--fg) 16%, transparent); }
+  .facts3 b { display: block; font-size: 17px; font-weight: 650; letter-spacing: -0.02em; }
+  .facts3 small { font-size: 12px; color: var(--fg-3); }
+  .join { transition: background-color 260ms var(--ease), color 260ms var(--ease); }
+  .join.is-done { background: color-mix(in srgb, var(--green) 14%, var(--pcard)); color: color-mix(in srgb, var(--green) 80%, var(--fg)); }
+  /* success */
+  .done { flex: 1; display: grid; justify-items: center; align-content: center; gap: 14px; padding: 0 28px 120px; text-align: center; }
+  .done__check { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 0 22px color-mix(in srgb, var(--accent) 7%, transparent); animation: popc 700ms var(--spring) both; }
+  .done__check duet-icon { width: 44px; height: 44px; }
+  @keyframes popc { from { transform: scale(.6); } }
+  .done h2 { font: 700 28px/1.1 var(--font); letter-spacing: -0.04em; }
+  .done p { color: var(--fg-3); font-size: 16px; line-height: 1.4; letter-spacing: -0.015em; }
+  .ticket { width: 100%; margin-top: 10px; border-radius: 18px; background: var(--pcard); text-align: left; overflow: hidden; }
+  .ticket > div { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 15px; }
+  .ticket > div + div { box-shadow: inset 0 .5px 0 color-mix(in srgb, var(--fg) 16%, transparent); }
+  .ticket span { color: var(--fg-3); }
+</style>
+</head>
+<body>
+<a class="skip" href="#phones">Skip to screens</a>
+<header class="intro"><div><h1>Halyard · member app</h1><p>Five iOS screens for climbers: today, classes, a class, booked, and you. 17pt body, 44pt targets, large titles, one accent, real photos. Tap the days and the waitlist button.</p></div><button class="btn btn--outline btn--sm" type="button" data-theme-toggle style="margin-left:auto"><duet-icon name="sun-moon"></duet-icon>Switch theme</button></header>
+
+<main class="phones" id="phones">
+  <!-- 1. Today -->
+  <div class="phone" data-reveal><div class="phone__screen">
+    <span class="phone__island" aria-hidden="true"></span>
+    <div class="ios-status" aria-hidden="true"><span>9:41</span><span class="ios-status__r"><duet-icon name="wifi" style="width:17px;height:17px"></duet-icon><i></i></span></div>
+    <div class="ios-scroll">
+      <div class="hello"><div class="grow"><small>Thursday 27 November</small><b>Morning, Priya</b></div><span class="avatar" style="--s:44px;--av:#c7e7f7">PN</span></div>
+      <div class="next">
+        <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=900&q=75&auto=format" alt="">
+        <span class="next__chip"><duet-icon name="clock"></duet-icon>In 8 h 19 min</span>
+        <div class="next__in"><small>Your next class · 18:00</small><b>Lead Climbing 101</b><small>with Maya · Ropes hall</small></div>
+      </div>
+      <div class="duo2">
+        <div class="mini"><small>Visits left</small><div class="row" style="gap:12px"><span class="ring" style="--v:40%"><b>4</b></span><span style="font-size:13px;color:var(--fg-3);line-height:1.35">of 10<br>until Feb 2</span></div></div>
+        <div class="mini"><small>This month · 9 visits</small><div class="streak" aria-hidden="true"><i class="on" style="--h:40%"></i><i style="--h:20%"></i><i class="on" style="--h:70%"></i><i class="on" style="--h:55%"></i><i style="--h:25%"></i><i class="on" style="--h:90%"></i><i class="on" style="--h:60%"></i></div></div>
+      </div>
+      <div class="ios-head">Coming up</div>
+      <div class="ios-group">
+        <div class="ios-row ios-row--icon"><span class="ios-ic" style="--c:#c4541c"><duet-icon name="calendar"></duet-icon></span><span class="grow">Bouldering Basics<small>Sat 29 · waitlist #4</small></span><duet-icon class="chev" name="chevron-right"></duet-icon></div>
+        <div class="ios-row ios-row--icon"><span class="ios-ic" style="--c:#178048"><duet-icon name="users"></duet-icon></span><span class="grow">Open session with Dan<small>Sun 30 · 10:00</small></span><duet-icon class="chev" name="chevron-right"></duet-icon></div>
+      </div>
+    </div>
+    <nav class="ios-tabbar" aria-label="Tabs"><a href="#" aria-current="page"><duet-icon name="home"></duet-icon>Today</a><a href="#"><duet-icon name="calendar"></duet-icon>Classes</a><a href="#"><duet-icon name="qr-code"></duet-icon>Check in</a><a href="#"><duet-icon name="user"></duet-icon>You</a></nav>
+  </div></div>
+
+  <!-- 2. Classes -->
+  <div class="phone" data-reveal><div class="phone__screen">
+    <span class="phone__island" aria-hidden="true"></span>
+    <div class="ios-status" aria-hidden="true"><span>9:41</span><span class="ios-status__r"><duet-icon name="wifi" style="width:17px;height:17px"></duet-icon><i></i></span></div>
+    <div class="ios-scroll">
+      <div class="ios-nav"><span></span><button type="button" aria-label="Filter classes"><duet-icon name="settings-sliders"></duet-icon></button></div>
+      <h2 class="ios-title">Classes</h2>
+      <div class="days" role="group" aria-label="Day" id="days">
+        <button class="day" type="button" aria-pressed="true" data-d="0"><small>Thu</small><b>27</b></button><button class="day" type="button" aria-pressed="false" data-d="1"><small>Fri</small><b>28</b></button><button class="day" type="button" aria-pressed="false" data-d="2"><small>Sat</small><b>29</b></button><button class="day" type="button" aria-pressed="false" data-d="0"><small>Sun</small><b>30</b></button><button class="day" type="button" aria-pressed="false" data-d="1"><small>Mon</small><b>1</b></button><button class="day" type="button" aria-pressed="false" data-d="2"><small>Tue</small><b>2</b></button>
+      </div>
+      <div class="list-swap" id="cls-list"></div>
+    </div>
+    <nav class="ios-tabbar" aria-label="Tabs"><a href="#"><duet-icon name="home"></duet-icon>Today</a><a href="#" aria-current="page"><duet-icon name="calendar"></duet-icon>Classes</a><a href="#"><duet-icon name="qr-code"></duet-icon>Check in</a><a href="#"><duet-icon name="user"></duet-icon>You</a></nav>
+  </div></div>
+
+  <!-- 3. Detail -->
+  <div class="phone" data-reveal><div class="phone__screen">
+    <span class="phone__island" aria-hidden="true"></span>
+    <div class="ios-status" aria-hidden="true" style="color:#fff;position:relative;z-index:3"><span>9:41</span><span class="ios-status__r"><duet-icon name="wifi" style="width:17px;height:17px"></duet-icon><i></i></span></div>
+    <div class="ios-scroll">
+      <div class="det-hero">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=75&auto=format" alt="">
+        <div class="ios-nav"><a class="round" href="#" aria-label="Back to classes"><duet-icon name="chevron-left"></duet-icon></a><button class="round" type="button" aria-label="Share class"><duet-icon name="share" style="width:18px;height:18px"></duet-icon></button></div>
+        <div class="det-hero__t"><small>Sat 29 Nov · 19:30–20:45</small><h2>Bouldering Basics</h2></div>
+      </div>
+      <div class="facts3"><div><b>14/14</b><small>Booked</small></div><div><b>3</b><small>Waiting</small></div><div><b>75m</b><small>Length</small></div></div>
+      <div class="ios-head">With</div>
+      <div class="ios-group"><div class="ios-row"><span class="avatar" style="--s:40px;--av:#f5d68a">LS</span><span class="grow">Lena Shaw<small>Route setter · 6 years coaching</small></span></div></div>
+      <div class="ios-head">About</div>
+      <div class="ios-group"><div class="ios-row"><span class="grow" style="font-size:15px;line-height:21px;color:var(--fg-2)">Footwork, falling safely and reading problems. Shoes and chalk included. No experience needed.</span></div></div>
+    </div>
+    <div class="ios-sheet">
+      <button class="ios-btn join" type="button" id="join">Join waitlist · uses 1 visit</button>
+      <p style="margin-top:10px;text-align:center;font-size:13px;color:var(--fg-3)" id="join-note">We hold a spot for 30 min if one opens</p>
+    </div>
+  </div></div>
+
+  <!-- 4. Booked -->
+  <div class="phone" data-reveal><div class="phone__screen">
+    <span class="phone__island" aria-hidden="true"></span>
+    <div class="ios-status" aria-hidden="true"><span>9:41</span><span class="ios-status__r"><duet-icon name="wifi" style="width:17px;height:17px"></duet-icon><i></i></span></div>
+    <div class="ios-nav"><span></span><a href="#">Done</a></div>
+    <div class="done">
+      <span class="done__check"><duet-icon name="check"></duet-icon></span>
+      <h2>You got the spot</h2>
+      <p>Elif cancelled, so it's yours. See you on the wall.</p>
+      <div class="ticket"><div><span>Class</span>Bouldering Basics</div><div><span>When</span>Sat 29 · 19:30</div><div><span>Visits left</span>3 of 10</div></div>
+    </div>
+    <div class="ios-sheet" style="box-shadow:none;background:transparent"><button class="ios-btn" type="button"><duet-icon name="calendar-plus" style="width:20px;height:20px"></duet-icon>Add to Calendar</button></div>
+  </div></div>
+
+  <!-- 5. You (dark) -->
+  <div class="phone" data-theme="dark" style="color-scheme:dark" data-reveal><div class="phone__screen" style="--fg:#f5f5f7;--fg-2:#d8d8dc;--fg-3:#a1a1a8;--fg-4:#5b5b60">
+    <span class="phone__island" aria-hidden="true"></span>
+    <div class="ios-status" aria-hidden="true"><span>9:41</span><span class="ios-status__r"><duet-icon name="wifi" style="width:17px;height:17px"></duet-icon><i></i></span></div>
+    <div class="ios-scroll">
+      <div class="ios-nav"><span></span><a href="#">Edit</a></div>
+      <h2 class="ios-title">You</h2>
+      <div class="ios-group"><div class="ios-row" style="padding:12px 16px"><span class="avatar avatar--xl" style="--av:#c7e7f7">PN</span><span class="grow"><b style="font-size:18px;letter-spacing:-0.02em">Priya Nair</b><small>Member since March 2023 · 214 visits</small></span></div></div>
+      <div class="ios-head">Pass</div>
+      <div class="ios-group">
+        <div class="ios-row ios-row--icon"><span class="ios-ic" style="--c:#5b5bd6"><duet-icon name="ticket"></duet-icon></span><span class="grow">10-visit pass</span><span class="val">4 left</span><duet-icon class="chev" name="chevron-right"></duet-icon></div>
+        <div class="ios-row ios-row--icon"><span class="ios-ic" style="--c:#178048"><duet-icon name="file-check"></duet-icon></span><span class="grow">Waiver</span><span class="val">Signed</span><duet-icon class="chev" name="chevron-right"></duet-icon></div>
+      </div>
+      <div class="ios-head">Notifications</div>
+      <div class="ios-group">
+        <div class="ios-row"><span class="grow">Waitlist spot opens</span><label class="switch"><span class="sr">Waitlist spot opens</span><input type="checkbox" checked></label></div>
+        <div class="ios-row"><span class="grow">Class reminder</span><span class="val">2 hours before</span><duet-icon class="chev" name="chevron-right"></duet-icon></div>
+      </div>
+      <p class="ios-foot">We text you if you don't open a waitlist push within 10 minutes.</p>
+    </div>
+    <nav class="ios-tabbar" aria-label="Tabs"><a href="#"><duet-icon name="home"></duet-icon>Today</a><a href="#"><duet-icon name="calendar"></duet-icon>Classes</a><a href="#"><duet-icon name="qr-code"></duet-icon>Check in</a><a href="#" aria-current="page"><duet-icon name="user"></duet-icon>You</a></nav>
+  </div></div>
+</main>
+<script>
+  const DAYS = [
+    [['17:00', '60m', 'Youth Squad', 'Arjun · Ages 10–14', '<span class="spots spots--low">1 left</span>', '#c4541c'], ['18:00', '90m', 'Lead Climbing 101', 'Maya · Ropes hall', '<span class="booked"><duet-icon name="check"></duet-icon>Booked</span>', '#5b5bd6'], ['19:30', '75m', 'Bouldering Basics', 'Lena · The Cave', '<span class="spots">Waitlist · 3</span>', '#2f6fd6'], ['20:30', '45m', 'Mobility', 'Jonah · Studio', '<span class="spots">6 left</span>', '#178048']],
+    [['07:00', '60m', 'Early Bouldering', 'Jonah · The Cave', '<span class="spots">3 left</span>', '#2f6fd6'], ['12:30', '45m', 'Lunchtime Lead', 'Maya · Ropes hall', '<span class="spots">5 left</span>', '#5b5bd6'], ['18:30', '90m', 'Technique Lab', 'Lena · Board room', '<span class="spots spots--low">2 left</span>', '#c4541c']],
+    [['09:00', '2h', 'Outdoor Prep', 'Dan · Meet at the desk', '<span class="spots">8 left</span>', '#178048'], ['11:00', '60m', 'Kids Club', 'Arjun · Ages 6–9', '<span class="spots">Full</span>', '#c4541c'], ['19:30', '75m', 'Bouldering Basics', 'Lena · The Cave', '<span class="spots">Waitlist · 3</span>', '#2f6fd6']],
+  ];
+  const list = document.getElementById('cls-list');
+  const paint = (d) => { list.innerHTML = DAYS[d].map(([t, l, n, w, s, c]) => `<div class="cls"><span class="thumb" style="--c:${c}">${t}<span>${l}</span></span><span><b>${n}</b><small>${w}</small></span>${s}</div>`).join(''); };
+  paint(0);
+  document.getElementById('days').addEventListener('click', (e) => {
+    const b = e.target.closest('.day'); if (!b) return;
+    document.querySelectorAll('#days .day').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    list.classList.add('out'); setTimeout(() => { paint(+b.dataset.d); list.classList.remove('out'); }, 160);
+  });
+  const join = document.getElementById('join');
+  join.addEventListener('click', () => { const on = join.classList.toggle('is-done'); join.innerHTML = on ? '<duet-icon name="check" style="width:20px;height:20px"></duet-icon>You\'re 4th in line' : 'Join waitlist · uses 1 visit'; document.getElementById('join-note').textContent = on ? 'Tap again to leave the waitlist' : 'We hold a spot for 30 min if one opens'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent UI designs</title>
+<meta name="aui:kind" content="page">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../foundation/core.css">
+<script src="../packages/icons/dist/duet.global.js"></script>
+<script src="../foundation/core.js" defer></script>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding: 40px 0 120px; }
+  .item { display: grid; gap: 12px; }
+  .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-lg); background: var(--bg-1); box-shadow: 0 0 0 1px var(--line), var(--shadow-1); }
+  .shot iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .shot--phones iframe { width: 1440px; height: 1000px; }
+  .item header { display: flex; align-items: baseline; gap: 12px; }
+  .item h2 { font-size: 14px; font-weight: 500; }
+  .item p { color: var(--fg-3); font-size: 13px; }
+  .item .btn { margin-left: auto; }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="site">
+<header class="site-nav"><div class="wrap site-nav__in"><span class="brand"><span class="brand__mark" aria-hidden="true"></span>Agent UI · designs</span><div class="site-nav__end"><button class="btn btn--ghost btn--icon btn--sm" type="button" data-theme-toggle aria-label="Switch theme" data-keep><duet-icon name="sun-moon"></duet-icon></button></div></div></header>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <h1 class="d-md">Study these, then make your own</h1>
+    <p class="lead">Finished screens on one foundation (<span class="mono">foundation/core.css</span>), each with its own direction and signature written at the top of its file. Read them for craft; never copy a page. Your product gets its own direction (<span class="mono">skill/direction.md</span>). Every component in every state lives in <a href="components.html" style="text-decoration:underline">the components gallery</a>. First-screen rebuilds of all 19 landing references (with real photos) are in <a href="../library/kit/index.html" style="text-decoration:underline">library/kit</a>.</p>
+  </section>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+  const D = [
+    ['app/issues.html', 'Issue tracker', 'Sidebar, grouped rows, detail panel, ⌘K, j/k'],
+    ['app/dashboard.html', 'Dashboard', 'Top tabs, stats, chart, classes table, activity'],
+    ['app/settings.html', 'Settings', 'Row cards, save bar, invite and delete dialogs'],
+    ['app/agent.html', 'Agent workspace', 'Threads, visible steps, approve before acting'],
+    ['web/landing.html', 'Landing page', 'Left hero, the real app as the render, statement sections'],
+    ['web/landing-art.html', 'Landing · art-led', 'Real photo, serif, glass app window, warm paper (Vale)'],
+    ['web/landing-glow.html', 'Landing · dark glow', 'WebGL ember, boxed nav, incident timeline (Sync, Fluxa)'],
+    ['web/landing-prompt.html', 'Landing · prompt-led', 'Light-curtain shader, typing prompt, styles (Dune, goop, Juma)'],
+    ['web/landing-halftone.html', 'Landing · halftone', 'Photo as coloured dots, centred serif, frosted cells (Lala, Moss)'],
+    ['web/pricing.html', 'Pricing', 'Billing toggle, three plans, compare, FAQ'],
+    ['web/portfolio.html', 'Portfolio', 'One column, one size, rows'],
+    ['components.html', 'Components gallery', 'Every component and state, across six directions and three densities'],
+    ['web/travel.html', 'Travel planner', 'Ask bar, photo-card reels, live local time per city (Globi)'],
+    ['web/team.html', 'Remote team tool', 'Watercolour stage, people table with a moving now-line (Daypart)'],
+    ['web/studio.html', 'Studio operations', 'Hairline cell frame, painted stage, pieces that work (FlowPilot)'],
+    ['web/finance.html', 'Personal finance', 'Dark, three phones on an ember glow, score that fills (Finhance)'],
+    ['web/crm.html', 'Service CRM', 'Sky hero, pipeline board, drag a card into Success (Pipewell)'],
+    ['mobile/app.html', 'Mobile app (iOS)', 'Large titles, grouped lists, tab bar, sheet, dark'],
+  ];
+  const g = document.getElementById('grid');
+  g.innerHTML = D.map(([p, n, d]) => `<article class="item"><a class="shot${p.startsWith('mobile') ? ' shot--phones' : ''}" href="${p}" aria-label="Open ${n}"><iframe data-src="${p}" title="${n} preview" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></a><header><h2>${n}</h2><p>${d}</p><a class="btn btn--outline btn--xs" href="${p}">Open<duet-icon class="arrow" name="arrow-right"></duet-icon></a></header></article>`).join('');
+  const fit = () => document.querySelectorAll('.shot iframe').forEach((f) => { f.style.transform = `scale(${f.parentElement.clientWidth / 1440})`; });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: '300px' });
+  document.querySelectorAll('.shot iframe').forEach((f) => io.observe(f));
+  fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

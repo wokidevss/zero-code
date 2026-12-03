@@ -1,0 +1,111 @@
+{
+  "name": "@zero/desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "One desktop home for every coding agent you already have.",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "start": "pnpm --filter @zero/web build && electron .",
+    "dist": "pnpm --filter @zero/web build && electron-builder --publish never",
+    "dist:win": "pnpm --filter @zero/web build && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@e2b/desktop": "^2.5.0",
+    "node-pty": "1.1.0"
+  },
+  "productName": "Zero Code",
+  "author": "wokidevss",
+  "license": "MIT",
+  "homepage": "https://github.com/wokidevss/zero-code",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wokidevss/zero-code.git"
+  },
+  "build": {
+    "appId": "dev.zerocode.desktop",
+    "productName": "Zero Code",
+    "copyright": "Copyright © 2026 wokidevss",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "."
+    },
+    "files": [
+      "*.cjs",
+      "icon.ico",
+      "icon.png",
+      "agents/**/*",
+      "skills-builtin/**/*",
+      "package.json",
+      {
+        "from": "../web/dist",
+        "to": "web",
+        "filter": [
+          "**/*"
+        ]
+      },
+      "!**/*.pdb",
+      "!**/node_modules/node-pty/{src,deps,third_party,scripts,typings}/**",
+      "!**/node_modules/*/{test,tests,docs,example,examples}/**"
+    ],
+    "extraMetadata": {
+      "main": "main.cjs"
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Zero-Code-${version}-${os}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zero Code",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "artifactName": "Zero-Code-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.developer-tools",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Zero-Code-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Development",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "Zero-Code-${version}-linux-${arch}.${ext}",
+      "maintainer": "wokidevss"
+    },
+    "npmRebuild": false,
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}

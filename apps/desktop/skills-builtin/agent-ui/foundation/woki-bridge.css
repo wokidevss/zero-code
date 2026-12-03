@@ -1,0 +1,17 @@
+/* woki-bridge.css — makes library/woki components follow the foundation's tokens and the active direction.
+   Load after core.css (and directions.css) and after library/woki/woki-ui.css:
+     <link rel="stylesheet" href="library/woki/woki-ui.css">
+     <link rel="stylesheet" href="foundation/woki-bridge.css">
+   Then any <div data-woki="id"></div> picks up type, colour, radius and dark mode from your direction. */
+html:root, html[data-theme="dark"], html [data-mode] {
+  --ui-bg: var(--bg-2); --ui-fg: var(--fg); --ui-muted: var(--fg-3); --ui-line: var(--line-2); --ui-soft: var(--bg-3);
+  --ui-ring: var(--accent); --ui-accent: var(--invert); --ui-accent-fg: var(--invert-fg);
+  --ui-danger: var(--red); --ui-ok: var(--green); --ui-warn: var(--yellow); --ui-blue: var(--blue); --ui-r: var(--r);
+  --ui-spring: var(--spring); --ui-out: var(--ease);
+}
+[data-woki] { font-family: var(--font); color: var(--fg); }
+/* layout the woki snippets expect from their host page (the portfolio's .lib-preview) */
+.woki-mounted { display: flex; flex-wrap: wrap; align-items: safe center; justify-content: safe center; align-content: safe center; gap: 14px; color: var(--ui-fg); }
+.woki-mounted > * { min-width: 0; }
+.woki-mounted .stack-v { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.woki-mounted .row-h { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }

@@ -1,0 +1,56 @@
+const { contextBridge, ipcRenderer, webUtils } = require("electron");
+
+const on = (ch) => (cb) => { const h = (_e, ...a) => cb(...a); ipcRenderer.on(ch, h); return () => ipcRenderer.removeListener(ch, h); };
+const call = (ch) => (...a) => ipcRenderer.invoke(ch, ...a);
+
+contextBridge.exposeInMainWorld("zero", {
+  platform: process.platform,
+  setTheme: (theme) => ipcRenderer.send("zero:theme", theme),
+  setPrefs: (p) => ipcRenderer.send("zero:prefs", p),
+  notify: (title, body) => ipcRenderer.send("zero:notify", title, body),
+  openExternal: (url) => ipcRenderer.send("zero:open", url),
+  term: { run: call("term:run"), kill: call("term:kill"), onEvent: on("term:event") },
+  usage: { summary: call("usage:summary") },
+  accounts: { create: call("accounts:create"), remove: call("accounts:remove") },
+  chat: { workspace: call("chat:workspace"), root: call("chat:root") },
+  sessions: { list: call("sessions:list") },
+  connectors: { list: call("connectors:list"), connect: call("connectors:connect"), cancel: call("connectors:cancel"), disconnect: call("connectors:disconnect"), setOn: call("connectors:setOn"), addCustom: call("connectors:addCustom"), removeCustom: call("connectors:removeCustom"), test: call("connectors:test"), onEvent: on("connectors:event") },
+  skills: { list: call("skills:list"), read: call("skills:read"), install: call("skills:install"), enable: call("skills:enable"), remove: call("skills:remove"), pick: call("skills:pick") },
+  browser: { register: call("browser:register"), emulate: call("browser:emulate"), clear: call("browser:clear"), probe: call("browser:probe") },
+  pty: { create: call("pty:create"), write: call("pty:write"), resize: call("pty:resize"), kill: call("pty:kill"), list: call("pty:list"), available: call("pty:available"), onEvent: on("pty:event") },
+  fs: { rename: call("fs:rename"), delete: call("fs:delete"), mkdir: call("fs:mkdir"), reveal: call("fs:reveal"), search: call("fs:search"), pick: call("fs:pick"), pickFiles: call("fs:pickFiles"), allow: call("fs:allow"), list: call("fs:list"), read: call("fs:read"), write: call("fs:write"), url: call("fs:url"), allowFile: call("fs:allowFile"), stat: call("fs:stat"), watch: call("fs:watch"), unwatch: call("fs:unwatch"), onChanged: on("fs:changed"), pathFor: (file) => { try { return webUtils.getPathForFile(file); } catch { return ""; } } },
+  web: { ogImage: call("web:ogimage"), search: call("web:search") },
+  bots: { folder: call("bots:folder"), allow: call("bots:allow") },
+  attachments: { save: call("fs:saveBlob") },
+  setup: { scan: call("setup:scan"), apply: call("setup:apply") },
+  feedback: { add: call("feedback:add"), stats: call("feedback:stats"), review: call("feedback:review"), clear: call("feedback:clear") },
+  telegram: { status: call("telegram:status"), connect: call("telegram:connect"), disconnect: call("telegram:disconnect"), send: call("telegram:send"), onMessage: on("telegram:message"), onStatus: on("telegram:status") },
+  sandbox: { status: call("sandbox:status"), setup: call("sandbox:setup"), start: call("sandbox:start"), stop: call("sandbox:stop"), running: call("sandbox:running"), shot: call("sandbox:shot"), act: call("sandbox:act"), remove: call("sandbox:remove"), home: call("sandbox:home"), onProgress: on("sandbox:progress"), use: call("computer:use"), e2bKey: call("computer:e2bKey") },
+  apps: { list: call("apps:list"), run: call("apps:run"), stop: call("apps:stop"), logs: call("apps:logs"), tree: call("apps:tree"), history: call("apps:history"), data: call("apps:data"), export: call("apps:export"), remove: call("apps:remove"), window: call("apps:window") },
+  agents: {
+    detect: call("agents:detect"), auth: call("agents:auth"), login: call("agents:login"), install: call("agents:install"), run: call("agents:run"), title: call("agents:title"), text: call("agents:text"), stop: call("agents:stop"), answer: call("agents:answer"), classify: call("agents:classify"), sorters: call("agents:sorters"), sorterWarm: call("agents:sorterWarm"), sessions: call("agents:sessions"),
+    onEvent: (cb) => { const h = (_e, runId, ev) => cb(runId, ev); ipcRenderer.on("agents:event", h); return () => ipcRenderer.removeListener("agents:event", h); },
+    onQuestion: on("zero:question"), onMessage: on("zero:session-message"), onMemory: on("zero:memory"),
+  },
+  keys: { set: call("keys:set"), status: call("keys:status") },
+  github: {
+    status: call("gh:status"), login: call("gh:login"), cancel: call("gh:cancel"), logout: call("gh:logout"), setupGit: call("gh:setupGit"), repos: call("gh:repos"), clone: call("gh:clone"),
+    repoView: call("gh:repoView"), prs: call("gh:prs"), prView: call("gh:prView"), issues: call("gh:issues"), runs: call("gh:runs"),
+    prCreate: call("gh:prCreate"), prMerge: call("gh:prMerge"), prCheckout: call("gh:prCheckout"), createRepo: call("gh:createRepo"), onEvent: on("gh:event"),
+  },
+  ssh: { hosts: call("ssh:hosts"), test: call("ssh:test") },
+  deploy: { auth: call("deploy:auth"), status: call("deploy:status"), login: call("deploy:login"), onEvent: on("deploy:event") },
+  login: { start: call("login:start"), code: call("login:code"), cancel: call("login:cancel"), onEvent: on("login:event") },
+  setAuthMethod: call("agents:method"),
+  genImage: call("gen:image"),
+  onRequest: on("zero:request"),
+  respond: call("zero:respond"),
+  memory: { list: call("memory:list"), add: call("memory:add"), remove: call("memory:remove"), update: call("memory:update") },
+  git: {
+    status: call("git:status"), remote: call("git:remote"), branches: call("git:branches"), diff: call("git:diff"), log: call("git:log"), commit: call("git:commit"),
+    checkout: call("git:checkout"), push: call("git:push"), init: call("git:init"), worktree: call("git:worktree"),
+    graph: call("git:graph"), worktrees: call("git:worktrees"), compare: call("git:compare"), merge: call("git:merge"), deleteBranch: call("git:deleteBranch"),
+    removeWorktree: call("git:removeWorktree"), fetch: call("git:fetch"), pull: call("git:pull"), defaultBranch: call("git:defaultBranch"),
+    identity: call("git:identity"), setIdentity: call("git:setIdentity"),
+  },
+});

@@ -1,0 +1,2 @@
+Fluent UI System Icons (Fluent Color), Copyright (c) 2020 Microsoft Corporation, MIT License.
+https://github.com/microsoft/fluentui-system-icons

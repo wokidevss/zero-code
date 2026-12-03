@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay — on-call that writes the timeline for you</title>
+<meta name="description" content="Relay pages the right engineer, pulls the graphs and deploys into one timeline, and drafts the postmortem before you've closed the laptop.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Dark glow variant (references: sync, fluxa). One warm light source, everything else monochrome. Always dark. */
+  :root { --accent: #f0743a; --accent-hover: #f48653; }
+  .glow-hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .glow-hero .bg-layer canvas { opacity: .95; }
+  .glow-hero .bg-layer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg) 0%, transparent 40%); }
+  .boxnav { display: flex; justify-content: center; padding-top: 24px; position: relative; z-index: 5; }
+  .boxnav__in { display: flex; align-items: stretch; height: 52px; border: 1px solid var(--line-2); background: rgba(14, 14, 16, .6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 12px; overflow: hidden; }
+  .boxnav__in > * { display: flex; align-items: center; padding: 0 18px; font-size: 14px; color: var(--fg-3); transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+  .boxnav__in > * + * { border-left: 1px solid var(--line); }
+  .boxnav__in .brand { color: var(--fg); padding-inline: 20px; }
+  @media (hover: hover) and (pointer: fine) { .boxnav__in a:not(.brand):hover { color: var(--fg); background: var(--hover); } }
+  .boxnav__in .cta { color: #fff; background: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .glow-body { flex: 1; display: grid; justify-items: center; align-content: start; text-align: center; padding: clamp(110px, 18vh, 190px) 20px 0; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 6px 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); background: rgba(255, 255, 255, .03); color: var(--fg-2); font-size: 13px; margin-bottom: 28px; }
+  .pill span { color: var(--accent); }
+  .pill b { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: var(--fg); font-weight: 500; font-size: 12px; }
+  .glow-body h1 { font: 510 clamp(46px, 6.4vw, 96px)/.98 var(--font-display); letter-spacing: -0.05em; max-width: 13ch; }
+  .glow-body .lead { margin: 22px auto 0; max-width: 50ch; color: var(--fg-2); }
+  .btn--ember { background: linear-gradient(180deg, #f6874f, #e2602a); color: #1a0b04; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 30px -10px rgba(240, 116, 58, .8); }
+  @media (hover: hover) and (pointer: fine) { .btn--ember:hover { filter: brightness(1.08); } }
+  .glow-logos { margin-top: auto; padding: 48px 0 40px; }
+  .glow-logos .marquee__track span { color: rgba(255, 225, 200, .55); font: 600 19px/1 var(--font); letter-spacing: -0.03em; }
+  /* incident timeline fragment */
+  .inc { width: min(880px, 100%); margin: 0 auto; border-radius: 16px; background: rgba(16, 16, 18, .9); box-shadow: 0 0 0 1px var(--line-2), 0 40px 100px -40px rgba(240, 116, 58, .35); overflow: hidden; text-align: left; }
+  .inc header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .inc header b { font-weight: 500; }
+  .sev { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: rgba(235, 87, 87, .16); color: #ff8f8f; font: 600 11.5px/1 var(--font-mono); letter-spacing: .04em; }
+  .inc ol { position: relative; padding: 8px 18px 16px 18px; }
+  .inc ol::before { content: ""; position: absolute; left: 88px; top: 18px; bottom: 22px; width: 1px; background: var(--line-2); }
+  .inc li { display: grid; grid-template-columns: 58px 22px 1fr; gap: 10px; align-items: start; padding: 10px 0; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); }
+  .inc time { font: 400 12px/20px var(--font-mono); color: var(--fg-3); font-variant-numeric: tabular-nums; }
+  .inc .node { position: relative; z-index: 1; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-3); box-shadow: 0 0 0 4px rgba(16, 16, 18, .9); color: var(--fg-3); }
+  .inc .node duet-icon { width: 12px; height: 12px; }
+  .inc .node--hot { background: rgba(240, 116, 58, .2); color: var(--accent); }
+  .inc .node--ok { background: rgba(76, 183, 130, .18); color: var(--green); }
+  .inc li b { color: var(--fg); font-weight: 500; }
+  .spark { display: flex; align-items: flex-end; gap: 2px; height: 34px; margin-top: 8px; }
+  .spark i { flex: 1; max-width: 6px; height: var(--v); border-radius: 1px; background: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .spark i.ok { background: rgba(255, 255, 255, .22); }
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 48px; }
+  .tile { position: relative; padding: 24px; min-height: 240px; border-radius: 16px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .tile h3 { font-size: 15px; font-weight: 500; }
+  .tile p { color: var(--fg-3); font-size: 13.5px; line-height: 1.55; }
+  .tile .big { margin-top: auto; font: 510 44px/1 var(--font-display); letter-spacing: -0.04em; }
+  .tile--wide { grid-column: span 2; }
+  .fu { margin-top: auto; display: grid; gap: 2px; }
+  .fu li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--bg-3); font-size: 13px; }
+  .fu .mono { margin-left: auto; color: var(--fg-3); font-size: 12px; }
+  .who { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .who > span { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 4px; border-radius: 999px; background: var(--bg-3); font-size: 12.5px; }
+  .glow-end { position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(100px, 16vh, 180px); padding: clamp(110px, 18vh, 200px) 20px; text-align: center; }
+  .glow-end h2 { font: 510 clamp(40px, 5vw, 72px)/1 var(--font-display); letter-spacing: -0.045em; max-width: 14ch; margin: 0 auto; }
+  @media (max-width: 899px) { .pill { min-height: 44px; } .boxnav__in > a:not(.brand):not(.cta) { display: none; } .bento { grid-template-columns: 1fr; } .tile--wide { grid-column: auto; } .inc li { grid-template-columns: 48px 22px 1fr; } .inc ol::before { left: 76px; } }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="glow-hero">
+    <div class="bg-layer grain" style="--grain:.18"><canvas data-shader="ember" data-colors="#0c0b0b,#3a1308,#c2521c,#ffc174" data-speed=".8" aria-hidden="true"></canvas></div>
+    <nav class="boxnav" aria-label="Main"><div class="boxnav__in"><a class="brand" href="#"><span class="brand__mark" aria-hidden="true"></span>Relay</a><a href="#timeline">Product</a><a href="#who">Integrations</a><a href="#">Pricing</a><a href="#">Docs</a><a class="cta" href="#">Start free</a></div></nav>
+    <div class="glow-body">
+      <a class="pill" href="#timeline"><span>●</span>Postmortems now write themselves<b>See how</b></a>
+      <h1 data-split>On-call that writes the timeline for you</h1>
+      <p class="lead">Relay pages the right engineer, pulls the graphs, deploys and Slack threads into one timeline, and drafts the postmortem before you've closed the laptop.</p>
+      <div class="hero__actions" style="justify-content:center"><a class="btn btn--xl btn--ember shine" href="#" data-magnetic=".15">Start free<duet-icon class="arrow" name="arrow-right"></duet-icon></a><a class="btn btn--xl btn--outline" href="#">Book a demo</a></div>
+    </div>
+    <div class="glow-logos" aria-label="Integrations"><div class="marquee" style="--dur:30s"><div class="marquee__track"><span>Datadog</span><span>PagerDuty import</span><span>Grafana</span><span>Sentry</span><span>GitHub</span><span>Slack</span><span>Linear</span><span>AWS CloudWatch</span></div></div></div>
+  </section>
+
+  <section class="section wrap" id="timeline" aria-labelledby="s1" data-reveal>
+    <div class="section__head" data-reveal-item><h2 class="d-md" id="s1">One timeline, built while you fix it</h2><p>Every page, graph, deploy and message lands in order, with who did what. When it's over, the postmortem draft is already in the doc.</p></div>
+    <div class="frame" data-reveal-item style="padding:clamp(20px,4vw,48px);background:radial-gradient(80% 70% at 50% 0%,rgba(240,116,58,.14),transparent 70%),var(--bg-1)">
+      <article class="inc" aria-label="Incident INC-482">
+        <header><span class="sev">SEV-2</span><b>INC-482 · Checkout p95 above 2s</b><span class="badge badge--green" style="margin-left:auto"><span class="dot"></span>Resolved in 23 min</span></header>
+        <ol>
+          <li><time>14:02</time><span class="node node--hot"><duet-icon name="bell"></duet-icon></span><span><b>Alert fired</b> · checkout-api p95 2.4s for 5 min<span class="spark" aria-hidden="true"><i class="ok" style="--v:30%"></i><i class="ok" style="--v:34%"></i><i class="ok" style="--v:28%"></i><i class="ok" style="--v:31%"></i><i style="--v:60%"></i><i style="--v:82%"></i><i style="--v:100%"></i><i style="--v:94%"></i><i style="--v:88%"></i><i style="--v:70%"></i><i class="ok" style="--v:36%"></i><i class="ok" style="--v:30%"></i></span></span></li>
+          <li><time>14:03</time><span class="node"><duet-icon name="user"></duet-icon></span><span><b>Paged Priya Nair</b> (payments on-call) · acknowledged in 48s</span></li>
+          <li><time>14:05</time><span class="node"><duet-icon name="code"></duet-icon></span><span><b>Relay linked deploy #3141</b> · "batch tax lookups" shipped 14:00 by Dan O.</span></li>
+          <li><time>14:19</time><span class="node"><duet-icon name="arrow-reload"></duet-icon></span><span><b>Priya rolled back #3141</b> · p95 back to 640ms by 14:24</span></li>
+          <li><time>14:25</time><span class="node node--ok"><duet-icon name="file-text"></duet-icon></span><span><b>Postmortem drafted</b> · cause, impact (1,204 slow checkouts), 3 follow-ups</span></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="who" aria-labelledby="s2" data-reveal>
+    <div class="section__head" data-reveal-item><h2 class="d-md" id="s2">The right person, the first time</h2><p>Relay reads ownership from your code and service catalog, so the page goes to whoever touched it last — not the whole channel.</p></div>
+    <div class="bento">
+      <div class="tile tile--wide" data-spotlight data-reveal-item><h3>Ownership from your code</h3><p>CODEOWNERS, service catalog and recent deploys decide who gets paged. Override it per service when you need to.</p><div class="who"><span><span class="avatar avatar--md" style="--av:#c7e7f7">PN</span>payments · Priya</span><span><span class="avatar avatar--md" style="--av:#f8c7a6">DO</span>checkout-api · Dan</span><span><span class="avatar avatar--md" style="--av:#d9f0c4">MW</span>search · Mia</span></div></div>
+      <div class="tile" data-spotlight data-reveal-item><h3>Time to acknowledge</h3><p>Median across your team last 30 days.</p><span class="big" data-count>48s</span></div>
+      <div class="tile" data-spotlight data-reveal-item><h3>Quiet hours</h3><p>Low-severity alerts wait until 8am and arrive as one digest.</p><span class="big">08:00</span></div>
+      <div class="tile tile--wide" data-spotlight data-reveal-item><h3>Postmortems people read</h3><p>One page: what broke, who noticed, what fixed it, and follow-ups filed as issues. Edit it, don't write it.</p>
+        <ul class="fu"><li><span class="status status--todo"></span>Load-test tax lookups before batching<span class="mono">ENG-902</span></li><li><span class="status status--started"></span>Alert on p95 per region, not global<span class="mono">ENG-903</span></li><li><span class="status status--done"></span>Add rollback button to deploy bot<span class="mono">ENG-904</span></li></ul></div>
+    </div>
+  </section>
+
+  <section class="glow-end" aria-labelledby="s3">
+    <div class="bg-layer"><canvas data-shader="ember" data-colors="#0b0a0a,#2a0f07,#a8441a,#ffb067" data-speed=".6" data-seed="60" aria-hidden="true"></canvas></div>
+    <h2 id="s3" data-reveal>Sleep through the next 3am page</h2>
+    <div class="hero__actions" style="justify-content:center"><a class="btn btn--xl btn--ember" href="#">Start free<duet-icon class="arrow" name="arrow-right"></duet-icon></a></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><a class="brand" href="#"><span class="brand__mark" aria-hidden="true"></span>Relay</a><span>SOC 2 Type II · EU and US data regions</span></div></footer>
+</body>
+</html>

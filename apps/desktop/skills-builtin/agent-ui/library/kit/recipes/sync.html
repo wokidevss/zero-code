@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-kit="sync">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-bg--ember { background: radial-gradient(26% 22% at 50% 102%, rgba(246, 176, 64, .9), transparent 100%), radial-gradient(90% 80% at 50% 120%, #e58a26 0, #d0601c 20%, #a83c16 36%, #6a220e 52%, rgba(48, 16, 8, .7) 66%, transparent 80%), #111; filter: blur(16px); transform: scale(1.06); }
+.k-nav--boxed { padding-top: calc(var(--u) * 22) !important; }
+.k-nav--boxed .k-nav__box { background: #232323; border-color: rgba(255, 255, 255, .07); }
+.k-nav--boxed .k-logo { padding: 0 calc(var(--u) * 12); --k-logo-size: calc(var(--u) * 15) !important; }
+.k-nav--boxed .k-nav__links { padding: 0 calc(var(--u) * 4); }
+.k-nav--boxed .k-nav__link { height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 11); font-size: calc(var(--u) * 12); }
+.k-nav--boxed .k-nav__pill { height: calc(var(--u) * 32); }
+.k-hero__body { padding-top: calc(var(--u) * 170) !important; }
+.k-display { letter-spacing: -0.045em; line-height: .98; }
+.k-ann--outline { font-size: calc(var(--u) * 10) !important; padding: calc(var(--u) * 4) calc(var(--u) * 8); }
+.k-hero .k-sub { font-size: calc(var(--u) * 13.5) !important; color: #a8a8a8; max-width: 52ch; line-height: 1.45; }
+.k-hero .k-btn--lg { --h: calc(var(--u) * 34); font-size: calc(var(--u) * 12.5); padding: 0 calc(var(--u) * 18); background: #4b2f25; }
+.k-logos--inline { gap: calc(var(--u) * 22) !important; }
+.k-logos--inline .k-logos__item { font-size: calc(var(--u) * 11.5); min-height: 0; --k-logo-strip-ink: rgba(255, 225, 200, .62); }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: near-black page with an ember glow rising from the bottom, one boxed nav bar centred, tight grotesk headline, square translucent CTA.
+     Measurements and notes: vault/references/landing-2026/sync/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header k-header--abs">
+  <nav class="k-nav k-nav--boxed k-wrap" aria-label="Main" style="padding-top:calc(var(--u) * 19.4)">
+    <div class="k-nav__box">
+      <a class="k-logo" href="#" style="--k-mark:#ddd"><span class="k-mark k-mark--dots"></span>Sync</a>
+      <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#">Platform</a></li><li><a class="k-nav__link" href="#">AI Agents</a></li><li><a class="k-nav__link" href="#">Workflows</a></li><li><a class="k-nav__link" href="#">Pricing</a></li></ul>
+      <button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button>
+    </div>
+  </nav>
+</header>
+<div class="k-sheet k-sheet--dark" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo"><span class="k-mark k-mark--dots"></span>Sync</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">Platform</a><a href="#">AI Agents</a><a href="#">Workflows</a><a href="#">Pricing</a>
+  <a class="k-btn k-btn--square k-btn--block" style="background:#7a3e26" href="#">Request a demo</a>
+</div>
+<main id="main">
+  <section class="k-hero k-hero--center k-hero--screen">
+    <div class="k-hero__bg" data-visual><div class="k-bg k-bg--ember k-bg--grain" style="--k-grain:.25"></div></div>
+    <div class="k-hero__body">
+      <div class="k-stack k-wrap">
+        <a class="k-ann k-ann--outline k-rise" href="#" style="font-size:calc(var(--u) * 10.4)">Your Company's AI Operating Layer <span class="k-ann__link">Learn more</span></a>
+        <h1 class="k-display k-rise" style="--i:1">Make Every Workflow<br>Smarter With AI</h1>
+        <p class="k-sub k-rise" style="--i:2;max-width:56ch;font-size:clamp(calc(var(--u) * 11.8),1.6vw,calc(var(--u) * 16))">Sync connects your tools, conversations, docs, and workflows into one AI-powered system, helping your team think, and execute faster.</p>
+        <div class="k-actions k-rise" style="--i:3"><a class="k-btn k-btn--square k-btn--lg" href="#">Request a demo<duet-icon class="k-arrow" name="arrow-right"></duet-icon></a></div>
+      </div>
+      <div style="margin-top:auto;width:100%"><div class="k-logos k-logos--inline " style="--k-logo-strip-ink:rgba(255,220,190,.7);padding-bottom:calc(var(--u) * 33.3)" aria-label="Customers"><span class="k-logos__item k-wm--light">Y Combinator</span><span class="k-logos__item k-wm--light">Smok Ventures</span><span class="k-logos__item k-wm--geo">stripe</span><span class="k-logos__item k-wm--light">Google</span><span class="k-logos__item k-wm--light">Thought Machine</span></div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

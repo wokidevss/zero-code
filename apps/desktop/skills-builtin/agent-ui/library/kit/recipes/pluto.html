@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-kit="pluto">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluto — recipe</title>
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Silkscreen&family=VT323&family=Nunito:wght@800&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="../kit.css"><style>
+.k-hero--image-top .k-hero__media { height: calc(var(--u) * 340); }
+.k-hero--image-top .k-hero__media::after { inset: 55% 0 0 0; }
+.k-hero--image-top .k-hero__media::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(#2a62cc 0, rgba(42, 98, 204, .85) 14%, rgba(42, 98, 204, .25) 34%, transparent 50%); }
+.k-hero--image-top .k-hero__media img { filter: saturate(1.2) contrast(1.08) hue-rotate(-6deg) !important; }
+.k-nav { min-height: calc(var(--u) * 46); padding-block: 0; }
+.k-nav__link { font-size: calc(var(--u) * 9) !important; height: calc(var(--u) * 22); padding: 0 calc(var(--u) * 8); }
+.k-nav .k-btn--sm { --h: calc(var(--u) * 23); font-size: calc(var(--u) * 9); padding: 0 calc(var(--u) * 11); }
+.k-logo { --k-logo-size: calc(var(--u) * 16) !important; }
+.k-hero--image-top .k-stack { margin-top: calc(var(--u) * -8); --k-stack-gap: calc(var(--u) * 10); padding-bottom: calc(var(--u) * 60); }
+.k-backed { font-size: calc(var(--u) * 11); } .k-backed__yc { width: calc(var(--u) * 15); height: calc(var(--u) * 15); font-size: calc(var(--u) * 10); }
+.k-display { font-size: calc(var(--u) * 29); font-weight: 500; letter-spacing: -0.02em; }
+.k-hero .k-sub { font-size: calc(var(--u) * 10.5); line-height: 1.45; color: #2a2a2a; max-width: 64ch; }
+.k-btn--gradient.k-btn--lg { --h: calc(var(--u) * 32); font-size: calc(var(--u) * 11); padding: 0 calc(var(--u) * 29) !important; margin-top: calc(var(--u) * 16); }
+</style>
+<script src="../../../packages/icons/dist/duet.global.js"></script>
+<script src="../kit.js" defer></script>
+<script src="../../../foundation/motion.js" defer></script>
+</head>
+<!-- Recipe: painted canyon band on top that fades into white, centre-logo nav over the sky, "backed by" line, compact sans headline, gradient pill.
+     Measurements and notes: vault/references/landing-2026/pluto/reference.md -->
+<body class="k-page">
+<a class="k-skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="k-hero k-hero--image-top">
+    <div class="k-hero__media" data-visual>
+      <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=2000&q=80&auto=format" alt="" crossorigin="anonymous" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(1.15) contrast(1.05)">
+      <header class="k-header" style="position:relative;z-index:3">
+        <nav class="k-nav k-nav--center k-nav--rule k-wrap" aria-label="Main" style="--k-nav-ink:#fff;--k-nav-hover:rgba(255,255,255,.14);--k-menu-bg:rgba(255,255,255,.2)">
+          <ul class="k-nav__links" data-k-slide><li><a class="k-nav__link" href="#" style="font-size:calc(var(--u) * 10.4)">How it works</a></li><li><a class="k-nav__link" href="#" style="font-size:calc(var(--u) * 10.4)">Stories</a></li><li><a class="k-nav__link" href="#" style="font-size:calc(var(--u) * 10.4)">For Companies</a></li></ul>
+          <a class="k-logo" href="#" style="--k-logo-ink:#fff;--k-mark:#fff;--k-logo-size:calc(var(--u) * 19.4)"><span class="k-mark k-mark--star"></span>pluto</a>
+          <div class="k-nav__actions"><a class="k-btn k-btn--glass-dark k-btn--pill k-btn--sm" href="#" data-allow="backdrop">Sign in</a><a class="k-btn k-btn--white k-btn--pill k-btn--sm" href="#">Sign Up</a><button class="k-menu-btn" data-k-menu="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+        </nav>
+      </header>
+    </div>
+    <div class="k-stack k-wrap" style="--k-stack-gap:calc(var(--u) * 16.7)">
+      <span class="k-backed k-rise">Backed by <span class="k-backed__yc" aria-hidden="true">Y</span><span class="k-backed__name">Combinator</span></span>
+      <h1 class="k-display k-rise" style="--i:1">Your career needs an agent.</h1>
+      <p class="k-sub k-rise" style="--i:2;max-width:54ch">Pluto is an AI voice agent that learns your story in 10 minutes and makes you discoverable to the right people and AI agents.</p>
+      <div class="k-actions k-rise" style="--i:3"><a class="k-btn k-btn--gradient k-btn--pill k-btn--lg" href="#" style="padding:0 calc(var(--u) * 36.1)">Sign up</a></div>
+    </div>
+  </section>
+</main>
+<div class="k-sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="k-sheet__top"><span class="k-logo"><span class="k-mark k-mark--star"></span>pluto</span><button class="k-iconbtn k-iconbtn--sm" data-k-close aria-label="Close menu"><duet-icon name="close"></duet-icon></button></div>
+  <a href="#">How it works</a><a href="#">Stories</a><a href="#">For Companies</a><a href="#">Sign in</a>
+  <a class="k-btn k-btn--gradient k-btn--pill k-btn--block" href="#">Sign up</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>hold to delete · woki components</title>
+<!-- hold to delete: a destructive button you can't trigger by accident. the fill shows progress, letting go cancels,
+     and keyboard users hold enter or space. plain html/css/js, no dependencies. light + dark via [data-mode]. by woki — free to use. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap" />
+<style>
+  :root { --bg:#fcfcfc; --text:#1f1f1f; --muted:#6f6f6f; --line:#ececec; --red:#c62828; --red-soft:#fdecec; --font:"Inter",system-ui,sans-serif; }
+  [data-mode="dark"] { --bg:#0e0e0f; --text:#ededed; --muted:#9b9b9b; --line:#2a2a2d; --red:#ff7b7b; --red-soft:#2a1717; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; align-content:center; gap:14px; padding:24px; background:var(--bg); color:var(--text); font:15px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+  .del { position:relative; overflow:hidden; isolation:isolate; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:0; border-radius:999px;
+    background:var(--red-soft); color:var(--red); font:inherit; font-weight:500; cursor:pointer; user-select:none; touch-action:manipulation; transition:transform .15s cubic-bezier(.2,.8,.2,1); }
+  .del::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--red); clip-path:inset(0 100% 0 0); transition:clip-path .3s cubic-bezier(.2,.8,.2,1); }
+  .del.holding { transform:scale(.97); color:var(--bg); }
+  .del.holding::before { clip-path:inset(0 0 0 0); transition:clip-path 1.4s linear; }
+  .del.done { color:var(--bg); }
+  .del.done::before { clip-path:inset(0 0 0 0); }
+  .del:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  .del svg { width:16px; height:16px; }
+  .hint { margin:0; font-size:13px; color:var(--muted); min-height:1.5em; text-align:center; }
+  @media (prefers-reduced-motion: reduce) { .del.holding::before { transition:clip-path 1.4s steps(4); } }
+</style>
+</head>
+<body>
+  <button class="del" type="button">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.7 8.5h6.6l.7-8.5"/></svg>
+    <span>hold to delete project</span>
+  </button>
+  <p class="hint" aria-live="polite">press and hold. let go to cancel.</p>
+<script>
+(() => {
+  const b = document.querySelector('.del'), label = b.querySelector('span'), hint = document.querySelector('.hint');
+  let t = 0;
+  const start = (e) => {
+    if (b.classList.contains('done')) return;
+    if (e.type === 'keydown') { if (e.repeat || !['Enter', ' '].includes(e.key)) return; e.preventDefault(); }
+    b.classList.add('holding'); hint.textContent = 'keep holding…';
+    t = setTimeout(() => { b.classList.remove('holding'); b.classList.add('done'); label.textContent = 'deleted'; hint.textContent = 'gone. (it resets in a moment)'; navigator.vibrate && navigator.vibrate(15);
+      setTimeout(() => { b.classList.remove('done'); label.textContent = 'hold to delete project'; hint.textContent = 'press and hold. let go to cancel.'; }, 2200); }, 1400);
+  };
+  const stop = () => { if (!b.classList.contains('holding')) return; clearTimeout(t); b.classList.remove('holding'); hint.textContent = 'cancelled. nothing was deleted.'; };
+  b.addEventListener('pointerdown', start); b.addEventListener('keydown', start);
+  ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach((ev) => b.addEventListener(ev, stop));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  const mode = new URLSearchParams(location.search).get('mode'); if (mode) document.documentElement.dataset.mode = mode;
+  addEventListener('message', (e) => { if (e.data && e.data.woki === 'mode') document.documentElement.dataset.mode = e.data.mode; });
+})();
+</script>
+</body>
+</html>

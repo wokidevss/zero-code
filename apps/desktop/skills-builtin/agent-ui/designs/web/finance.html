@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-direction="finhance" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finhance — personal finance simplified</title>
+<meta name="description" content="See where you overspend, where you stand across income, expenses and assets, and turn goals into monthly contributions.">
+<meta name="aui:kind" content="landing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Instrument+Serif&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../foundation/core.css">
+<link rel="stylesheet" href="../../foundation/motion.css">
+<script src="../../packages/icons/dist/duet.global.js"></script>
+<script src="../../foundation/core.js" defer></script>
+<script src="../../foundation/motion.js" defer></script>
+<style>
+  /* Direction — Finhance: encouraging, clear, a little playful / never: bank.
+     Dark-first, light display weight (400) that lets the numbers be the loud thing, category colours as glossy
+     tiles, one electric blue for the main action, an ember-and-teal light behind the product.
+     Signature: the Finance Health score counts up while its pixel ring fills, in the hero and in the app. */
+  :root[data-direction="finhance"] {
+    --weight-display: 400; --track-display: -0.04em;
+    --accent: #1f7bff; --accent-hover: #3a8cff; --accent-fg: #fff;
+    --r-sm: 999px; --r: 14px; --r-lg: 22px; --r-xl: 30px;
+  }
+  :root[data-direction="finhance"][data-theme="dark"] { --bg: #000; --bg-1: #0a0a0b; --bg-2: #111113; --bg-3: #1b1b1e; --bg-4: #26262a; --fg: #f5f5f7; --fg-2: #cfcfd4; --fg-3: #94949c; --fg-4: #5e5e66; --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.14); --invert: #fff; --invert-fg: #000; }
+  :root[data-direction="finhance"]:not([data-theme="dark"]) { --bg: #fafafa; --bg-1: #f1f1f3; }
+  body { overflow-x: clip; }
+  .site-nav__in { height: 66px; } .brand { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; } .brand duet-icon { width: 24px; height: 24px; }
+  .site-links { margin-left: 18px; } .site-links a { color: var(--fg-3); }
+  .fh-hero { text-align: center; padding-top: 56px; }
+  .fh-beta { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px 0 5px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 13.5px; }
+  .fh-beta b { padding: 3px 9px; border-radius: 999px; background: linear-gradient(90deg, #ff9fc6, #a9c7ff); color: #111; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+  .fh-h1 { margin-top: 36px; font: var(--weight-display) clamp(42px, 4.9vw, 70px)/1.02 var(--font-display); letter-spacing: var(--track-display); }
+  .fh-lead { max-width: 48ch; margin: 22px auto 0; color: var(--fg-2); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; }
+  .fh-cta { display: flex; justify-content: center; gap: 12px; margin-top: 34px; }
+  .fh-cta .btn { --h: 50px; padding: 0 24px; font-size: 15.5px; font-weight: 500; }
+  .fh-cta .btn--outline { box-shadow: inset 0 0 0 1px var(--line-2); }
+  .fh-score { position: relative; width: 260px; height: 150px; margin: 4px auto -40px; display: grid; place-items: center; }
+  .fh-score canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fh-score b { font: 400 82px/1 "Instrument Serif", serif; color: color-mix(in srgb, var(--fg) 30%, transparent); font-variant-numeric: tabular-nums; margin-top: 10px; }
+  .fh-score small { position: absolute; bottom: 6px; font: 500 15px/1 var(--font-mono); letter-spacing: .2em; color: color-mix(in srgb, #3fd2a7 55%, var(--fg-4)); }
+  .fh-stage { position: relative; height: 680px; border-radius: var(--r-xl); overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px var(--line);
+    background: radial-gradient(40% 60% at 0% 55%, rgba(31, 143, 160, .75), transparent 70%), radial-gradient(35% 55% at 8% 40%, rgba(214, 150, 60, .6), transparent 70%), radial-gradient(45% 70% at 100% 20%, rgba(196, 84, 28, .85), transparent 70%), radial-gradient(40% 60% at 96% 50%, rgba(31, 120, 160, .6), transparent 70%), #050505; }
+  .fh-stage > canvas { mix-blend-mode: screen; }
+  .fh-stage > canvas, .fh-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fh-stage > canvas { z-index: -2; }
+  .fh-stage > img { z-index: -1; -webkit-mask: linear-gradient(transparent 30%, #000 70%); mask: linear-gradient(transparent 30%, #000 70%); opacity: .7; filter: grayscale(1) contrast(1.2) brightness(.8); }
+  .fh-phones { position: absolute; inset: 112px 0 0; display: flex; justify-content: center; gap: 66px; }
+  .fh-phone { text-align: left; flex: none; width: 292px; height: 600px; padding: 18px 14px; border-radius: 44px 44px 0 0; background: #0c0c0e; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 0 0 7px #19191c, 0 0 0 8px rgba(255,255,255,.1), 0 40px 80px -20px rgba(0,0,0,.8); color: #f5f5f7; font-size: 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .fh-bar { display: flex; justify-content: space-between; padding: 0 8px; font-size: 13px; font-weight: 600; }
+  .fh-bar span:last-child { letter-spacing: 2px; font-size: 10px; }
+  .fh-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+  .fh-row h4 { font-size: 15px; font-weight: 500; }
+  .fh-c { padding: 12px; border-radius: 18px; background: linear-gradient(#18181b, #121214); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  .fh-c small { display: block; color: #8e8e96; font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; }
+  .fh-c b { display: block; margin: 4px 0; font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .fh-d { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 8.5px; font-weight: 600; background: #3fd2a7; color: #052; } .fh-d.n { background: #ff6b7a; color: #400; }
+  .fh-d + em { font-style: normal; color: #6e6e76; font-size: 8.5px; margin-left: 4px; }
+  .fh-ring { position: relative; width: 92px; height: 92px; flex: none; }
+  .fh-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .fh-ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+  .fh-ring .tr { stroke: #222226; } .fh-ring .v { stroke: url(#fhg); stroke-dasharray: 251; stroke-dashoffset: 251; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1); }
+  .fh-ring b { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 26px; font-weight: 500; color: #3fd2a7; } .fh-ring b small { font-size: 7px; color: #ccc; letter-spacing: 0; text-transform: none; margin-top: 2px; }
+  .fh-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fh-seg { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: #1b1b1e; font-size: 9px; } .fh-seg button { height: 18px; padding: 0 7px; border: 0; border-radius: 7px; background: none; color: #8e8e96; cursor: pointer; } .fh-seg button[aria-pressed="true"] { background: #fff; color: #000; }
+  .fh-list { display: grid; gap: 6px; } .fh-list div { display: flex; justify-content: space-between; font-size: 11px; color: #c5c5cc; } .fh-list .p { color: #3fd2a7; } .fh-list .m { color: #ff6b7a; }
+  .fh-cat { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 14px; background: #141416; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+  .fh-cat b { margin-left: auto; font-weight: 500; font-size: 13px; } .fh-cat span small { display: block; color: #6e6e76; font-size: 8.5px; }
+  .fh-tile { width: var(--s, 26px); height: var(--s, 26px); border-radius: 30%; display: grid; place-items: center; flex: none; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); color: color-mix(in srgb, var(--c) 30%, #000); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 4px rgba(0,0,0,.15), 0 6px 14px -6px var(--c); }
+  .fh-tile duet-icon { width: 55%; height: 55%; }
+  .fh-arc { position: relative; height: 240px; margin: 20px -14px 0; }
+  .fh-arc .fh-tile { position: absolute; --s: 56px; transform: rotate(var(--r)); }
+  .fh-welcome { margin-top: auto; padding: 8px 6px 14px; display: grid; gap: 12px; }
+  .fh-welcome h4 { font-size: 40px; font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
+  .fh-welcome p { color: #dcdce0; font-size: 13px; }
+  .fh-welcome span { height: 42px; border-radius: 999px; background: var(--accent); display: grid; place-items: center; font-size: 14px; font-weight: 500; }
+  .fh-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .fh-feat { text-align: left; padding: 28px; border-radius: var(--r-lg); background: linear-gradient(#141416, #0b0b0c); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 10px; align-content: start; }
+  .fh-feat .fh-tile { --s: 52px; margin-bottom: 18px; }
+  .fh-feat h3 { font: 400 22px/1.2 var(--font); letter-spacing: -0.02em; } .fh-feat p { color: var(--fg-3); font-size: 15px; line-height: 1.55; } .fh-feat a { margin-top: 10px; font-size: 14px; display: inline-flex; gap: 4px; align-items: center; }
+  :root:not([data-theme="dark"]) .fh-feat { background: var(--bg-2); }
+  .fh-big { position: relative; overflow: hidden; padding-block: clamp(96px, 14vw, 180px) clamp(120px, 14vw, 200px); margin-top: 120px; box-shadow: 0 -1px 0 var(--line); }
+  .fh-big h2 { font: 400 clamp(36px, 4.8vw, 66px)/1.12 var(--font-display); letter-spacing: -0.035em; color: var(--fg-2); max-width: 20ch; }
+  .fh-big h2 em { font-style: normal; color: #b7b2ff; }
+  .fh-big .fh-trail { position: absolute; right: -20px; bottom: 30px; width: 380px; height: 220px; }
+  .fh-big .fh-trail .fh-tile { position: absolute; --s: 58px; }
+  @media (max-width: 1100px) { .fh-phone:nth-child(1) { display: none; } }
+  @media (max-width: 899px) {
+    .fh-stage { height: 620px; margin-inline: -8px; } .fh-phones { inset: 60px 0 0; } .fh-phone:nth-child(2) { display: none; }
+    .fh-feats { grid-template-columns: 1fr; } .fh-cta { flex-direction: column; align-items: stretch; max-width: 320px; margin-inline: auto; }
+    .fh-big .fh-trail { display: none; } .fh-beta { min-height: 44px; } .fh-feat a { min-height: 44px; }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap site-nav__in" style="max-width:1440px">
+    <a class="brand" href="#"><duet-icon name="diamond"></duet-icon>Finhance</a>
+    <nav class="site-links" aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#">Privacy</a><a href="#">FAQ</a></nav>
+    <div class="site-nav__end"><button class="btn btn--ghost btn--icon" type="button" data-theme-toggle aria-label="Switch theme" data-tip="Theme"><duet-icon name="sun-moon"></duet-icon></button><a class="btn btn--primary btn--pill" href="#">Sign up for BETA</a><button class="btn btn--outline btn--icon site-menu" type="button" data-sheet="sheet" aria-label="Open menu"><duet-icon name="menu"></duet-icon></button></div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden><a href="#how">How it works</a><a href="#features">Features</a><a href="#">Privacy</a><a href="#">FAQ</a><a class="btn btn--primary btn--lg btn--block btn--pill" href="#" style="margin-top:6px">Sign up for BETA</a></div>
+
+<main id="main">
+  <section class="fh-hero wrap" style="max-width:1440px">
+    <a class="fh-beta" href="#"><b>BETA</b>Join BETA testing<duet-icon name="arrow-right" style="width:14px;height:14px"></duet-icon></a>
+    <h1 class="fh-h1" data-split>Personal finance simplified</h1>
+    <p class="fh-lead">Finhance shows you where you're overspending, where you stand across income, expenses and assets, and turns your goals into realistic contributions to get there.</p>
+    <div class="fh-cta"><a class="btn btn--primary btn--pill" href="#" data-magnetic>Sign up for BETA</a><a class="btn btn--outline btn--pill" href="#how">See how it works</a></div>
+    <div class="fh-score" aria-label="Example Finance Health score: 80, strong"><canvas id="dots" aria-hidden="true"></canvas><b data-count="80">80</b><small>STRONG</small></div>
+
+    <div class="fh-stage" id="how" data-reveal>
+      <canvas data-shader="ember" data-colors="#000000,#2a0f05,#c4541c,#1f8fa0" aria-hidden="true"></canvas>
+      <img data-asset="finhance-glow" src="../assets/finhance-glow.jpg" alt="" onerror="this.remove()" style="z-index:-2;-webkit-mask:none;mask:none;opacity:1;filter:none">
+      <img data-asset="finhance-ridge" src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?w=2000&q=80&auto=format" alt="">
+      <div class="fh-phones">
+        <div class="fh-phone" role="img" aria-label="Home screen: net worth $128,443 and a Finance Health score of 72">
+          <div class="fh-bar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="fh-row"><h4>Good morning Dan</h4><duet-icon name="settings" style="width:16px;height:16px"></duet-icon></div>
+          <div class="fh-c" style="display:flex;align-items:center;gap:8px"><div style="flex:1"><small style="text-transform:none;letter-spacing:0">May 2026 ▾</small><small style="margin-top:14px">Net worth</small><b>$128,443</b><span class="fh-d">+5%</span><em>vs April</em></div><div class="fh-ring"><svg viewBox="0 0 92 92" aria-hidden="true"><defs><linearGradient id="fhg"><stop offset="0" stop-color="#1fa37f"/><stop offset="1" stop-color="#7ef0c8"/></linearGradient></defs><circle class="tr" cx="46" cy="46" r="40"/><circle class="v" id="ringV" cx="46" cy="46" r="40"/></svg><b><span data-count="72">72</span><small>Finance Health</small></b></div></div>
+          <div class="fh-c" style="display:flex;justify-content:space-between;align-items:center"><div><small>Monthly net income</small><b style="font-size:15px">$6,200</b></div><duet-icon name="plus" style="width:14px;height:14px"></duet-icon></div>
+          <div class="fh-2"><div class="fh-c"><small>Cash flow</small><b style="color:#3fd2a7;font-size:15px">+$1,284</b><span class="fh-d">+$120</span><em>vs April</em></div><div class="fh-c"><small>Spendings</small><b style="font-size:15px">$4,916</b><span class="fh-d n">−$123.89</span><em>vs April</em></div></div>
+          <div class="fh-row" style="margin-top:4px"><h4 style="font-size:11px">Cash Flow</h4><div class="fh-seg" id="cfSeg"><button type="button" aria-pressed="true" data-k="m">Monthly</button><button type="button" aria-pressed="false" data-k="y">Yearly</button></div></div>
+          <div class="fh-c fh-list"><div><span>Gross income</span><span class="p">+$<span data-roll id="cf1">8,500</span></span></div><div><span>Income tax &amp; CPP/EI</span><span class="m">−$<span data-roll id="cf2">2,300</span></span></div><div><span>Housing</span><span>−$<span data-roll id="cf3">2,100</span></span></div><div style="opacity:.5"><span>Groceries</span><span>−$<span data-roll id="cf4">520</span></span></div></div>
+        </div>
+        <div class="fh-phone" role="img" aria-label="Spendings: $128,443 total, essential and discretionary">
+          <div class="fh-bar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="fh-row"><h4>Spendings</h4><span style="font-size:9px;padding:4px 8px;border-radius:8px;background:#1b1b1e">May 2026 ▾</span></div>
+          <div class="fh-c"><small>Total spent this month</small><div style="display:flex;justify-content:space-between;align-items:flex-end"><b>$128,443</b><svg width="80" height="24" viewBox="0 0 80 24" aria-hidden="true"><path d="M0 20 C20 20 30 16 45 14 S70 6 80 4" fill="none" stroke="#3fd2a7" stroke-width="1.5"/></svg></div><span class="fh-d">+5%</span><em>vs April</em></div>
+          <div class="fh-2"><div class="fh-c"><small>Essential</small><b style="color:#3fd2a7;font-size:15px">$2,720</b><span class="fh-d">+$120</span><em>vs April</em></div><div class="fh-c"><small>Discretionary</small><b style="font-size:15px">$2,196</b><span class="fh-d n">−$123.89</span><em>vs April</em></div></div>
+          <div class="fh-row" style="margin-top:8px"><h4 style="font-size:11px">All spendings</h4><span style="font-size:9px;color:#8e8e96">Filter</span></div>
+          <div class="fh-cat"><span class="fh-tile" style="--c:#2b7bff"><duet-icon name="home"></duet-icon></span><span>Housing<small>4 items</small></span><b>$2,100</b></div>
+          <div class="fh-cat"><span class="fh-tile" style="--c:#ffcf4a"><duet-icon name="cup-hot"></duet-icon></span><span>Food &amp; drinks<small>18 items</small></span><b>$412</b></div>
+          <div class="fh-cat"><span class="fh-tile" style="--c:#3fd2a7"><duet-icon name="cart"></duet-icon></span><span>Groceries<small>12 items</small></span><b>$520</b></div>
+          <div class="fh-cat" style="opacity:.6"><span class="fh-tile" style="--c:#b48cff"><duet-icon name="car"></duet-icon></span><span>Transport<small>6 items</small></span><b>$184</b></div>
+        </div>
+        <div class="fh-phone" role="img" aria-label="Welcome screen: Money made clear">
+          <div class="fh-bar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="fh-arc" aria-hidden="true">
+            <span class="fh-tile" style="--c:#ff8ab8;left:0;top:120px;--r:-30deg"><duet-icon name="hanger"></duet-icon></span>
+            <span class="fh-tile" style="--c:#ffe08a;left:56px;top:78px;--r:-16deg"><duet-icon name="piggy-bank"></duet-icon></span>
+            <span class="fh-tile" style="--c:#ffb37a;left:118px;top:64px;--r:0deg"><duet-icon name="graduation"></duet-icon></span>
+            <span class="fh-tile" style="--c:#b48cff;left:180px;top:78px;--r:14deg"><duet-icon name="home"></duet-icon></span>
+            <span class="fh-tile" style="--c:#8ff0c0;left:238px;top:118px;--r:28deg"><duet-icon name="basket"></duet-icon></span>
+          </div>
+          <div class="fh-welcome"><h4>Money<br>Made Clear</h4><p>Track cash flow, set contributions, and watch your Finance Health climb each month.</p><span>Get Started</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fh-feats" id="features" data-reveal>
+      <article class="fh-feat" data-spotlight data-reveal-item><span class="fh-tile" style="--c:#3fd2a7"><duet-icon name="gauge"></duet-icon></span><h3>Finance Health</h3><p>One score from cash flow, spending, debt, emergency fund and savings, and it climbs as your habits do.</p><a href="#">Explore<duet-icon name="arrow-right" style="width:14px;height:14px"></duet-icon></a></article>
+      <article class="fh-feat" data-spotlight data-reveal-item><span class="fh-tile" style="--c:#9a7bff"><duet-icon name="credit-card"></duet-icon></span><h3>Expenses</h3><p>Every category, measured against what a planner would call healthy for your income.</p><a href="#">Explore<duet-icon name="arrow-right" style="width:14px;height:14px"></duet-icon></a></article>
+      <article class="fh-feat" data-spotlight data-reveal-item><span class="fh-tile" style="--c:#ffd84a"><duet-icon name="piggy-bank"></duet-icon></span><h3>Goals</h3><p>Set a target and a date. Finhance works out what to put away each month, and adjusts when life does.</p><a href="#">Explore<duet-icon name="arrow-right" style="width:14px;height:14px"></duet-icon></a></article>
+    </div>
+  </section>
+
+  <section class="fh-big wrap" style="max-width:1440px" data-reveal>
+    <h2 data-split>Building wealth is not just about high income, it's about <em>good money habits.</em></h2>
+    <div class="fh-trail" aria-hidden="true">
+      <span class="fh-tile" style="--c:#cfcfd6;left:0;top:150px;transform:rotate(-30deg)"><duet-icon name="car"></duet-icon></span>
+      <span class="fh-tile" style="--c:#2b7bff;left:60px;top:100px;transform:rotate(-24deg)"><duet-icon name="home"></duet-icon></span>
+      <span class="fh-tile" style="--c:#ffd27a;left:124px;top:62px;transform:rotate(-16deg)"><duet-icon name="bag"></duet-icon></span>
+      <span class="fh-tile" style="--c:#ffe9a8;left:190px;top:36px;transform:rotate(-8deg)"><duet-icon name="piggy-bank"></duet-icon></span>
+      <span class="fh-tile" style="--c:#a8d8ff;left:258px;top:26px;transform:rotate(4deg)"><duet-icon name="car"></duet-icon></span>
+      <span class="fh-tile" style="--c:#2b7bff;left:326px;top:32px;transform:rotate(12deg)"><duet-icon name="home"></duet-icon></span>
+    </div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // signature: pixel ring around the hero score fills while the number counts
+  const cv = document.getElementById('dots'), c = cv.getContext('2d'), dpr = devicePixelRatio || 1;
+  const W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
+  const pts = []; for (let i = 0; i < 520; i++) { const a = Math.PI * (1 + Math.random()), r = 70 + (Math.random() - .5) * 46 * Math.random(); pts.push([W / 2 + Math.cos(a) * r * 1.35, H * .78 + Math.sin(a) * r, Math.random(), a]); }
+  let p = 0; const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw = () => { c.clearRect(0, 0, W, H); pts.forEach(([x, y, k, a]) => { const t = (a - Math.PI) / Math.PI; c.fillStyle = t < p * .8 ? `rgba(63,210,167,${.25 + k * .5})` : `rgba(255,255,255,${.06 + k * .14})`; c.fillRect(Math.round(x), Math.round(y), 2, 2); }); if (p < 1) { p = reduce ? 1 : p + .012; requestAnimationFrame(draw); } };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { draw(); o.disconnect(); } }).observe(cv);
+  const ring = document.getElementById('ringV');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { ring.style.strokeDashoffset = 251 * (1 - .72); o.disconnect(); } }, { threshold: .3 }).observe(ring);
+  const vals = { m: ['8,500', '2,300', '2,100', '520'], y: ['102,000', '27,600', '25,200', '6,240'] };
+  const seg = document.getElementById('cfSeg');
+  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); vals[b.dataset.k].forEach((v, i) => window.roll && roll(document.getElementById('cf' + (i + 1)), v)); });
+});
+</script>
+</body>
+</html>
