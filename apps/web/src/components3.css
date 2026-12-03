@@ -1059,9 +1059,9 @@
 .rs-m { font-size: 0.74rem; color: var(--ink-3); white-space: nowrap; }
 .rs-empty { display: flex; align-items: center; gap: 8px; padding: 20px; color: var(--ink-3); font-size: 0.86rem; }
 .rs-f { display: flex; justify-content: flex-end; gap: 8px; }
-/* mod backgrounds: the page lets the effect through; cards, composer and menus stay solid */
-.has-mod-bg .main, .has-mod-bg .dock { background: color-mix(in srgb, var(--bg) 58%, transparent); }
-.has-mod-bg .side, .has-mod-bg .titlebar { background: color-mix(in srgb, var(--side) 72%, transparent); }
+/* mod backgrounds: the page lets the effect through softly; cards, composer and menus stay solid so text always reads */
+.has-mod-bg .main, .has-mod-bg .dock { background: color-mix(in srgb, var(--bg) 76%, transparent); }
+.has-mod-bg .side, .has-mod-bg .titlebar { background: color-mix(in srgb, var(--side) 84%, transparent); }
 .has-mod-bg .composer, .has-mod-bg .pop, .has-mod-bg .apv, .has-mod-bg .ui-toast, .has-mod-bg .set-card, .has-mod-bg .cx-tile, .has-mod-bg .mod-card { background: var(--panel); }
 .step .nub.fav { background: var(--panel); } .step .nub.fav img, .step .nub.fav .fav-l { border-radius: 3px; }
 

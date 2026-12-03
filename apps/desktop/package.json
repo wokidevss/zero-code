@@ -1,14 +1,16 @@
 {
   "name": "@zero/desktop",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One desktop home for every coding agent you already have.",
   "main": "main.cjs",
   "scripts": {
     "dev": "node dev.mjs",
     "start": "pnpm --filter @zero/web build && electron .",
     "dist": "pnpm --filter @zero/web build && electron-builder --publish never",
-    "dist:win": "pnpm --filter @zero/web build && electron-builder --win --publish never"
+    "dist:win": "pnpm --filter @zero/web build && electron-builder --win --publish never",
+    "dist:mac": "pnpm --filter @zero/web build && electron-builder --mac --publish never",
+    "dist:linux": "pnpm --filter @zero/web build && electron-builder --linux --publish never"
   },
   "devDependencies": {
     "electron": "45.5.0",
@@ -89,23 +91,49 @@
             "arm64",
             "x64"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
         }
       ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
       "artifactName": "Zero-Code-${version}-mac-${arch}.${ext}"
     },
     "linux": {
       "icon": "icon.png",
       "category": "Development",
+      "executableName": "zero-code",
+      "synopsis": "One desktop app for the coding agents you already pay for",
       "target": [
-        "AppImage",
-        "deb"
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "artifactName": "Zero-Code-${version}-linux-${arch}.${ext}",
-      "maintainer": "wokidevss"
+      "maintainer": "wokidevss <wokidevss@users.noreply.github.com>"
     },
     "npmRebuild": false,
     "electronLanguages": [
       "en-US"
-    ]
+    ],
+    "dmg": {
+      "title": "Zero Code ${version}",
+      "artifactName": "Zero-Code-${version}-mac-${arch}.${ext}"
+    }
   }
 }

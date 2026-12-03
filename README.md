@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/wokidevss/zero-code/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/wokidevss/zero-code?label=download&color=1f6bff"></a>
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0d0d0f">
+  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0d0d0f">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0d0d0f"></a>
 </p>
 
@@ -25,11 +25,22 @@ Most people who code with AI end up with three or four agents installed, each wi
 
 ## Download
 
-Grab **`Zero-Code-Setup-<version>.exe`** from the [latest release](https://github.com/wokidevss/zero-code/releases/latest) and run it.
+Get the file for your system from the [latest release](https://github.com/wokidevss/zero-code/releases/latest):
 
-- The installer is per-user and doesn't need admin rights. You can pick the install folder.
-- The build isn't code-signed yet, so Windows SmartScreen may say it "protected your PC". Click **More info → Run anyway**.
-- Zero needs at least one agent. The welcome screen detects what you have and can install the rest:
+| System | File |
+| --- | --- |
+| Windows 10 / 11 | `Zero-Code-Setup-<version>.exe` |
+| macOS, Apple Silicon | `Zero-Code-<version>-mac-arm64.dmg` |
+| macOS, Intel | `Zero-Code-<version>-mac-x64.dmg` |
+| Linux | `Zero-Code-<version>-linux-x86_64.AppImage` or `-linux-amd64.deb` |
+
+The builds aren't signed with a paid certificate yet, so your system will warn you the first time:
+
+- **Windows:** SmartScreen may say it "protected your PC". Click **More info → Run anyway**. The installer is per-user and doesn't need admin rights.
+- **macOS:** drag Zero Code to Applications, then right-click it and choose **Open** (once). If macOS says the app is damaged, run `xattr -cr "/Applications/Zero Code.app"` in Terminal.
+- **Linux:** make the AppImage executable (`chmod +x Zero-Code-*.AppImage`) and run it, or install the .deb with `sudo apt install ./Zero-Code-*.deb`.
+
+Zero needs at least one agent. The welcome screen detects what you have and can install the rest:
 
 | Agent | Sign in with |
 | --- | --- |
@@ -88,13 +99,15 @@ pnpm install
 pnpm desktop        # Vite dev server + Electron with hot reload
 ```
 
-To build the Windows installer into `apps/desktop/release/`:
+To build an installer into `apps/desktop/release/` (each one builds on its own system):
 
 ```bash
-pnpm dist
+pnpm dist         # Windows
+pnpm dist:mac     # macOS
+pnpm dist:linux   # Linux
 ```
 
-Pushing a tag like `v0.2.0` builds the installer on GitHub Actions and attaches it to a release.
+Pushing a tag like `v0.2.0` builds all three on GitHub Actions and attaches them to a release.
 
 ### Layout
 
@@ -114,7 +127,7 @@ apps/
 
 ## Status
 
-Zero Code is early and changing quickly. Windows 10 and 11 are the supported platforms today. The code avoids Windows-only APIs outside computer use, but macOS and Linux builds aren't tested or published yet. Bug reports and pull requests are welcome.
+Zero Code is early and changing quickly. Windows is where it's tested most. The macOS and Linux builds are new: everything except background computer use (built on Windows UI Automation) should work, and bug reports from those systems are especially welcome. Pull requests are welcome too.
 
 ## Credits
 

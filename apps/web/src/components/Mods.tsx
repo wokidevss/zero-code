@@ -2,6 +2,7 @@
    built-in mods on; creating, editing and agent-made mods need Developer mode. */
 import { useEffect, useRef, useState , useMemo} from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { createPortal } from "react-dom";
 import { Add01Icon, Delete02Icon, PencilEdit02Icon, Copy01Icon, MagicWand01Icon, PuzzleIcon, Cancel01Icon, CommandLineIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "../icons";
 import { useStore } from "../store";
@@ -139,12 +140,30 @@ export function ModHost() {
   const behind = layers.filter((l) => (l.placement ?? "background") === "background");
   const above = layers.filter((l) => l.placement === "overlay");
   useEffect(() => { document.documentElement.classList.toggle("has-mod-bg", Boolean(bg) || behind.length > 0); }, [bg, behind.length]);
+  // Escape hatch for a mod that makes Zero unreadable: Ctrl+Alt+M turns every mod off, and again brings them back.
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || !e.altKey || e.key.toLowerCase() !== "m") return;
+      e.preventDefault();
+      const st = useStore.getState(); const cur = st.prefs.modsOn ?? [];
+      if (cur.length) { sessionStorage.setItem("zero.modsOff", JSON.stringify(cur)); st.setPrefs({ modsOn: [] }); st.toast({ title: "Mods turned off", body: "Press Ctrl+Alt+M again to bring them back.", tone: "ok" }); }
+      else { const prev = JSON.parse(sessionStorage.getItem("zero.modsOff") ?? "[]") as string[]; if (prev.length) { st.setPrefs({ modsOn: prev }); sessionStorage.removeItem("zero.modsOff"); } }
+    };
+    addEventListener("keydown", k); return () => removeEventListener("keydown", k);
+  }, []);
+  // Art goes straight into <body>, outside .window. Inside it, a positioned layer paints over every
+  // non-positioned element of the app (most of the UI), which hid chats and made views look stuck.
   return (
     <>
       <style id="zero-mods">{css}</style>
-      {bg && <Background bg={bg} />}
-      {behind.map((l, i) => <Layer key={(l.id ?? "") + i + l.code.length} l={l} z={0} />)}
-      {above.map((l, i) => <Layer key={(l.id ?? "") + i + l.code.length} l={l} z={190} />)}
+      {createPortal(
+        <>
+          {bg && <Background bg={bg} />}
+          {behind.map((l, i) => <Layer key={(l.id ?? "") + i + l.code.length} l={l} z={0} />)}
+          {above.map((l, i) => <Layer key={(l.id ?? "") + i + l.code.length} l={{ ...l, opacity: Math.min(l.opacity ?? 0.25, 0.35) }} z={190} />)}
+        </>,
+        document.body,
+      )}
     </>
   );
 }
@@ -282,13 +301,28 @@ export function handleModRequest(p: { op: string; mod?: Mod; id?: string; on?: b
     const m = p.mod; if (!m?.name) return { error: "A mod needs at least a name." };
     const id = m.id && !m.id.startsWith("zero.") && user.some((x) => x.id === m.id) ? m.id : uid();
     s.setPrefs({ mods: [...user.filter((x) => x.id !== id), { ...m, id, author: "agent" }], modsOn: [...on.filter((x) => x !== id), id] });
-    s.toast({ title: `Mod applied: ${m.name}`, body: "Turn it off any time in Settings › Mods.", tone: "ok" });
-    const problems = audit(tokensOf(m));
+    s.toast({ title: `Mod applied: ${m.name}`, body: "Ctrl+Alt+M turns all mods off. Manage them in Settings › Mods.", tone: "ok" });
+    const problems = [...audit(tokensOf(m)), ...auditArt(m)];
     return { id, applied: true, problems, next: problems.length ? "Fix these, save again, then check with mod_preview." : "Check it with mod_preview (screenshots of Zero) and fix anything that looks off." };
   }
   if (p.op === "toggle" && p.id) { s.setPrefs({ modsOn: p.on === false ? on.filter((x) => x !== p.id) : [...on.filter((x) => x !== p.id), p.id] }); return { ok: true }; }
   if (p.op === "remove" && p.id) { if (p.id.startsWith("zero.")) return { error: "Built-in mods can only be turned off." }; s.setPrefs({ mods: user.filter((x) => x.id !== p.id), modsOn: on.filter((x) => x !== p.id) }); return { ok: true }; }
   return { error: "Unknown mod operation" };
+}
+
+/** Art that tends to drown the interface: loud backgrounds, heavy overlays, scenes that ignore the palette. */
+function auditArt(m: Mod): string[] {
+  const out: string[] = [];
+  const p = m.palette;
+  for (const l of m.layers ?? []) {
+    const what = `The ${l.kind} layer`;
+    if (l.placement === "overlay" && (l.opacity ?? 1) > 0.3) out.push(`${what} is an overlay at opacity ${l.opacity ?? 1}; overlays cover text. Use 0.1 to 0.3 and keep the art to edges or corners (Zero caps it at 0.35).`);
+    if ((l.placement ?? "background") === "background" && (l.opacity ?? 1) > 0.85) out.push(`${what} is at full strength behind the UI. Lower its opacity to 0.5 to 0.8, keep bright shapes away from the centre where chats and the composer sit, and check with mod_preview.`);
+    if (l.kind === "three" && !/ZERO_THEME|0x[0-9a-f]{6}/i.test(l.code)) out.push(`${what} doesn't use the palette. Read window.ZERO_THEME (bg, panel, ink, accent) so the scene matches the app.`);
+    if (l.kind === "three" && p?.base === "dark" && /0x(f[0-9a-f]|e[8-9a-f])[0-9a-f]{4}/i.test(l.code)) out.push(`${what} uses near-white materials on a dark theme. Large bright shapes (snow, sky, moon) glare behind text: darken them toward the bg colour or keep them small and low in the frame.`);
+  }
+  if (m.background?.kind === "image" && (m.background.opacity ?? 0.6) > 0.45) out.push("The image background is strong; use opacity 0.2 to 0.4 so text stays readable.");
+  return out;
 }
 
 /** Everything an agent needs to make a good mod, returned by the mod_guide tool. */
@@ -303,6 +337,11 @@ Layers (for real art, not just colours): "layers": [{ "kind": "svg" | "html" | "
 - Layers never receive clicks and cannot reach Zero, files or the network beyond public CDNs.
 - Respect reduced motion; three layers stop animating automatically when it is on.
 - After saving, always check with mod_preview on home, chat and settings: text must stay readable over the art.
+- The chat column, composer and sidebar sit in the middle and on the left. Keep busy or bright parts of a scene (snow fields, moons, glowing buildings, planets) low, small or at the edges, and darken everything toward bg: think "wallpaper behind a document", not a poster.
+- Background panels are about 75% opaque over art, cards and the composer are solid. Bright art still shows through as a glare, so match the art's brightness to the base: on dark bases keep it dim, on light bases keep it pale.
+- three: set renderer.toneMappingExposure low (0.6 to 0.9), use fog in the bg colour, avoid full-white materials, and keep the camera still or slow.
+- Never cover the whole window with a solid shape (a backdrop plane, a ground that fills the frame): leave the bg colour to show.
+- Ctrl+Alt+M turns every mod off. Tell the user about it when you apply a bold mod.
 
 Shape:
 { "name": "…", "description": "one line",
@@ -323,4 +362,4 @@ Rules for a mod people will actually keep:
 4. Never hard-code white or black text in css; use var(--ink) and var(--on-ink) so the mod survives every state.
 5. Check edge cases: menus and popovers (--raise), selected tabs and sidebar rows (--press), code blocks (--sunk), toasts, approval cards, settings, the composer while an agent runs, and both empty and busy chats.
 6. Fonts: only system fonts or ones that already ship (Inter, JetBrains Mono); otherwise the fallback shows.
-7. After mod_save, call mod_preview to see Zero with the mod applied, look for problems (low contrast, mismatched panels, glaring backgrounds), fix them, and save again. Two or three passes is normal.`;
+7. mod_save returns "problems": fix every one before you finish. Then call mod_preview to see Zero with the mod applied, look for problems (low contrast, mismatched panels, glaring backgrounds), fix them, and save again. Two or three passes is normal.`;
