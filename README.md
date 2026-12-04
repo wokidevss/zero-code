@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/chat.png" alt="Zero Code: a new chat with the Auto model picker" width="860">
+  <img src=".github/assets/screen-chat.png" alt="Zero Code: a new chat with the Auto model picker" width="860">
 </p>
 
 ## Why
@@ -77,7 +77,7 @@ Zero needs at least one agent. The welcome screen detects what you have and can 
 **GitHub and deploys.** Pull requests, issues, Actions runs, branches and worktrees from the dock, plus sign-in for Cloudflare and Vercel deploys.
 
 <p align="center">
-  <img src=".github/assets/connect.png" alt="Connecting agents: Zero detects which CLIs are installed and signed in" width="860">
+  <img src=".github/assets/screen-connect.png" alt="Connecting agents: Zero detects which CLIs are installed and signed in" width="860">
 </p>
 
 ## Privacy
