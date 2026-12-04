@@ -302,7 +302,7 @@ export const useStore = create<S>()(
           { id: "pinned", label: "Pinned", on: true }, { id: "running", label: "Running", on: true },
           { id: "threads", label: "Threads", on: true }, { id: "docs", label: "Docs & research", on: true },
         ] },
-        appearance: { theme: "light", accent: "blue", scale: 1, density: "comfortable", reduceMotion: false },
+        appearance: { theme: "dark", accent: "blue", scale: 1, density: "comfortable", reduceMotion: false },
         prefs: { notifications: true, sounds: true, memory: true, genMode: "ask", worktrees: false, autoDock: true },
         model: "opus", effort: "High",
         tools: { browser: false, computer: false, research: false },

@@ -473,7 +473,7 @@ ipcMain.on("zero:notify", (_e, title, body) => notify(title, body));
 ipcMain.on("zero:theme", (_e, theme, color) => {
   if (!win) return;
   // A mod can pass its own sidebar colour so the window buttons blend in with it.
-  const t = typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color) ? { color, symbolColor: DARK.has(theme) ? "#a1a1a8" : "#55555c" } : THEMES[theme] || THEMES.light;
+  const t = typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color) ? { color, symbolColor: DARK.has(theme) ? "#a1a1a8" : "#55555c" } : THEMES[theme] || THEMES.dark;
   nativeTheme.themeSource = DARK.has(theme) ? "dark" : "light";
   win.setBackgroundColor(t.color);
   if (process.platform !== "darwin") win.setTitleBarOverlay({ ...t, height: 40 });
@@ -488,10 +488,10 @@ function createWindow() {
   const icon = APP_ICON;
   win = new BrowserWindow({
     width: 1480, height: 940, minWidth: 900, minHeight: 600, show: false,
-    backgroundColor: THEMES.light.color, title: "Zero Code",
+    backgroundColor: THEMES.dark.color, title: "Zero Code",
     ...(existsSync(icon) ? { icon } : {}),
     titleBarStyle: "hidden",
-    ...(process.platform === "darwin" ? { trafficLightPosition: { x: 14, y: 13 } } : { titleBarOverlay: { ...THEMES.light, height: 40 } }),
+    ...(process.platform === "darwin" ? { trafficLightPosition: { x: 14, y: 13 } } : { titleBarOverlay: { ...THEMES.dark, height: 40 } }),
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: !DEV_URL, webviewTag: true },
   });
   // With our own app id, Windows takes the taskbar icon from the app's details, falling back to electron.exe's.
