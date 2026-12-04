@@ -676,3 +676,20 @@ table.grid { border-collapse: collapse; font-size: 0.93rem; width: 100%; }
 @media (max-width: 820px) { .body { --sw: 0px; } .side { visibility: hidden; } .pgrid, .src-grid { grid-template-columns: 1fr 1fr; } .tb-search { display: none; } }
 :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Update notice: a card under the titlebar, and a titlebar pill while it's snoozed. */
+.upd-card { position: fixed; top: 52px; right: 16px; z-index: 95; width: 340px; padding: 12px; border-radius: 14px; background: var(--raise); box-shadow: var(--sh-pop), inset 0 0 0 1px var(--line); display: grid; gap: 10px; }
+.upd-head { display: flex; align-items: flex-start; gap: 10px; }
+.upd-tx { flex: 1; min-width: 0; }
+.upd-tx .t1 { font-weight: 600; font-size: 0.95rem; }
+.upd-tx .t2 { font-size: 0.86rem; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+.upd-actions { display: flex; align-items: center; gap: 6px; }
+.upd-actions .grow { flex: 1; }
+.upd-link { background: none; box-shadow: none; color: var(--ink-3); padding: 0 4px; }
+.upd-link:hover { color: var(--ink); }
+.upd-bar { height: 4px; border-radius: 4px; background: var(--sunk-2); overflow: hidden; }
+.upd-bar span { display: block; height: 100%; background: var(--ac); border-radius: 4px; }
+.upd-pill { height: 24px; padding: 0 10px; margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; color: var(--ac); background: color-mix(in oklab, var(--ac) 14%, transparent); }
+.upd-pill:hover { background: color-mix(in oklab, var(--ac) 22%, transparent); }
+.upd-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); animation: upd-pulse 1.8s ease-in-out infinite; }
+@keyframes upd-pulse { 50% { opacity: 0.35; } }

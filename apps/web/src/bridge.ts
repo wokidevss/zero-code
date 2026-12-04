@@ -25,6 +25,7 @@ export type LoginEvent = { id: string; type: "url" | "prompt" | "done" | "error"
 export type TermEvent = { id: string; type: "data" | "exit"; text?: string; code?: number };
 export type FileHit = { path: string; rel: string; name: string };
 export type AuthState = { signedIn: boolean; method?: string | null; account?: string | null };
+export type UpdateState = { status: "idle" | "checking" | "available" | "downloading" | "ready" | "latest"; current: string; version?: string; notes?: string; url?: string; percent?: number; manual?: boolean; error?: string; checkedAt?: number };
 export type GitRemote = { repo: boolean; url?: string | null; web?: string | null; branch?: string };
 
 type Native = {
@@ -33,6 +34,7 @@ type Native = {
   setPrefs: (p: Record<string, unknown>) => void;
   notify: (title: string, body: string) => void;
   openExternal: (u: string) => void;
+  update?: { state: () => Promise<UpdateState>; check: () => Promise<UpdateState>; download: () => Promise<UpdateState>; install: () => Promise<void>; open: () => Promise<void>; onState: (cb: (s: UpdateState) => void) => () => void };
   web: { search: (q: string[]) => Promise<SearchResult[]> };
   keys: { set: (id: string, key: string) => Promise<Record<string, { last4: string; at: number }>>; status: () => Promise<Record<string, { last4: string; at: number }>> };
   setAuthMethod: (id: string, method: string) => Promise<boolean>;

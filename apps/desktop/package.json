@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@e2b/desktop": "^2.5.0",
+    "electron-updater": "^6.8.11",
     "node-pty": "1.1.0"
   },
   "productName": "Zero Code",
@@ -126,6 +127,11 @@
       ],
       "artifactName": "Zero-Code-${version}-linux-${arch}.${ext}",
       "maintainer": "wokidevss <wokidevss@users.noreply.github.com>"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "wokidevss",
+      "repo": "zero-code"
     },
     "npmRebuild": false,
     "electronLanguages": [

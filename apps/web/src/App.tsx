@@ -31,6 +31,7 @@ import { systemApi } from "./components/SystemSettings";
 import { AgentView } from "./views/Agents";
 import { SelectionAsk } from "./components/SelectionAsk";
 import { SpeakingPill } from "./components/Voice";
+import { UpdateCard, UpdatePill } from "./components/Update";
 import { Welcome } from "./views/Welcome";
 import { EdgeGlow, spring } from "./effects";
 import { actionFor } from "./keys";
@@ -149,6 +150,7 @@ export default function App() {
         <button className={`ib sm ${side.open ? "" : "on"}`} onClick={() => setSide({ open: !side.open })} title="Toggle sidebar (Ctrl B)"><Icon i={SidebarLeftIcon} size={15} /></button>
         <button className="tb-search no-drag" onClick={() => set({ palette: true })}><Icon i={Search01Icon} size={13} /> Search or run a command <span className="kbd">Ctrl K</span></button>
         <span className="grow" />
+        <UpdatePill />
         <button className={`ib sm ${s.prefs.sounds ? "" : "muted-on"}`} onClick={() => s.setPrefs({ sounds: !s.prefs.sounds })} title={s.prefs.sounds ? "Mute sound effects" : "Unmute sound effects"} aria-pressed={!s.prefs.sounds}>
           <Icon i={s.prefs.sounds ? VolumeHighIcon : VolumeOffIcon} size={15} />
         </button>
@@ -208,6 +210,7 @@ export default function App() {
       <ModHost />
       <SelectionAsk />
       <SpeakingPill />
+      <UpdateCard />
     </div>
   );
 }

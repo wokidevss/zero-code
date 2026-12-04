@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld("zero", {
   openExternal: (url) => ipcRenderer.send("zero:open", url),
   term: { run: call("term:run"), kill: call("term:kill"), onEvent: on("term:event") },
   usage: { summary: call("usage:summary") },
+  update: { state: call("update:state"), check: call("update:check"), download: call("update:download"), install: call("update:install"), open: call("update:open"), onState: on("update:state") },
   system: { state: call("system:state"), set: call("system:set"), onOpenFolder: on("system:open-folder") },
   accounts: { create: call("accounts:create"), remove: call("accounts:remove") },
   chat: { workspace: call("chat:workspace"), root: call("chat:root") },

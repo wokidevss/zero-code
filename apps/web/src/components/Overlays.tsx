@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import {
+import { RefreshIcon,
   Search01Icon, PencilEdit02Icon, File02Icon, Search02Icon, Task01Icon, Settings02Icon, Moon02Icon, FolderAddIcon,
   BrainIcon, Globe02Icon, GitBranchIcon, Rocket01Icon, Cancel01Icon, QuestionIcon, Tick02Icon, AlertCircleIcon, Table02Icon,
   ComputerTerminal01Icon, PaintBoardIcon, Plug01Icon,
@@ -9,7 +9,8 @@ import { Icon, type IconData } from "../icons";
 import { Brand, type BrandId } from "../brand";
 import { FileIcon } from "../fileicons";
 import { useCoarse, useStore, modelOf, type Toast } from "../store";
-import { fsApi, type FileHit } from "../bridge";
+import { fsApi, isDesktop, type FileHit } from "../bridge";
+import { checkForUpdates } from "./Update";
 import { searchFiles } from "../bridge2";
 import { ProjectMark } from "./Sidebar";
 import { spring } from "../ui";
@@ -56,6 +57,7 @@ export function Palette() {
       { id: "memory", kind: "actions", label: "Memory", icon: I(BrainIcon), run: () => s.openSettings("memory") },
       { id: "appearance", kind: "actions", label: "Appearance", icon: I(PaintBoardIcon), run: () => s.openSettings("appearance") },
       { id: "settings", kind: "actions", label: "Settings", icon: I(Settings02Icon), run: () => s.openSettings() },
+      ...(isDesktop ? [{ id: "update", kind: "actions", label: "Check for updates", icon: I(RefreshIcon), run: () => checkForUpdates() } as Item] : []),
       { id: "theme", kind: "actions", label: dark ? "Switch to light" : "Switch to dark", icon: I(Moon02Icon), kbd: "Ctrl Shift L", run: () => s.setAppearance({ theme: dark ? "light" : "dark" }) },
     ];
     const threads: Item[] = Object.values(s.threads).sort((a, b) => b.updated - a.updated).map((t) => ({

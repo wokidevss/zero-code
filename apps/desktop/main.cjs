@@ -482,6 +482,7 @@ ipcMain.on("zero:open", (_e, url) => { if (/^https?:/.test(url)) shell.openExter
 
 // Zero's logo everywhere Windows shows the app (window, taskbar, Alt+Tab), not Electron's.
 const system = require("./system.cjs");
+const updater = require("./updater.cjs");
 const APP_ID = system.APP_ID; // installed and dev runs use different ids, so their shortcuts never compete for the taskbar icon
 const APP_ICON = path.join(__dirname, process.platform === "win32" ? "icon.ico" : "icon.png");
 function createWindow() {
@@ -575,7 +576,8 @@ app.whenReady().then(async () => {
   connectors.init(app.getPath("userData"));
   hubUrl = await hub.start();
   createWindow();
-  app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+  updater.init(win);
+  app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) { createWindow(); updater.attach(win); } });
 });
 app.on("window-all-closed", () => {
   for (const r of runs.values()) r.stop();
