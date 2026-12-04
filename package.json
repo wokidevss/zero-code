@@ -1,7 +1,7 @@
 {
   "name": "zero-code",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "scripts": {
     "dev": "pnpm --filter @zero/web dev",
     "build": "pnpm --filter @zero/web build",

@@ -481,7 +481,8 @@ ipcMain.on("zero:theme", (_e, theme, color) => {
 ipcMain.on("zero:open", (_e, url) => { if (/^https?:/.test(url)) shell.openExternal(url); });
 
 // Zero's logo everywhere Windows shows the app (window, taskbar, Alt+Tab), not Electron's.
-const APP_ID = "dev.zerocode.desktop"; // bump to make Windows re-read the taskbar icon
+const system = require("./system.cjs");
+const APP_ID = system.APP_ID; // installed and dev runs use different ids, so their shortcuts never compete for the taskbar icon
 const APP_ICON = path.join(__dirname, process.platform === "win32" ? "icon.ico" : "icon.png");
 function createWindow() {
   const icon = APP_ICON;
@@ -494,7 +495,7 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: !DEV_URL, webviewTag: true },
   });
   // With our own app id, Windows takes the taskbar icon from the app's details, falling back to electron.exe's.
-  if (process.platform === "win32" && existsSync(icon)) { try { win.setAppDetails({ appId: APP_ID, appIconPath: icon, appIconIndex: 0, relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${app.getAppPath()}"`, relaunchDisplayName: "Zero Code" }); } catch { /* older Windows */ } }
+  if (process.platform === "win32" && existsSync(icon)) { try { win.setAppDetails({ appId: APP_ID, appIconPath: app.isPackaged ? process.execPath : icon, appIconIndex: 0, relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${app.getAppPath()}"`, relaunchDisplayName: "Zero Code" }); } catch { /* older Windows */ } }
   // Started at sign-in with "open minimised": sit in the taskbar instead of popping up.
   win.once("ready-to-show", () => { if (system.startedMinimized(process.argv)) win.minimize(); else win.show(); });
   // A folder passed on the command line ("Open with Zero Code" in Explorer) opens as a project once the page is up.
@@ -522,7 +523,6 @@ function createWindow() {
 }
 
 app.setAppUserModelId(APP_ID);
-const system = require("./system.cjs");
 ipcMain.handle("system:state", () => system.state());
 ipcMain.handle("system:set", (_e, key, on) => system.set(String(key), Boolean(on)));
 // One Zero at a time: opening it again (shortcut, "Open with Zero Code") focuses the running window.
@@ -535,7 +535,7 @@ app.on("second-instance", (_e, argv) => {
   if (folder) win.webContents.send("system:open-folder", folder);
 });
 app.whenReady().then(async () => {
-  system.ensureDevShortcut();
+  system.ensureShortcut();
   require("./telegram.cjs").init({ onMessage: (m) => { if (win && !win.isDestroyed()) win.webContents.send("telegram:message", m); }, onStatus: (st) => { if (win && !win.isDestroyed()) win.webContents.send("telegram:status", st); } });
   // Streams files with proper Range support (206), so video and audio can seek.
   const MIME = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime", mkv: "video/x-matroska", mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", ogg: "audio/ogg", flac: "audio/flac", pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", bmp: "image/bmp", ico: "image/x-icon", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };

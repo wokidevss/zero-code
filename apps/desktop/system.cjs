@@ -10,7 +10,10 @@ const { app, shell } = require("electron");
 const WIN = process.platform === "win32", MAC = process.platform === "darwin", LINUX = process.platform === "linux";
 const DEV = !app.isPackaged;
 const NAME = DEV ? "Zero Code (dev)" : "Zero Code";
-const APP_ID = "dev.zerocode.desktop";
+// Windows takes the taskbar icon from the Start Menu shortcut carrying this id. Dev runs get their own id, so a
+// dev shortcut (pointing at electron.exe) can never be the one Windows picks for the installed app.
+const APP_ID = DEV ? "dev.zerocode.desktop.dev" : "dev.zerocode.desktop";
+const OUR_IDS = ["dev.zerocode.desktop", "dev.zerocode.desktop.dev"];
 const MINIMIZED = "--minimized";
 
 /** The command that starts Zero: the installed app, or electron.exe plus the app folder in dev. */
@@ -99,12 +102,26 @@ async function set(key, on) {
   return state();
 }
 
-/** Dev runs keep a Start Menu entry so Windows shows Zero's icon in the taskbar, unless it was turned off. */
-function ensureDevShortcut() {
-  if (!WIN || !DEV || readPrefs().menuEntry === false) return;
+/** Keeps the taskbar icon Zero's own. Windows picks the icon from a Start Menu shortcut with our app id, so:
+ *  remove our-id shortcuts that would show the wrong icon (target gone, or bare electron.exe with no icon), and make
+ *  sure our own entry exists and points at this copy, unless the user turned the menu entry off. */
+function ensureShortcut() {
+  if (!WIN) return;
+  const read = (f) => { try { return shell.readShortcutLink(f); } catch { return null; } };
   try {
-    const have = (() => { try { return shell.readShortcutLink(startMenuLnk()); } catch { return null; } })();
-    if (!have || have.target !== exe() || have.appUserModelId !== APP_ID || (have.args || "") !== quoted(devArgs())) writeLnk(startMenuLnk());
+    const dir = path.dirname(startMenuLnk());
+    for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+      if (!name.toLowerCase().endsWith(".lnk")) continue;
+      const file = path.join(dir, name), l = read(file);
+      if (!l || !OUR_IDS.includes(l.appUserModelId) || file === startMenuLnk()) continue;
+      const gone = !l.target || !fs.existsSync(l.target);
+      const bareElectron = /electron\.exe$/i.test(l.target || "") && !(l.icon && fs.existsSync(l.icon));
+      const devHoldingAppId = l.appUserModelId === OUR_IDS[0] && /electron\.exe$/i.test(l.target || ""); // old dev links used the installed app's id
+      if (gone || bareElectron || devHoldingAppId) rm(file);
+    }
+    if (readPrefs().menuEntry === false) return;
+    const have = read(startMenuLnk());
+    if (!have || have.target !== exe() || have.appUserModelId !== APP_ID || (have.args || "") !== quoted(devArgs()) || (DEV && have.icon !== iconPath())) writeLnk(startMenuLnk());
   } catch (e) { console.warn("shortcut:", e.message); }
 }
 
@@ -116,4 +133,4 @@ function folderArg(argv) {
 }
 const startedMinimized = (argv) => argv.includes(MINIMIZED);
 
-module.exports = { state, set, ensureDevShortcut, folderArg, startedMinimized };
+module.exports = { APP_ID, state, set, ensureShortcut, folderArg, startedMinimized };
