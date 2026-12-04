@@ -3,6 +3,7 @@
    what the installer set up too. Shared by Settings › System and the onboarding step. */
 import { useEffect, useState } from "react";
 import { Switch } from "../ui";
+import { UninstallSection } from "./Uninstall";
 
 export type SystemState = {
   platform: string; dev: boolean;
@@ -65,6 +66,7 @@ export function SystemSettings() {
       <SystemOptions />
       {st === "win32" && <p className="set-tip">To pin Zero to the taskbar, right-click its icon in the taskbar while it's open and choose <b>Pin to taskbar</b>. Windows only lets you do that yourself.</p>}
       {st === "darwin" && <p className="set-tip">To keep Zero in the Dock, right-click its Dock icon and choose <b>Options › Keep in Dock</b>.</p>}
+      <UninstallSection />
     </>
   );
 }

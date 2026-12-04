@@ -483,6 +483,9 @@ ipcMain.on("zero:open", (_e, url) => { if (/^https?:/.test(url)) shell.openExter
 // Zero's logo everywhere Windows shows the app (window, taskbar, Alt+Tab), not Electron's.
 const system = require("./system.cjs");
 const updater = require("./updater.cjs");
+const uninstall = require("./uninstall.cjs");
+ipcMain.handle("uninstall:plan", () => uninstall.plan());
+ipcMain.handle("uninstall:run", (_e, o) => uninstall.run(o));
 const APP_ID = system.APP_ID; // installed and dev runs use different ids, so their shortcuts never compete for the taskbar icon
 const APP_ICON = path.join(__dirname, process.platform === "win32" ? "icon.ico" : "icon.png");
 function createWindow() {

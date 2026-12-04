@@ -133,4 +133,11 @@ function folderArg(argv) {
 }
 const startedMinimized = (argv) => argv.includes(MINIMIZED);
 
-module.exports = { APP_ID, state, set, ensureShortcut, folderArg, startedMinimized };
+/** Uninstall: take Zero out of the computer's startup, menus and shortcuts before its files go. */
+async function cleanup() {
+  try { setLogin(false, false); setLogin(false, true); } catch { /* no login item */ }
+  if (WIN) { await setFolderMenu(false); rm(startMenuLnk()); rm(desktopLnk()); }
+  if (LINUX) { rm(appsEntry()); rm(autostartEntry()); rm(linuxDesktopEntry()); }
+}
+
+module.exports = { APP_ID, state, set, ensureShortcut, folderArg, startedMinimized, cleanup };
